@@ -1,0 +1,31 @@
+/** Names shown while riding, in English and Uzbek. A key and its note: `gate`, `gateNote`. */
+export const WORDS = {
+  en: {
+    reeds: 'The reed beds',
+    reedsNote: 'Reeds taller than a rider line the last miles to the river.',
+    shallows: 'The shallows',
+    shallowsNote: 'In autumn the water is low. Let the camel wade.',
+    landing: 'The ferry landing',
+    landingNote: 'Ride onto the ferry. The caravan takes the ford beside it.',
+    ferry: 'The ferry',
+    ferryNote: 'Stand still and look around. The ferrymen haul you across.',
+    ford: 'The ford',
+    fordNote: 'A gravel bar, no deeper than a camel’s knee.',
+    farBank: 'The far bank',
+    farBankNote: 'Ahead lies the Hungry Steppe.',
+  },
+  uz: {
+    reeds: 'Qamishzor',
+    reedsNote: 'Daryoga yetguncha otliqdan baland qamishlar.',
+    shallows: 'Sayozlik',
+    shallowsNote: 'Kuzda suv kam. Tuya kechib oʻtadi.',
+    landing: 'Kechuv',
+    landingNote: 'Solga chiqing. Karvon yonidagi kechikdan oʻtadi.',
+    ferry: 'Sol',
+    ferryNote: 'Tek turing va atrofga qarang. Solchilar sizni narigi qirgʻoqqa tortadi.',
+    ford: 'Kechik',
+    fordNote: 'Shagʻalli sayoz joy, suv tuyaning tizzasidan oshmaydi.',
+    farBank: 'Narigi qirgʻoq',
+    farBankNote: 'Oldinda Mirzachoʻl.',
+  },
+};
