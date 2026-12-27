@@ -31,6 +31,8 @@ const PARTS = [
   '.bow',
   '.touch',
   '.invitation',
+  '.travel-row',
+  '.travel-keys',
 ];
 const { page, errors, close } = await open(`place=tashkent&bot&game&lang=${language}`, { width: 1512, height: 860 });
 let bad = errors.length;

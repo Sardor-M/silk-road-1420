@@ -16,7 +16,9 @@ listen(page, problems);
 /** Notes when each spoken line begins and ends: the recordings, and by their length the murmurs that the worker sent back. */
 await page.evaluateOnNewDocument(() => {
   const lengths = new Set(),
-    recorded = new WeakSet(),
+    recorded = new WeakMap(),
+    files = new WeakMap(),
+    load = Response.prototype.arrayBuffer,
     decode = BaseAudioContext.prototype.decodeAudioData,
     lines = (window.__lines = []),
     { start, stop } = AudioBufferSourceNode.prototype;
@@ -34,9 +36,15 @@ await page.evaluateOnNewDocument(() => {
       });
     }
   };
+  Response.prototype.arrayBuffer = async function () {
+    const data = await load.call(this);
+    files.set(data, this.url);
+    return data;
+  };
   BaseAudioContext.prototype.decodeAudioData = async function (...given) {
-    const buffer = await decode.apply(this, given);
-    recorded.add(buffer);
+    const file = files.get(given[0]) ?? '',
+      buffer = await decode.apply(this, given);
+    recorded.set(buffer, file);
     return buffer;
   };
   AudioBufferSourceNode.prototype.start = function (when = 0, ...more) {
@@ -44,7 +52,14 @@ await page.evaluateOnNewDocument(() => {
       const { context } = this,
         from = Math.max(when, context.currentTime);
       window.__clock = () => context.currentTime;
-      lines.push((this.line = { from, to: from + this.buffer.duration / this.playbackRate.value, words: recorded.has(this.buffer) }));
+      lines.push(
+        (this.line = {
+          from,
+          to: from + this.buffer.duration / this.playbackRate.value,
+          words: recorded.has(this.buffer),
+          file: recorded.get(this.buffer) ?? '',
+        }),
+      );
     }
     return start.call(this, when, ...more);
   };
@@ -111,21 +126,34 @@ await page.evaluate(() => window.__app.ctx.game.refuse());
 await pause(0.6);
 check('and falls silent when you refuse', (await talking()) === 0 && !(await speaks()));
 
-await page.evaluate(async () => {
+/** The names of the recordings of this story: whoever passes by may still be heard while they fall silent. */
+const story = await page.evaluate(async (language) => {
   const { explore } = window.__app.ctx;
-  for (const { id } of [...explore.things].filter((it) => it.kind === 'talk' && it.lines)) {
-    explore.face(id);
-    for (let i = 0; i < 12; i++) await new Promise(requestAnimationFrame);
-    if (explore.focus?.id === id) break;
+  // a place beside somebody with a story, where nobody with work is asked first
+  for (const thing of [...explore.things].filter((it) => it.kind === 'talk' && it.lines)) {
+    const at = explore.placeOf(thing);
+    for (let turn = 0; at && turn < 6; turn += 0.7) {
+      explore.stand({ x: at.x + Math.sin(turn) * 1.5, z: at.z + Math.cos(turn) * 1.5, heading: turn + Math.PI });
+      explore.face(thing.id);
+      for (let i = 0; i < 12; i++) await new Promise(requestAnimationFrame);
+      if (explore.focus?.id === thing.id) break;
+    }
+    if (explore.focus?.id === thing.id) break;
   }
+  if (!explore.focus?.lines) return [];
   window.__lines.length = 0;
+  const { lines: told } = explore.focus;
   void explore.touch();
-});
+  const keyOf = (text) => ([...text].reduce((n, letter) => Math.imul(n ^ letter.charCodeAt(0), 16777619), 2166136261) >>> 0).toString(36);
+  return told.map((line) => keyOf(line[language]));
+}, lang);
 await pause(26);
-const told = await lines();
+const told = (await lines()).filter(({ file }) => story.some((name) => file.includes(`/${name}-`)));
 check(
   `a story of ${told.length} lines in ${lang}, each said to its end`,
-  told.length > 1 && told.every(({ to }, i) => !told[i + 1] || to <= told[i + 1].from + 0.05),
+  told.length > 1 &&
+    told.length === new Set(told.map(({ file }) => file)).size &&
+    told.every(({ to }, i) => !told[i + 1] || to <= told[i + 1].from + 0.05),
 );
 check(
   'everybody speaks in words',
