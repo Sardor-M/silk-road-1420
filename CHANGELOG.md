@@ -16,6 +16,7 @@ First public version.
 - A traditional game in each place: kite flying, chillak, kurash, nine pebbles, knucklebones and rope walking, each with a short note on its history.
 - Trade along the road, with prices that depend on the place, and haggling.
 - People who greet you, answer and pass on rumours, and light that changes while you play.
+- A figure of your own on foot, with a coat, a walk and a run made for it, whose steps follow the speed.
 - A small map, a journal, a view from behind on foot, jumping and galloping, pots that break and a town guard that minds.
 - Things to pick up, people to talk to, small hidden scenes, and a notebook that remembers them.
 - Sound and music made in the browser.
