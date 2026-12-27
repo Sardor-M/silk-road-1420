@@ -922,12 +922,12 @@
   translate: -50% 0;
   width: max-content;
   max-width: min(86vw, 560px);
-  padding: 9px 18px 6px;
   background: rgb(15 37 83 / 0.86);
   opacity: 0;
   transition: opacity 0.2s;
 }
 #ui .play-hint {
+  padding: 9px 18px 6px;
   font-size: 20px;
   line-height: 1.25;
   text-align: center;
@@ -1059,9 +1059,9 @@
   top: max(26px, env(safe-area-inset-top));
   translate: -50% 0;
   width: min(220px, 34vw);
-  padding-top: 17px;
 }
 #ui .play-meter {
+  padding-top: 17px;
   font-size: 16px;
   text-align: center;
 }
