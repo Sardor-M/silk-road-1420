@@ -1,0 +1,31 @@
+/** Names shown while riding, in English and Uzbek. A key and its note: `gate`, `gateNote`. */
+export const WORDS = {
+  en: {
+    steppe: 'The Hungry Steppe',
+    steppeNote: 'A day’s ride without a tree.',
+    salt: 'The salt flats',
+    saltNote: 'A lake every spring, a white crust by summer.',
+    sardoba: 'The sardoba',
+    sardobaNote: 'A brick dome that keeps snow water cool all year.',
+    cairn: 'The cairn of the crossing',
+    cairnNote: 'Everybody adds a stone before the dry days.',
+    camp: 'The nomads’ camp',
+    campNote: 'One tent, thirty sheep, and an open door.',
+    road: 'The road goes on',
+    roadNote: 'Track stones show the way when nothing else does.',
+  },
+  uz: {
+    steppe: 'Mirzachoʻl',
+    steppeNote: 'Bir kunlik yoʻl, bironta ham daraxt yoʻq.',
+    salt: 'Shoʻrxok',
+    saltNote: 'Bahorda koʻl, yozda oppoq tuz.',
+    sardoba: 'Sardoba',
+    sardobaNote: 'Qor suvini yil boʻyi salqin saqlaydigan gʻisht gumbaz.',
+    cairn: 'Yoʻl boshidagi tosh uyumi',
+    cairnNote: 'Suvsiz yoʻl oldidan hamma bitta tosh qoʻyadi.',
+    camp: 'Koʻchmanchilar qoʻnogʻi',
+    campNote: 'Bitta oʻtov, oʻttiz qoʻy va ochiq eshik.',
+    road: 'Yoʻl davom etadi',
+    roadNote: 'Hech narsa koʻrinmaganda yoʻlni tosh uyumlari koʻrsatadi.',
+  },
+};
