@@ -131,6 +131,8 @@ export function createSky({ scene, renderer, camera, quality, lamps, events, isW
     for (const key of ['sunColor', 'zenith', 'horizon', 'glow', 'ground', 'cloud']) u[key].value.setRGB(...now[key]);
     for (const key of ['glowPower', 'stars', 'cloudAmount', 'skyIntensity']) u[key].value = now[key];
     u.disc.value = (moon ? 4 : 22) * dip();
+    // the glow stands around the sun, so it has to be gone when the moon takes its place
+    u.glowPower.value *= dip() ** 2 * (3 - 2 * dip());
     sun.color.setRGB(...now.sunColor);
     sun.intensity = now.sunIntensity * dip();
     scene.fog.color.setRGB(...now.fog);
