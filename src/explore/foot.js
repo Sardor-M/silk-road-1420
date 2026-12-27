@@ -1,7 +1,9 @@
 import { clamp, damp, wrapAngle } from '../actors/camel/math.js';
 import { slide } from '../ride/collision.js';
+import { gaitAt } from './gait.js';
 
 const WALK = 1.45,
+  STROLL = 1.68,
   HURRY = 3.1,
   RUN = 4.3,
   BACK = 0.75,
@@ -81,12 +83,12 @@ export function createFoot(ctx, floors) {
   function move(dt, walk, hurry) {
     const { behind } = state,
       run = behind ? RUN : HURRY;
-    const pace = hurry && (behind || walk.z > 0.3) ? run : behind ? WALK * 1.25 : WALK,
+    const pace = hurry && (behind || walk.z > 0.3) ? run : behind ? STROLL : WALK,
       sin = Math.sin(state.yaw),
       cos = Math.cos(state.yaw);
     const ahead = walk.z * (walk.z < 0 && !behind ? BACK : 1) * pace,
       right = walk.x * (behind ? 1 : ASIDE) * pace;
-    const rate = walk.x || walk.z ? 7 : 10;
+    const rate = behind ? (walk.x || walk.z ? 5 : 7) : walk.x || walk.z ? 7 : 10;
     state.vx = damp(state.vx, sin * ahead - cos * right, rate, dt);
     state.vz = damp(state.vz, cos * ahead + sin * right, rate, dt);
 
@@ -143,7 +145,7 @@ export function createFoot(ctx, floors) {
 
   function step(moved) {
     if (state.aloft) return;
-    const pair = 1.3 + 0.26 * Math.max(0, state.speed - 1),
+    const pair = state.behind ? gaitAt(state.speed).stride : 1.3 + 0.26 * Math.max(0, state.speed - 1),
       before = Math.floor(state.phase * 2);
     state.phase += moved / pair;
     if (Math.floor(state.phase * 2) === before) return;

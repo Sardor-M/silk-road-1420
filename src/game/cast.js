@@ -11,15 +11,15 @@ export const ROBES = [
     id: 'traveller',
     price: 0,
     name: { en: 'Traveller’s robe', uz: 'Yoʻlovchi choponi' },
-    outfit: 'chapan',
+    outfit: 'traveller',
     seed: 11,
-    want: { hat: 'turban_small', face: 'tajik', beard: 'short', wealth: 0.2 },
+    want: { hat: 'turban_small', face: 'tajik', beard: 'short', wealth: 0.5 },
   },
   {
     id: 'steppe',
     price: 60,
     name: { en: 'Steppe rider', uz: 'Dasht chavandozi' },
-    outfit: 'chapan',
+    outfit: 'traveller',
     seed: 31,
     want: { hat: 'fur_hat', face: 'turkic', beard: 'moustache', wealth: 0.5 },
   },
@@ -91,7 +91,9 @@ export function createCast(ctx, { givers, audience = [], nav }) {
     people.push(p);
     return p;
   }
-  const heroes = ROBES.map(({ id, outfit, want, seed }) => Object.assign(add(outfit, want, { seed }), { hero: true, robe: id }));
+  const heroes = ROBES.map(({ id, outfit, want, seed }) =>
+    Object.assign(add(outfit, want, { seed }), { hero: true, robe: id, height: 1, width: 0.98 }),
+  );
   const workers = givers.map(({ outfit = 'merchant', want = {}, clip = 'stand_clasped' }) => add(outfit, want, { clip }));
   const extras = audience.map(({ outfit, want = {}, clip = 'stand' }, i) => add(outfit, want, { clip, seed: 80 + i }));
   const guards = [41, 42, 43].map((seed) => add('guard', {}, { seed }));
