@@ -6,6 +6,9 @@ const LIE_DOWN = 2.7,
 const BESIDE = 1.12; // metres from the camel's middle to where you climb down
 const NEAR = 2.5,
   FAR = 12; // how close it comes when called, and from where it hurries
+const AWAY = 45,
+  SOON = 12; // metres: from further away it does not walk the whole way
+const OUT_OF_SIGHT = [24, 18, 12, 9]; // metres behind you
 const LOST = 9; // seconds without getting closer after which it starts from a nearer place
 const REST = { throttle: 0, steer: 0, hurry: false };
 const BODY = [0.8, 0.1, -0.6];
@@ -17,6 +20,7 @@ export function createCompanion(ctx, rider) {
   const solid = BODY.map(() => ({ type: 'circle', x: 0, z: 0, r: 0.52 }));
   let want = 0,
     called = false,
+    hasty = false,
     now = REST,
     way = [],
     replan = 0,
@@ -63,7 +67,7 @@ export function createCompanion(ctx, rider) {
       turn = wrapAngle(Math.atan2(goal.x - state.position.x, goal.z - state.position.z) - state.heading);
     drive.steer = clamp(turn * 2.4, -1, 1);
     drive.throttle = Math.abs(turn) > 1 ? 0 : clamp((d - 1.6) / 2.5, 0.35, 1);
-    drive.hurry = d > FAR && Math.abs(turn) < 0.5;
+    drive.hurry = d > (hasty ? NEAR * 2 : FAR) && Math.abs(turn) < 0.5;
     return drive;
   }
 
@@ -82,6 +86,23 @@ export function createCompanion(ctx, rider) {
     }
     stuck = 0;
     best = Infinity;
+  }
+
+  /** After a flight the camel may be far off. It then comes from round the next corner behind you. */
+  function appear(visitor, most) {
+    const back = ctx.player.heading + Math.PI;
+    for (const far of OUT_OF_SIGHT.filter((metres) => metres < most)) {
+      for (const aside of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2]) {
+        const p = { x: visitor.x + Math.sin(back + aside) * far, z: visitor.z + Math.cos(back + aside) * far };
+        if (ctx.collision.resolveOnFoot({ ...p }, 0.9, {})) continue;
+        const end = findWay(p, visitor, ctx.collision).at(-1);
+        if (!end || Math.hypot(end.x - visitor.x, end.z - visitor.z) > NEAR) continue;
+        Object.assign(state.position, p);
+        state.heading = back + aside + Math.PI;
+        state.speed = 0;
+        return;
+      }
+    }
   }
 
   function lie(dt) {
@@ -129,7 +150,11 @@ export function createCompanion(ctx, rider) {
     getUp() {
       want = 0;
     },
-    call() {
+    /** soon: you want to ride at once. */
+    call(visitor, soon = false) {
+      const most = soon ? SOON : AWAY;
+      if (distance(visitor) > most) appear(visitor, most);
+      hasty = soon;
       want = 0;
       called = true;
       replan = 0;

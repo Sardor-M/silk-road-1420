@@ -177,14 +177,14 @@ export async function create(ctx) {
     return mode === 'foot' ? perform(() => ride.mount(), 'ride') : undefined;
   }
 
-  function call() {
+  function call(soon = false) {
     if (mode !== 'foot') return;
     tools.sound('whistle', { at: ctx.camera.position });
     hands.to('right', 'whistle', 0.25);
     void clock.wait(0.9).then(() => {
       if (mode === 'foot') hands.rest();
     });
-    companion.call();
+    companion.call(state.position, soon);
   }
 
   function touch() {
@@ -265,12 +265,19 @@ export async function create(ctx) {
 
   /** People who walk about are soft obstacles. Those who sit or stand still are in the shared collision shapes. */
   function meetCrowd(dt) {
-    if ((crowdClock -= dt) > 0) return;
-    crowdClock = 0.2;
-    const { x, z } = state.position;
-    strolling.length = 0;
-    for (const p of ctx.modules.people?.people ?? []) {
-      if (!p.fixed && Math.abs(p.x - x) < 2 && Math.abs(p.z - z) < 2) strolling.push({ type: 'circle', r: 0.26, x: p.x, z: p.z });
+    if ((crowdClock -= dt) <= 0) {
+      crowdClock = 0.2;
+      const { x, z } = state.position;
+      strolling.length = 0;
+      for (const p of ctx.modules.people?.people ?? []) {
+        // the hero is you, and nobody bumps into themselves
+        if (!p.fixed && !p.hero && !p.hidden && Math.abs(p.x - x) < 3 && Math.abs(p.z - z) < 3)
+          strolling.push({ type: 'circle', r: 0.24, x: p.x, z: p.z, p });
+      }
+    }
+    for (const it of strolling) {
+      it.x = it.p.x;
+      it.z = it.p.z;
     }
   }
   foot.solid.push(strolling);
