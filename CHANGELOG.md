@@ -1,0 +1,28 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
+
+## [1.0.0] - Unreleased
+
+First public version.
+
+### Added
+
+- Six places of the year 1420: Tashkent, the Syr Darya, the Hungry Steppe, a caravan inn, the gorge and Samarkand.
+- A map of today's Uzbekistan seen from the sky, with a flight down into the past, and a painted map for visitors who prefer less motion.
+- Three ways to travel: by camel with a caravan, on foot, and on a flying carpet that can be steered freely.
+- A guided flight through all six places in about three minutes.
+- A game to play in all six places: 28 jobs with a story, deliveries, races on the ground and in the air, archery, a chase and lost purses, paid in tanga that buys robes and dyes.
+- A traditional game in each place: kite flying, chillak, kurash, nine pebbles, knucklebones and rope walking, each with a short note on its history.
+- Trade along the road, with prices that depend on the place, and haggling.
+- People who greet you, answer and pass on rumours, and light that changes while you play.
+- A small map, a journal, a view from behind on foot, jumping and galloping, pots that break and a town guard that minds.
+- Things to pick up, people to talk to, small hidden scenes, and a notebook that remembers them.
+- Sound and music made in the browser.
+- A silk thread on the ground that leads to the next goal, and hints that teach one key at a time.
+- Spoken words for everybody in the story, in English and Uzbek, with voices made by open speech models.
+- Four times of day, a photo mode and links to an exact spot.
+- English and Uzbek (Latin script).
+- Keyboard and mouse, touch and gamepad.
+- WebGPU with a fallback to WebGL 2, and picture quality that adapts to the computer.
+- The scripts that make the models, textures and the map.
