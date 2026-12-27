@@ -443,9 +443,11 @@
   will-change: transform;
 }
 #ui .chatter p {
+  padding: 8px 14px 5px;
   font-size: 18px;
   line-height: 1.25;
   color: #1e2a54;
+  text-align: center;
   text-wrap: balance;
 }
 .chatter p::after {
@@ -824,6 +826,10 @@
   }
 }
 @media (max-height: 520px) {
+  #ui:has(.prompt.shown) .hint {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
   #ui:has(.speech.shown) .notice {
     opacity: 0;
   }
