@@ -1,0 +1,30 @@
+node_modules/
+dist*/
+shots/
+
+# raw map data and half-finished models are made again by the scripts in tools/
+.cache/
+__pycache__/
+*.pyc
+*.blend
+*.blend1
+
+# reference photographs belong to their owners
+docs/references/
+
+# keys and settings of one computer
+.env*
+*.pem
+*.key
+*.log
+.DS_Store
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# private notes and analysis
+notes/
+analysis/
+docs/private/
+docs/analysis/
+*.private.md

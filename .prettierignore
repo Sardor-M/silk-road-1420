@@ -1,0 +1,6 @@
+dist*/
+public/
+shots/
+package-lock.json
+# tables and wide lines in the documents are laid out by hand
+docs/
