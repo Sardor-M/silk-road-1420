@@ -1,0 +1,30 @@
+name: Something is broken
+description: The page does not start, looks wrong, runs slowly or gets stuck.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: The steps that lead there help most. A picture is welcome.
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Address of the page
+      description: The part after the question mark tells the place. The menu has "Copy a link to this spot".
+      placeholder: '?place=river'
+  - type: input
+    id: machine
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 143 on Windows 11, Intel graphics
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Messages in the browser console
+      description: F12, tab Console. Remove anything personal.
+      render: text

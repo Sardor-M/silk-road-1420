@@ -1,0 +1,14 @@
+name: Idea
+description: Something the journey should have.
+labels: [idea]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would a visitor see or do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it worth it?

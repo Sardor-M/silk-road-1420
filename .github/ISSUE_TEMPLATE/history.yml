@@ -1,0 +1,17 @@
+name: History or language
+description: Something that did not exist in 1420, a doubtful fact, or a wrong word in English or Uzbek.
+labels: [history]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and where did you see it?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: A book, an article, a museum object, or your own language. docs/ACCURACY.md lists what is already known to be a guess.
+    validations:
+      required: true
