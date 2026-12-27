@@ -1,0 +1,264 @@
+/* Stars over the things around you, and the invitation beside the one you look at */
+.marks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: opacity 0.3s;
+}
+.quiet .marks {
+  opacity: 0;
+  visibility: hidden;
+}
+.touch-star {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  transition:
+    opacity 0.35s,
+    scale 0.25s;
+}
+.touch-star svg {
+  display: block;
+  width: 100%;
+  fill: var(--turquoise);
+  stroke: var(--cobalt-deep);
+  stroke-width: 1.6;
+}
+.touch-star.shown {
+  opacity: 0.6;
+}
+.touch-star.is-focus {
+  opacity: 1;
+  scale: 1.4;
+}
+.touch-star.is-focus svg {
+  fill: var(--glaze);
+}
+#ui .invitation {
+  position: absolute;
+  left: 0;
+  top: -21px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 16px 0 4px;
+  white-space: nowrap;
+  color: var(--glaze);
+  background: rgb(15 37 83 / 0.82);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0s 0.2s;
+}
+#ui .invitation.shown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.2s;
+}
+#ui .invitation kbd {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -3px;
+  background: var(--glaze);
+  color: var(--cobalt-deep);
+}
+#ui.uses-touch .invitation {
+  min-height: 48px;
+  padding-left: 16px;
+}
+#ui.uses-touch .invitation kbd {
+  display: none;
+}
+
+/* Where the walking thumb rests */
+.thumb {
+  position: absolute;
+  left: -46px;
+  top: -46px;
+  width: 92px;
+  height: 92px;
+  border: 1.5px solid rgb(238 242 236 / 0.45);
+  border-radius: 50%;
+  opacity: 0;
+}
+.thumb.shown {
+  opacity: 1;
+}
+.thumb i {
+  position: absolute;
+  left: 27px;
+  top: 27px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgb(238 242 236 / 0.55);
+}
+
+/* The notebook: paper on the cobalt of the menu */
+.notebook {
+  --paper: #ece2cb;
+  --ink: #1e2a54;
+  --ink-soft: #5b5f78;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(760px, 100vw);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  padding: max(34px, env(safe-area-inset-top)) max(38px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) 38px;
+  background: var(--cobalt);
+  scrollbar-width: thin;
+  scrollbar-color: var(--cobalt-light) transparent;
+}
+.notebook header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+#ui .notebook h2 {
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.018em;
+}
+.notebook nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin-top: 24px;
+}
+#ui .notebook nav button {
+  padding: 9px 12px 6px;
+  font-size: 18px;
+  background: var(--cobalt-deep);
+}
+#ui .notebook nav .is-unvisited {
+  color: var(--glaze-soft);
+}
+#ui .notebook nav button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.notebook .page {
+  min-height: 420px;
+  padding: 30px 30px 36px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#ui .notebook .nothing {
+  max-width: 22em;
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 30px 26px;
+}
+#ui .entry {
+  margin: 0;
+}
+.entry img,
+.entry .no-drawing {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.entry .no-drawing {
+  aspect-ratio: 3;
+  background: linear-gradient(135deg, transparent 49.6%, rgb(30 42 84 / 0.25) 50%, transparent 50.4%);
+}
+.entry figcaption {
+  margin-top: 4px;
+  font-size: 17px;
+  line-height: 1.32;
+  color: var(--ink-soft);
+}
+#ui .entry strong {
+  display: block;
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--ink);
+}
+#ui .notebook h3 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.notebook .page > * + * {
+  margin-top: 38px;
+}
+#ui .scenes .scene-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0 0 6px -5px;
+}
+.scene-stars svg {
+  width: 34px;
+  fill: none;
+  stroke: rgb(30 42 84 / 0.4);
+  stroke-width: 1.1;
+}
+.scene-stars .is-found {
+  fill: #1f8f93;
+  stroke: #1f8f93;
+}
+#ui .scenes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scenes li {
+  margin-top: 9px;
+  font-size: 18px;
+  line-height: 1.36;
+  color: var(--ink-soft);
+}
+#ui .scenes strong {
+  font-weight: 400;
+  color: var(--ink);
+}
+#ui .scenes .hidden-hint {
+  margin-top: 12px;
+  max-width: 32em;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+.notebook footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 18px;
+  color: var(--glaze-soft);
+}
+
+@media (max-width: 560px) {
+  .notebook {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .notebook .page {
+    padding: 22px 18px 28px;
+  }
+  .entries {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+}
+
+.menu .steady {
+  align-items: center;
+  gap: 0 8px;
+  margin-top: 8px;
+}
