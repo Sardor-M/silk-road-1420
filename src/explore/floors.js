@@ -37,7 +37,17 @@ export function createFloors(ctx) {
       const { object } = ctx.modules[name] || {};
       object?.updateMatrixWorld(true);
       object?.traverse((o) => {
-        if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.material.transparent || !o.geometry.attributes.position) return;
+        // copies of plants and animals are placed by the graphics card: here they would all stand in the middle of the map
+        if (
+          !o.isMesh ||
+          o.userData.moves ||
+          o.isInstancedMesh ||
+          o.isSkinnedMesh ||
+          o.geometry.isInstancedBufferGeometry ||
+          o.material.transparent ||
+          !o.geometry.attributes.position
+        )
+          return;
         const box = new Box3().setFromObject(o);
         if ((box.max.x - box.min.x) * (box.max.z - box.min.z) < LAND) meshes.push({ mesh: o, box });
       });
