@@ -118,7 +118,7 @@ function watch(wander) {
       ey: eye.y,
       ez: eye.z,
       yaw: Math.atan2(eye.x - me.position.x, eye.z - me.position.z),
-      phase: hero?.phase ?? 0,
+      phase: (hero?.clipName === 'gait' ? hero.gait.phase : hero?.phase) ?? 0,
       clip: hero?.clipName,
     };
     if (last && !me.aloft) {
@@ -163,7 +163,7 @@ function watch(wander) {
       }
       if (hero) {
         // how far the legs went, over about a third of a second, beside how far the body did
-        const { stride } = hero.clip ?? {};
+        const stride = hero.clipName === 'gait' ? hero.gait.stride : hero.clip?.stride;
         if (stride && now.clip === last.clip && !last.fresh) {
           legs.steps += ((((now.phase - last.phase) % 1) + 1) % 1) * stride * hero.height;
           legs.way += last.moved ?? 0;
