@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Silk Road, 1420: ride from Tashkent to Samarkand</title>
+    <meta
+      name="description"
+      content="Join a caravan to the most beautiful city on Earth, 600 years ago. Ride a camel from Tashkent to Samarkand in your browser."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/ui/style.css" />
+  </head>
+  <body>
+    <script>
+      // the clouds that closed over the last place are here from the first moment, long before any module has loaded
+      try {
+        const clouds = sessionStorage.getItem('clouds');
+        if (clouds) document.body.style.background = `${clouds} center / cover`;
+        sessionStorage.removeItem('clouds');
+      } catch {
+        /* storage is closed in some private windows */
+      }
+    </script>
+    <canvas id="view" aria-label="3D view of the Silk Road in 1420"></canvas>
+    <div id="ui"></div>
+    <script type="module" src="/src/start.js"></script>
+  </body>
+</html>
