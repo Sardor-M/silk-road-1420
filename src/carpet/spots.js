@@ -8,6 +8,7 @@ const FROM_EXIT = 6; // metres around the exit where stepping off would end the 
 const RINGS = [0, 2.5, 4.5, 7, 10, 14, 19, 25, 32, 40];
 const WAY_OUT = 14; // metres that must be open to one side, or the carpet would sit in a room like a bird
 const CLIMBS = [18, 36]; // metres the carpet may rise first to get over what stands in the way
+const BRUSHES = [4, 10, 40]; // steps out of forty
 const TAKES_YOU_TO = 13; // metres: things nearer than this draw the landing to them
 
 /** Finds places where the carpet can lie and you can stand, and ways through the air to get there. */
@@ -26,7 +27,7 @@ export function createSpots(ctx, space) {
   }
 
   /** The ground under the carpet must be flat enough and open to the sky, or at least to where the carpet comes from. */
-  function lies(x, z, heading, from, climbs = []) {
+  function lies(x, z, heading, from, climbs = [], brush = 0) {
     const sin = Math.sin(heading),
       cos = Math.cos(heading),
       y = ctx.heightAt(x, z);
@@ -41,14 +42,14 @@ export function createSpots(ctx, space) {
     if (!flat || ![[x, z], ahead, ...corners].every(([cx, cz]) => standable(cx, cz)) || crowded(x, z) || crowded(...ahead)) return null;
     const at = new Vector3(x, y + LYING, z);
     for (const [high, climb] of [[false, 0], [true, 0], ...climbs.map((metres) => [true, metres])]) {
-      const found = wayDown(from, at, high, climb);
+      const found = wayDown(from, at, high, climb, brush);
       if (found) return found;
     }
     return null;
   }
 
-  /** The way as a function of 0..1. high: first over the place, then down. climb: metres it rises between. Null when something is in between. */
-  function wayDown(from, to, high, climb) {
+  /** The way as a function of 0..1. high: first over the place, then down. climb: metres it rises between. Null when something is in between. brush: how many of its forty steps may touch something. */
+  function wayDown(from, to, high, climb, brush) {
     const { position: p, heading, speed } = from,
       away = Math.hypot(to.x - p.x, to.z - p.z),
       drop = p.y - to.y;
@@ -68,9 +69,10 @@ export function createSpots(ctx, space) {
       return out.set(p0.x + (to.x - p0.x) * s + vx * g, p0.y + (to.y - p0.y) * down + rise, p0.z + (to.z - p0.z) * s + vz * g);
     };
     const p0 = p.clone();
+    let touched = 0;
     for (let i = 1; i <= 40; i++) {
       const { x, y, z } = way(i / 40);
-      if (!space.free(x, Math.max(y, ctx.heightAt(x, z) + OVER_FLOOR), z)) return null;
+      if (!space.free(x, Math.max(y, ctx.heightAt(x, z) + OVER_FLOOR), z) && ++touched > brush) return null;
     }
     return { at: to, seconds, way };
   }
@@ -90,8 +92,8 @@ export function createSpots(ctx, space) {
 
   /** Where to come down from here: { at, heading, seconds, way }, or null. */
   function landing(from) {
-    const tryAt = (x, z, heading, climbs) => {
-      const found = lies(x, z, heading, from, climbs);
+    const tryAt = (x, z, heading, climbs, brush) => {
+      const found = lies(x, z, heading, from, climbs, brush);
       return found && { ...found, heading };
     };
     for (const at of company(from)) {
@@ -131,9 +133,13 @@ export function createSpots(ctx, space) {
         spots.push({ x, z, heading: Math.atan2(bx - ax, bz - az), away: Math.hypot(x - p.x, z - p.z) });
       }
     }
-    for (const { x, z, heading } of spots.sort((a, b) => a.away - b.away)) {
-      const found = tryAt(x, z, heading, CLIMBS);
-      if (found) return found;
+    spots.sort((a, b) => a.away - b.away);
+    // under the awnings of a full street there may be no clear way: better to brush past the cloth than never to come down
+    for (const [list, brush] of [[spots, 0], ...BRUSHES.map((n) => [spots.slice(0, 24), n])]) {
+      for (const { x, z, heading } of list) {
+        const found = tryAt(x, z, heading, CLIMBS, brush);
+        if (found) return found;
+      }
     }
     return null;
   }
