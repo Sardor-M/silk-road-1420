@@ -24,14 +24,15 @@ SIDE_R = (-.268, .892, .035)
 
 
 # ---------------------------------------------------------------- walking
-def step(p, stride, lift=.075, strike=17, push=48, stance=.60, reach=.30):
+def step(p, stride, lift=.075, strike=17, push=48, stance=.60, reach=.30, roll=.36, early=1.0):
     """Ankle position and foot pitch at phase p. While it bears weight the foot is fixed to the ground:
-    it moves back at exactly the walking speed, rolling over heel and then toe."""
+    it moves back at exactly the walking speed, rolling over heel and then toe.
+    roll: when the heel leaves the ground. early: below 1 the foot is highest soon after it has left the ground, as in running."""
     ankle, heel, ball = np.array([-.015, .085]), np.array([-.060, 0.0]), np.array([.095, .012])
 
     def planted(q):
         z = reach - stride * q
-        pitch = -strike * (1 - np.clip(q / .09, 0, 1)) ** 1.5 + push * np.clip((q - .36) / (stance - .36), 0, 1) ** 1.8
+        pitch = -strike * (1 - np.clip(q / .09, 0, 1)) ** 1.5 + push * np.clip((q - roll) / (stance - roll), 0, 1) ** 1.8
         pivot = heel if pitch < 0 else ball
         a = np.radians(pitch)
         r = ankle - pivot
@@ -45,7 +46,7 @@ def step(p, stride, lift=.075, strike=17, push=48, stance=.60, reach=.30):
     vb = (planted(e)[0] - b) / e * (1 - stance)
     h = np.array([2 * k ** 3 - 3 * k ** 2 + 1, k ** 3 - 2 * k ** 2 + k, -2 * k ** 3 + 3 * k ** 2, k ** 3 - k ** 2])
     q = a * h[0] + va * h[1] * .5 + b * h[2] + vb * h[3] * .5
-    q[1] += lift * np.sin(np.pi * k) ** 1.6
+    q[1] += lift * np.sin(np.pi * k ** early) ** 1.6
     s = k * k * (3 - 2 * k)
     return q, pa * (1 - s) ** 1.4 + pb * s
 
@@ -100,6 +101,46 @@ def walk(stride=1.12, lean=2.5, bounce=.015, sway=.020, arms='swing', swing=.19,
     return make
 
 
+def own_walk(t, stride=1.46):
+    """The visitor's walk, seen from behind all day: long steps, loose arms, hips and shoulders turning against each other."""
+    (zl, yl), pl = step(t, stride, .055, strike=20, push=50, reach=.37)
+    (zr, yr), pr = step((t + .5) % 1, stride, .055, strike=20, push=50, reach=.37)
+    c, s, beat = np.cos(TAU * t), np.sin(TAU * t), np.cos(2 * TAU * (t - .04))
+    move = (.020 * s, -.046 - .015 * beat, .006 * np.sin(2 * TAU * t))
+    P = Pose(move=move, pelvis=(-7 * c, 1.5, 2.8 * s), spine=(5 * c, 1, -1.8 * s), chest=(8 * c, .5, -1.5 * s),
+             neck=(-2.5 * c, 0, .2 * s), head=(-3.5 * c, -2 + .7 * beat, .3 * s),
+             foot_l=Foot((.080, yl, zl), pl, 7), foot_r=Foot((-.080, yr, zr), pr, 7), veil=9 + 3 * np.sin(2 * TAU * t))
+    late = TAU * (t - .03)                                       # the arms trail the legs a little
+
+    def hand(side):
+        k = -side * np.cos(late)                                 # 1 with the hand in front
+        ahead, behind = max(k, 0), max(-k, 0)
+        return Hand((side * (.247 - .040 * ahead), .884 + move[1] + .085 * ahead ** 1.5 + .040 * behind ** 1.5, .055 + .215 * k),
+                    elbow=(.14 * side, -.35, -.95), curl=20)
+    P.left, P.right = hand(1), hand(-1)
+    return P
+
+
+def own_run(t, stride=2.60):
+    """An easy run: both feet leave the ground, the heels come up behind, the elbows stay bent."""
+    foot = lambda q: step(q % 1, stride, .27, strike=8, push=62, stance=.34, reach=.33, roll=.11, early=.80)
+    (zl, yl), pl = foot(t)
+    (zr, yr), pr = foot(t + .5)
+    c, s, beat = np.cos(TAU * (t - .02)), np.sin(TAU * t), np.cos(2 * TAU * (t - .17))
+    move = (.012 * s, -.066 - .034 * beat, .02)
+    P = Pose(move=move, pelvis=(-9 * c, 6, 2.5 * s), spine=(6 * c, 3, -1.5 * s), chest=(11 * c, 2, -1.5 * s),
+             neck=(-3 * c, -3, 0), head=(-5 * c, -5 + beat, 0),
+             foot_l=Foot((.068, yl, zl), pl, 5), foot_r=Foot((-.068, yr, zr), pr, 5), veil=22 + 5 * np.sin(2 * TAU * t))
+
+    def hand(side):
+        k = -side * c
+        ahead, behind = max(k, 0), max(-k, 0)
+        return Hand((side * (.235 - .075 * ahead + .015 * behind), 1.065 + move[1] + .150 * ahead - .035 * behind, .130 + .235 * k),
+                    elbow=(.18 * side, -.35, -.95), curl=48)
+    P.left, P.right = hand(1), hand(-1)
+    return P
+
+
 # ---------------------------------------------------------------- standing
 def standing(t, shift=0.0, left=None, right=None, wide=.112, turn=0.0, breath=3, **kw):
     """Feet fixed; weight moves between them."""
@@ -129,6 +170,13 @@ def stand(t):
     s = keys(t, [(0, -1), (.40, -.8), (.55, 1), (.92, .8)])
     look = keys(t, [(0, 0, 0), (.15, 14, 0), (.32, 10, 2), (.5, -6, 0), (.68, -24, -1), (.82, -18, 3)])
     return standing(t, s, head=(look[0], look[1], 0), neck=(look[0] * .3, 0, 0), chest=(look[0] * .15, 0, 0))
+
+
+def own_stand(t):
+    """The visitor at rest: the weight wanders, the arms hang close. The head is left to the mouse."""
+    s = keys(t, [(0, -.8), (.42, -.6), (.58, .8), (.93, .6)])
+    hand = lambda side: Hand((side * .244 + .020 * s, .888, .030 + .012 * side * s), elbow=(.16 * side, -.3, -.95), curl=20)
+    return standing(t, s, hand(1), hand(-1), wide=.100)
 
 
 def stand_clasped(t):
@@ -456,6 +504,7 @@ CLIPS = {  # name: (function, seconds, frames, metres walked per loop)
     'heave': (heave, 5, 75, 0), 'sweep': (sweep, 4.2, 84, 0),
     'sit_bow': (sit_bow, 3.0, 45, 0), 'sit_talk': (sit_talk, 7, 98, 0), 'sit_lute': (sit_lute, 8, 160, 0), 'sit_knead': (sit_knead, 4.6,
             69, 0),
+    'own_stand': (own_stand, 9, 72, 0), 'own_walk': (own_walk, .90, 36, 1.46), 'own_run': (own_run, .62, 32, 2.60),
     'sit': (sit, 10, 80, 0), 'sit_sell': (sit_sell, 7, 90, 0), 'sit_read': (sit_read, 10, 100, 0),
 }
 CLIPS = {n: (*c, n.startswith('sit')) for n, c in CLIPS.items()}       # and whether it is a seated one

@@ -210,6 +210,22 @@ def child():
             boots(low=True, tris=(320, 110, 36)), *covered_hands(end, size=1.0)]
 
 
+def traveller():
+    """The visitor's own coat: belted, cut close to the body and clear of the boots, with bare hands."""
+    end = WRIST - .010
+    cut = [(.10, .236, .214, .0), (.30, .228, .206, .0), (.60, .208, .184, 0), (.80, .186, .160, .0), (.95, .165, .134, .002),
+           (1.045, .147, .116, .004), (1.13, .158, .124, .004), (1.27, .164, .122, -.008), (1.37, .144, .104, -.020),
+           (1.45, .086, .078, -.028)]
+    slim = Sleeve([(-.02, .053, 1.12), (.10, .056, 1.08), (UPPER, .053, 1), (.42, .046, 1.03), (.53, .040, 1.06), (.7, .040, 1.06)], end,
+                  .0042, seed=4.1)
+    outer = Robe(cut, slim, hem=.415, neck=1.31, folds=.017, count=10, seed=4.0, shoulder=.046, hem_wave=.005, drag=.0035)
+    inner = replace(outer, inside=outer, hem=.44, neck=1.40, neck_wide=.060, front='closed')
+    return [*outer.pieces((2700, 900, 260), trim=.020), under(inner, outer, gap=.018),
+            sash(outer, half=.036, thick=.012, tails=.26, tris=(820, 260, 70)),
+            tucked(trousers(top=.66, bottom=.300, thigh=.084, knee=.074, ankle=.070, tris=(620, 200, 56)), inner, gap=.045),
+            boots(top=.33, wide=.058, tris=(900, 280, 80)), *hands(tris=(1000, 260, 60), curl=.42)]
+
+
 class Seated(Robe):
     """Cross-legged. The hips stay at standing height here; the sitting clips lower them."""
     FLOOR = .835
@@ -273,4 +289,5 @@ def seated():
                                                                     hidden=lambda p: robe.solid(p) < -.004), *covered_hands(end)]
 
 
-OUTFITS = {f.__name__: f for f in (merchant, chapan, scholar, worker, guard, woman, dervish, child, seated)}
+OUTFITS = {f.__name__: f for f in (merchant, chapan, scholar, worker, guard, woman, dervish, child, seated,
+                                     traveller)}

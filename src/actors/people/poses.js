@@ -6,6 +6,9 @@ const FADE = 0.45,
   JUMP = 1,
   EYES = { y: 1.603, z: 0.0835 };
 
+/** The movement of somebody whose steps another module mixes, see p.gait. */
+const GAIT = { seconds: 1, stride: 0 };
+
 const onward = (phase, by) => (((phase + by) % 1) + 1) % 1;
 
 /**
@@ -48,6 +51,15 @@ export function createPoses(library, people) {
       for (let j = 4; j < 7; j++) mixed[k + j] += motion[a + k + j] * ta + motion[b + k + j] * tb;
     }
   }
+
+  /** p.gait: { parts: { clip: weight }, phase, clock }, several movements at once that share their steps. */
+  function gatherGait({ parts, phase, clock }, weight) {
+    for (const [name, share] of Object.entries(parts)) {
+      const clip = clips[name];
+      if (share > 0.002) gather(clip, clip.stride ? onward(phase, 0) : onward(clock / clip.seconds, 0), weight * share);
+    }
+  }
+  const take = (p, clip, phase, weight) => (clip === GAIT ? gatherGait(p.gait, weight) : gather(clip, phase, weight));
 
   /** Turns a head or neck toward (yaw, pitch), measured from straight ahead, by `amount`. */
   function aim(bone, yaw, pitch, amount) {
@@ -99,15 +111,16 @@ export function createPoses(library, people) {
 
   /** Starts another movement; the old one fades out underneath it. */
   function play(p, name, phase = Math.random()) {
-    if (p.clip === clips[name]) return;
-    Object.assign(p, { before: p.clip ?? null, beforePhase: p.phase, beforeRate: p.rate, clip: clips[name], clipName: name, phase });
+    const next = name === 'gait' ? GAIT : clips[name];
+    if (p.clip === next) return;
+    Object.assign(p, { before: p.clip ?? null, beforePhase: p.phase, beforeRate: p.rate, clip: next, clipName: name, phase });
     p.fade = p.before ? 0 : 1;
   }
 
   /** p.travelled is set for walkers: their steps follow the ground covered, so feet never slide. */
   function advance(p, dt) {
     const { clip } = p;
-    p.rate = clip.stride ? p.travelled / dt / (clip.stride * p.height) : p.tempo / clip.seconds;
+    p.rate = clip === GAIT ? 0 : clip.stride ? p.travelled / dt / (clip.stride * p.height) : p.tempo / clip.seconds;
     if (dt > 0) p.phase = onward(p.phase, p.rate * dt);
     else p.rate = 0;
     if (p.fade === 1) return;
@@ -146,8 +159,8 @@ export function createPoses(library, people) {
   function write(p) {
     mixed.fill(0);
     const k = p.fade * p.fade * (3 - 2 * p.fade);
-    if (k < 1) gather(p.before, p.beforePhase, 1 - k);
-    gather(p.clip, p.phase, k);
+    if (k < 1) take(p, p.before, p.beforePhase, 1 - k);
+    take(p, p.clip, p.phase, k);
     if (p.attention > 0.01) {
       aim(NECK, p.lookYaw * 0.35, p.lookPitch * 0.3, p.attention * 0.8);
       aim(HEAD, p.lookYaw * 0.85, p.lookPitch, p.attention);

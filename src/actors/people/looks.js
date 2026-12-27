@@ -7,6 +7,7 @@ const TURBANS = ['turban', 'turban_wide', 'turban_small'];
 const HATS = {
   merchant: ['turban', 'turban', 'turban_wide', 'turban_small', 'felt_hat', 'turban_wide'],
   chapan: ['fur_hat', 'felt_hat', 'turban_small', 'turban_wide', 'felt_cone', 'fur_hat', 'skullcap'],
+  traveller: ['turban_small', 'fur_hat'],
   scholar: ['turban_scholar', 'turban_scholar', 'turban_scholar', 'turban'],
   worker: ['turban_small', 'skullcap', 'turban_small', 'felt_cone'],
   guard: ['helmet'],
@@ -39,6 +40,7 @@ const KIN = {
 const WEALTH = {
   merchant: [0.35, 1],
   chapan: [0.1, 0.8],
+  traveller: [0.3, 0.6],
   scholar: [0.45, 0.45],
   worker: [0.05, 0.05],
   guard: [0.6, 0.6],
@@ -54,6 +56,7 @@ const ROBE_DYES = {
 const ROBE_PATTERNS = {
   merchant: ['stripes', 'plain', 'pinstripe', 'sprigs', 'ikat'],
   chapan: ['channels', 'quilt', 'stripes', 'channels', 'stripes'],
+  traveller: ['plain', 'pinstripe'],
   scholar: ['plain'],
   worker: ['plain', 'plain', 'pinstripe'],
   guard: ['lamellar'],
@@ -157,6 +160,8 @@ function colourRest({ look, set, cloth, paint }, { outfit, woman, hat, wealth, s
   const legs = r.pick(outfit === 'worker' || dervish ? [...PALE, 'indigo', 'grey'] : [pale, 'umber', 'indigo', 'wine', 'grey']);
   cloth('trousers', legs, pale, r.pick(['plain', 'plain', 'pinstripe']));
   cloth('boots', r.pick(['umber', 'walnut', 'soot', 'wine', ...(rich ? ['green', 'ochre'] : ['walnut', 'umber'])]), 'soot', 'felt', 6);
+  // seen from behind all day: leather that nobody takes for bare feet
+  if (outfit === 'traveller') cloth('boots', 'soot', 'umber', 'felt', 5);
   const scarf = r.pick(SCARVES[outfit] ?? SCARVES.others);
   const scarfPattern = r.pick(woman ? ['plain', 'plain', 'sprigs', 'discs', 'plain'] : ['plain', 'plain', 'pinstripe']);
   cloth('head_cloth', scarf, r.pick([scarf, scarf, second]), scarfPattern);
