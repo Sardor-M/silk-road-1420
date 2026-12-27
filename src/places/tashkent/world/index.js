@@ -130,9 +130,10 @@ export async function create(ctx) {
     puffs = createPuffs(tex, glow, haze),
     trail = createTrail(tex.track, heightAt);
   object.add(...beams.objects, birds.object, puffs.object, trail.object);
-  ctx.events.on('step', ({ x, z, speed = 1, heading }) => {
-    trail.stamp(x, z, heading ?? ctx.player?.heading ?? 0);
-    puffs.kick(x, heightAt(x, z), z, speed);
+  ctx.events.on('step', ({ x, z, speed = 1, heading, foot = false, raised = false }) => {
+    if (raised) return;
+    if (!foot) trail.stamp(x, z, heading);
+    puffs.kick(x, heightAt(x, z), z, foot ? speed * 0.4 : speed);
   });
 
   const lamps = site.lamps.map(({ position, ...options }) => ({

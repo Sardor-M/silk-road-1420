@@ -74,9 +74,10 @@ export async function create(ctx) {
     trail.object,
   );
 
-  ctx.events.on('step', ({ x, z, speed = 1, heading }) => {
-    trail.stamp(x, z, heading ?? ctx.player?.heading ?? 0);
-    puffs.kick(x, heightAt(x, z), z, speed);
+  ctx.events.on('step', ({ x, z, speed = 1, heading, foot = false, raised = false }) => {
+    if (raised) return;
+    if (!foot) trail.stamp(x, z, heading);
+    puffs.kick(x, heightAt(x, z), z, foot ? speed * 0.4 : speed);
   });
   const setTime = (name) => {
     // the sun is so low at dusk that a garden wall would put the whole square in shade

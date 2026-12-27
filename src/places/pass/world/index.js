@@ -120,13 +120,14 @@ export async function create(ctx) {
     }
     return best[3];
   }
-  ctx.events.on('step', ({ x, z, speed, heading }) => {
+  ctx.events.on('step', ({ x, z, speed, heading, foot = false, raised = false }) => {
+    if (raised) return;
     const bank = brookAt(x, z);
     if (bank < 0) {
       splashes.kick(x, waterAt(x, z), z, speed);
     } else {
-      puffs.kick(x, heightAt(x, z), z, speed * Math.min(1, bank / 3));
-      trail.stamp(x, z, heading, 0.75);
+      puffs.kick(x, heightAt(x, z), z, speed * Math.min(1, bank / 3) * (foot ? 0.4 : 1));
+      if (!foot) trail.stamp(x, z, heading, 0.75);
     }
   });
   fillNearby(maps, light);

@@ -20,7 +20,6 @@ import {
   cameraPosition,
   time,
   instanceIndex,
-  cameraViewMatrix,
   rotate,
   uint,
   hash,
@@ -201,27 +200,22 @@ export function createTrail(map, heightAt) {
   const now = uniform(0);
   const made = instancedBufferAttribute(birth),
     t = texture(map, uv());
-  const material = new THREE.MeshStandardNodeMaterial({
+  // only darkens what is under it: with a light of its own it would glow in the shade
+  const material = new THREE.MeshBasicNodeMaterial({
     transparent: true,
     depthWrite: false,
-    roughness: 0.96,
     polygonOffset: true,
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2,
   });
   const deep = t.b.sub(0.5).mul(50);
-  material.colorNode = vec3(0.17, 0.125, 0.082); // pressed soil is darker, whatever ground it lies on
+  material.colorNode = vec3(0.012, 0.008, 0.005);
   material.opacityNode = t.a
     .mul(smoothstep(95, 50, now.sub(made.x)))
     .mul(smoothstep(0, 0.12, now.sub(made.x)))
-    .mul(deep.mul(-0.04).add(0.42).clamp(0.12, 0.62))
+    .mul(deep.mul(-0.035).add(0.24).clamp(0.08, 0.42))
     .mul(made.y);
-  const s = t.rg.mul(2).sub(1);
   const mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.34, 0.34).rotateX(-Math.PI / 2), material, COUNT);
-  const yaw = new THREE.InstancedBufferAttribute(new Float32Array(COUNT), 1).setUsage(THREE.DynamicDrawUsage);
-  const flat = rotate(s, instancedBufferAttribute(yaw));
-  material.normalNode = vec3(flat.x.negate(), 1, flat.y.negate()).normalize().transformDirection(cameraViewMatrix);
-  mesh.receiveShadow = true;
   mesh.frustumCulled = false;
   mesh.renderOrder = 1;
   const m = new THREE.Matrix4();
@@ -245,8 +239,7 @@ export function createTrail(map, heightAt) {
       tilt.setFromUnitVectors(up, n).multiply(q);
       mesh.setMatrixAt(i, m.compose(p.set(x, heightAt(x, z) + 0.005, z), tilt, one));
       birth.setXY(i, clock, strength);
-      yaw.setX(i, -(heading + Math.PI));
-      mesh.instanceMatrix.needsUpdate = birth.needsUpdate = yaw.needsUpdate = true;
+      mesh.instanceMatrix.needsUpdate = birth.needsUpdate = true;
     },
     update(t) {
       clock = now.value = t;
