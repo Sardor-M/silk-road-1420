@@ -30,7 +30,7 @@ jobs:
     steps:
       - name: Say why nothing happens
         if: env.HAS_KEY != 'true'
-        run: echo "::notice::No secret named ANTHROPIC_API_KEY, so Claude does not review. See the README."
+        run: echo "::notice::No secret named ANTHROPIC_API_KEY, so Claude does not review. See docs/HOSTING.md."
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.HAS_KEY == 'true'
         with:

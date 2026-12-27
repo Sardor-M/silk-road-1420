@@ -18,7 +18,9 @@ A place lists `spots` and `paths` (see `docs/JOURNEY.md`). A spot is `{ kind, x,
 | seated, on the ground at `y` | `sit` `sit_sell` `sit_read` `sit_talk` `sit_bow` `sit_lute` `sit_knead` (dough in a wooden bowl) |
 | walking, for people on `paths` | `walk` `walk_folded` `walk_behind` `walk_staff` `walk_shoulder` `walk_head` `walk_hold` `walk_lead` (a rope in the hand) `run` |
 
-Outfits: merchant, chapan, scholar, worker, guard, woman, dervish, child, seated.
+`own_stand`, `own_walk` and `own_run` belong to the visitor seen from behind. `src/game/hero.js` mixes them by speed (`p.gait`), so the feet never slide.
+
+Outfits: traveller (the visitor's coat), merchant, chapan, scholar, worker, guard, woman, dervish, child, seated.
 Faces: persian, tajik, turkic, steppe, elder, elder_turkic, indian, chinese, woman, woman_persian, woman_turkic, woman_old, child, girl.
 
 ## What they do by themselves

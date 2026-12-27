@@ -1,6 +1,6 @@
 name: Publish to GitHub Pages
 
-# Started by hand, and only once the repository variable PAGES_ENABLED is "true". See the README.
+# Started by hand, and only once the repository variable PAGES_ENABLED is "true". See docs/HOSTING.md.
 on:
   workflow_dispatch:
 
