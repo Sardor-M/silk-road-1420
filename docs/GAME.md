@@ -39,7 +39,9 @@ On a phone, hold a finger down to ride and push it up to gallop. The journal, th
 
 There is always one goal in the upper left corner, and a silk thread on the ground and on the small map leads there. Without a job, `proposal()` in `src/game/index.js` chooses it: first the letter, then one job nearby, the traditional game, and the road to the next place. A job that was refused is not proposed again on this visit. *Show the way* in the journal leads to any other job, and the menu turns the thread off.
 
-Keys are taught one at a time by `src/ui/hints.js`, when they help: the bow beside a gourd, greeting beside a person, the journal after the first job. A hint goes as soon as you have done it and never comes back.
+The lower right corner says how you travel (`src/ui/ways.js`): *On foot*, *Camel* and *Carpet*, or `1`, `2` and `3`. The one you are on is lit, and a camel that is far away comes by itself. The keys worth knowing on that way stand above it; `W A S D` are not among them, because everybody knows them. They light up when pressed and work with the mouse too. They fold away after a while, and `?` brings them back.
+
+What needs its moment is taught by `src/ui/hints.js`: the bow beside a gourd, greeting beside a person, the journal after the first job. A hint goes as soon as you have done it and never comes back.
 
 ## A job
 ```js
@@ -99,6 +101,8 @@ node tools/game/check.mjs [place …]        # can everybody be reached, and is 
 node tools/game/play.mjs [place or job …]  # a rider plays the jobs from offer to pay
 node tools/game/traditional.mjs [place …]  # a steady hand plays the traditional games to the end
 node tools/game/keys.mjs [webgl]           # talking, trading, greeting, shooting and paying, with real keys
+node tools/game/walk.mjs [place …] [--wander]  # walks with real keys: no jolts, no camera in a wall, no climbing on air
+node tools/game/ways.mjs [place …]         # camel, foot, carpet and back with the buttons on the screen
 node tools/game/voices.mjs [place] [en|uz] # never a babble of voices, and everybody speaks in words
 node tools/game/layout.mjs [en | uz]       # no words or buttons on top of each other, from a wide window to a phone
 ```

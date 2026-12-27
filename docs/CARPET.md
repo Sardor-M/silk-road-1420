@@ -1,6 +1,6 @@
 # The flying carpet
 
-`F` calls it, and `F` lands it. It glides by itself; the mouse steers, `W` and `S` change the pace, `Space` and `C` the height, `Shift` is a rush. On a phone one finger steers and a button rushes; on a gamepad the left stick steers. The code is in `src/carpet/`.
+`F` or `3` calls it; `F`, `1` or `2` lands it, `2` with the camel waiting behind you. It glides by itself; the mouse steers, `W` and `S` change the pace, `Space` and `C` the height, `Shift` is a rush. On a phone one finger steers and a button rushes; on a gamepad the left stick steers. The code is in `src/carpet/`.
 
 | File | What it does |
 |---|---|
@@ -21,6 +21,7 @@
 - **Solid things.** Every mesh of the place's own modules is solid, except transparent, skinned and generated ones. Trees tell their crowns in `userData.crowns`. Set `userData.crowns` in the same way for anything large that is made in a shader.
 - **Range.** Add a line to `ranges.js` when the place looks good further out, or worse. Past the line the carpet turns back within 40 m, and the air is as thick high up as `ARRIVALS[id].haze` says.
 - **Moving things.** Set `userData.moves` on a mesh that runs, flies or blows about, or it is a wall for ever where it stood at the start.
+- **Awnings.** Over a full street there may be no clear way down. The carpet then takes the one that brushes the least cloth.
 - **Water.** The carpet does not land where `sound.wet(x, z)` of the place is true.
 - **People** look up, wave, duck and step aside by themselves when `ctx.player.flying` is true (`src/actors/people/`).
 

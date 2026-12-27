@@ -19,6 +19,7 @@ First public version.
 - A small map, a journal, a view from behind on foot, jumping and galloping, pots that break and a town guard that minds.
 - Things to pick up, people to talk to, small hidden scenes, and a notebook that remembers them.
 - Sound and music made in the browser.
+- Buttons and keys to change between foot, camel and carpet at any time, with the useful keys of each beside them.
 - A silk thread on the ground that leads to the next goal, and hints that teach one key at a time.
 - Spoken words for everybody in the story, in English and Uzbek, with voices made by open speech models.
 - Four times of day, a photo mode and links to an exact spot.

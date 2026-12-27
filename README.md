@@ -50,6 +50,8 @@ npm run preview    # http://localhost:4173
 
 ## Controls
 
+`1` on foot, `2` on the camel, `3` on the carpet, wherever you are. The same three buttons stand in the lower right corner, with the keys worth knowing above them; `?` hides and shows those.
+
 | On the camel     |                                |
 | ---------------- | ------------------------------ |
 | `W` `S`, `A` `D` | ride, stop and back up; turn   |

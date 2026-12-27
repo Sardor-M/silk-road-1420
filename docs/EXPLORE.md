@@ -1,6 +1,6 @@
 # On foot: walking and touching
 
-`E` gets off the camel. From there you walk with `W A S D`, look with the mouse (one click locks it, dragging works too), hurry with `Shift`, touch with `E`, call the camel with `C` and open the notebook with `N`. `F` calls the flying carpet, see [CARPET.md](CARPET.md). On a phone the left thumb walks and the right one looks; a gamepad works as well. The code is in `src/explore/`, the riding in `src/ride/`.
+`E` or `1` gets off the camel, `2` brings you back onto it. From there you walk with `W A S D`, look with the mouse (one click locks it, dragging works too), hurry with `Shift`, touch with `E`, call the camel with `C` and open the notebook with `N`. `F` calls the flying carpet, see [CARPET.md](CARPET.md). On a phone the left thumb walks and the right one looks; a gamepad works as well. The code is in `src/explore/`, the riding in `src/ride/`.
 
 ## Give a place something to touch
 Create `src/places/<id>/things.js`. It is found by its name, loaded after everything else, and called once:
@@ -73,7 +73,7 @@ Taken into the hand, turned under a soft light, put back where it was.
 `reach(hand, point, { fingers, turn, contact, time })`, `hands.to(hand, pose, seconds)`, `hands.rest()`, `wait(s)`, `during(s, (share, seconds) => …)`, `until(test)`, `eachFrame(fn)` (returns a stop function), `sound(name, { at, level, rate })`, `turnTo(point, s)`, `caption({ title, text })`, `pressed()`, `vector({ x, y, z })`. Hands are `'left'`, `'right'` or, in `hands.to`, `'both'`; poses and fingers are listed in `src/explore/visitor/poses.js`. Everything stops by itself while a menu is open, so never use `setTimeout`.
 
 ## Ground and walls
-- Floors are read from the place's own meshes: stairs up to 40 cm a step, plinths, roofs. Nothing has to be described. Transparent, instanced and skinned meshes are not floors, nor is a mesh that covers more than 0.2 km²: that is the land, which `heightAt` describes.
+- Floors are read from the place's own meshes: stairs up to 40 cm a step, plinths, roofs. Nothing has to be described. Transparent, instanced and skinned meshes and those with `userData.moves` are not floors, nor is a mesh that covers more than 0.2 km²: that is the land, which `heightAt` describes.
 - Walls come from the same collision shapes as for the camel. `stops: 'camel'` marks a shape that only people may pass, such as a stair; `stops: 'foot'` one that only people meet, such as the walls behind it.
 - `place.foot` is optional: `{ playable: { minX, maxX, minZ, maxZ }, start: { x, z, heading } }`. The first is a larger area for walkers, the second starts the place on foot.
 
