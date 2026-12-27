@@ -8,6 +8,10 @@ const ACTIONS = {
   Escape: 'menu',
   KeyE: 'touch',
   KeyB: 'bell',
+  Digit1: 'onFoot',
+  Digit2: 'onCamel',
+  Digit3: 'onCarpet',
+  Slash: 'keys',
   KeyC: 'call',
   KeyN: 'notebook',
   KeyF: 'fly',
@@ -300,6 +304,15 @@ export function createInput(canvas, events) {
     lock() {
       canvas.requestPointerLock?.()?.catch?.(() => {});
     },
+    /** A key pressed on the screen. */
+    hold(code, on) {
+      if (on === keys.has(code)) return;
+      if (on) keys.add(code);
+      else keys.delete(code);
+      if (on && ACTIONS[code]) events.emit('action', ACTIONS[code]);
+    },
+    /** The mouse steers nowhere until it moves over the picture again. */
+    rest: letGo,
     unlock() {
       if (locked()) document.exitPointerLock();
     },

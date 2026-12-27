@@ -73,7 +73,6 @@ const VERBS = {
 
 const WORDS = {
   en: {
-    getOff: 'get off',
     getUp: 'Stand up',
     putBack: 'Put it back',
     goOn: 'Go on',
@@ -94,6 +93,8 @@ const WORDS = {
     fedNote: 'It chews sideways and looks past you, as if the bread had been its own idea.',
     hintFoot: 'Left thumb walks, right thumb looks. Tap a star to touch things.',
     keys: [
+      ['1 2 3', 'on foot, camel, carpet'],
+      ['?', 'show or hide the keys'],
       ['E', 'get off, touch, talk, climb back on'],
       ['W A S D', 'on foot: walk and step aside'],
       ['Mouse', 'on foot: click, then look around'],
@@ -109,7 +110,6 @@ const WORDS = {
     ],
   },
   uz: {
-    getOff: 'tushish',
     getUp: 'Turish',
     putBack: 'Joyiga qoʻyish',
     goOn: 'Davom etish',
@@ -130,6 +130,8 @@ const WORDS = {
     fedNote: 'Yonlamasiga kavshab, sizga qaramaydi ham: goʻyo nonni oʻzi topgandek.',
     hintFoot: 'Chap bosh barmoq bilan yuring, oʻngi bilan qarang. Ushlash uchun yulduzchani bosing.',
     keys: [
+      ['1 2 3', 'yayov, tuya, gilam'],
+      ['?', 'tugmalarni koʻrsatish yoki yashirish'],
       ['E', 'tushish, ushlash, gaplashish, qayta minish'],
       ['W A S D', 'yayov: yurish va yonga qadam'],
       ['Sichqoncha', 'yayov: bosing va atrofga qarang'],

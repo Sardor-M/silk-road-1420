@@ -927,6 +927,167 @@ html:has(> .credits-page) {
   }
 }
 
+/* How you travel, and the keys for it: the lower right corner, where the hand on the mouse is */
+.travel {
+  position: absolute;
+  right: max(26px, env(safe-area-inset-right));
+  bottom: max(26px, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  transition:
+    opacity 0.3s,
+    visibility 0s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.travel.is-away,
+#ui:has(.cross.shown) .travel {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
+}
+#ui.uses-touch .travel,
+#ui.at-play .travel {
+  display: none;
+}
+.travel-keys {
+  display: grid;
+  gap: 5px;
+  padding: 12px 12px 10px 18px;
+  background: rgb(15 37 83 / 0.82);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
+}
+.travel-keys.shown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.3s;
+}
+#ui .travel-keys p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 18px;
+  line-height: 1;
+}
+#ui .travel-keys p > span:first-child {
+  padding-top: 3px;
+}
+.travel .caps {
+  display: flex;
+  gap: 4px;
+}
+#ui .travel kbd {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 3px 7px 0;
+  background: var(--glaze);
+  color: var(--cobalt-deep);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: none;
+  transition: background 0.12s;
+}
+#ui .travel kbd.is-wide {
+  background: none;
+  color: var(--glaze);
+  box-shadow: inset 0 0 0 1px var(--glaze-soft);
+  cursor: default;
+}
+#ui .travel kbd.is-down {
+  background: var(--turquoise);
+}
+.travel-row {
+  display: flex;
+  background: rgb(15 37 83 / 0.82);
+  pointer-events: auto;
+}
+#ui .travel-way {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 12px;
+  font-size: 18px;
+  line-height: 1;
+  transition: background 0.2s;
+}
+#ui .travel-way span:nth-child(2) {
+  padding-top: 3px;
+}
+#ui .travel-way kbd {
+  min-width: 22px;
+  height: 22px;
+  padding: 3px 5px 0;
+  font-size: 15px;
+  background: rgb(236 226 203 / 0.2);
+  color: var(--glaze);
+}
+#ui .travel-way:hover:not(.is-on),
+#ui .travel-help:hover {
+  background: var(--cobalt-light);
+}
+#ui .travel-way.is-on {
+  background: var(--glaze);
+  color: var(--cobalt-deep);
+  cursor: default;
+}
+#ui .travel-way.is-on kbd {
+  display: none;
+}
+#ui .travel-way.is-coming {
+  background: var(--turquoise);
+  color: var(--cobalt-deep);
+}
+#ui .travel-help {
+  width: 40px;
+  height: 46px;
+  padding-top: 3px;
+  font-size: 21px;
+  line-height: 1;
+  border-left: 1px solid rgb(236 226 203 / 0.25);
+}
+#ui .round.is-on {
+  background: var(--glaze);
+  color: var(--cobalt-deep);
+}
+@media (max-width: 1500px) {
+  #ui:has(.speech.shown) .travel {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (max-width: 1180px) {
+  #ui .travel-way span:nth-child(2) {
+    display: none;
+  }
+}
+@media (min-width: 701px) and (max-width: 860px) {
+  #ui:not(.uses-touch) .hud:not(.in-air) .hint.is-lesson {
+    bottom: 88px;
+  }
+}
+@media (max-height: 600px), (max-width: 700px) {
+  .travel-keys,
+  .travel-keys.shown {
+    display: none;
+  }
+  #ui .travel-help {
+    display: none;
+  }
+}
+
 /* The painted map of the road. The label is a text panel inside the picture, as in the manuscripts */
 .route {
   position: absolute;

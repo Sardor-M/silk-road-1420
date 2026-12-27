@@ -2,6 +2,8 @@ import { h, show } from './dom.js';
 import { watchGuide } from './guided.js';
 import { createHints } from './hints.js';
 import { createShade } from './shade.js';
+import { createWays, WAYS } from './ways.js';
+import { wayWord } from './words/ways.js';
 import { text, findText } from './text.js';
 import { word } from '../explore/words.js';
 import { carpetWord } from '../carpet/words.js';
@@ -10,32 +12,25 @@ const ICONS = {
   view: '<path d="M2 12c3-5 6.5-7.5 10-7.5S19 7 22 12c-3 5-6.5 7.5-10 7.5S5 17 2 12Z"/><circle cx="12" cy="12" r="3.2"/>',
   time: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-  touch: '<path d="M8 3v11.500c0 1 .5 1.500 1.500 1.700l7 1.600c1.500.4 2 1.200 2 2.700H6c-1.500 0-2-.5-2-2V3ZM4 7h4"/>',
-  call:
-    '<path d="M5 9.500c0-2 1.500-3.500 3.500-3.500 3 0 3.500 4 6 4s2.500-2 5-2' +
-    'M5 16.500c0-1.500 1.500-2.500 3.500-2.500 3 0 3.500 3 6 3s2.500-1.500 5-1.500"/>',
+  foot: '<path d="M8 3v11.500c0 1 .5 1.500 1.500 1.700l7 1.600c1.500.4 2 1.200 2 2.700H6c-1.500 0-2-.5-2-2V3ZM4 7h4"/>',
+  ride:
+    '<path d="M2.500 7l2.600-1.600 1.500.6v4.300c0 1.600 1.400 2.100 2.200.9.900-1.300 1-4.700 2.700-4.700s1.700 2.700 2.900 2.700 1.200-2.700 2.900-2.700c2.300 0 3.200 2.300 3.200 5.200V19' +
+    'M17.500 19v-4.500h-6V19M8.500 19v-6"/>',
   notebook:
     '<path d="M5 4h11.500A2.500 2.500 0 0 1 19 6.500V20H7.500A2.500 2.500 0 0 1 5 17.500Z' +
     'M5 17.500A2.500 2.500 0 0 1 7.500 15H19M9 8h6"/>',
   journal:
     '<path d="M12 3l2.600 4.700 5.400-.6-2.200 4.900 2.200 4.900-5.400-.6L12 21l-2.600-4.700-5.400.6 2.200-4.900L4 7.100l5.400.6Z"/>',
-  fly:
+  carpet:
     '<path d="M3 15.500c2.500-2.500 5 1.500 9-.5s5.500-3 9-1.500l-2-5c-3-1-4.500 0-8 1.500s-5.500-1-8.500 1Z' +
     'M5 18.500l-.5 2M9 18.500v2M14 17l.5 2"/>',
-  land: '<path d="M12 4v10M7.500 10l4.500 4.500 4.500-4.500M4 19.500h16"/>',
   rush: '<path d="M4 6l6 6-6 6M12 6l6 6-6 6"/>',
 };
 const BUTTONS = {
-  ride: {
-    touch: () => word('getOff'),
-    view: () => text('changeView'),
-    time: () => text('nextTime'),
-    fly: () => carpetWord('fly'),
-    menu: () => text('menu'),
-  },
-  foot: { fly: () => carpetWord('fly'), call: () => word('call'), notebook: () => word('notebook'), menu: () => text('menu') },
-  carpet: { rush: () => carpetWord('rush'), land: () => carpetWord('land'), menu: () => text('menu') },
-  tour: { land: () => carpetWord('land'), menu: () => text('menu') },
+  ride: { view: () => text('changeView'), time: () => text('nextTime'), menu: () => text('menu') },
+  foot: { notebook: () => word('notebook'), menu: () => text('menu') },
+  carpet: { rush: () => carpetWord('rush'), menu: () => text('menu') },
+  tour: { menu: () => text('menu') },
 };
 
 function icon(name) {
@@ -54,7 +49,8 @@ export function createHud(ctx) {
   const touch = h('div.touch'),
     stick = h('div.thumb', { ariaHidden: 'true' }, h('i'));
   const hints = createHints(ctx, { usesTouch: () => !!element.closest('.uses-touch') });
-  const element = h('section.hud', {}, caption, hints.element, stick, touch);
+  const ways = createWays(ctx, { icon });
+  const element = h('section.hud', {}, caption, hints.element, stick, touch, ways.element);
 
   let place = null,
     candidate = null,
@@ -147,15 +143,29 @@ export function createHud(ctx) {
   }
 
   function buildButtons() {
-    const press = (name) => (e) => {
-      events.emit('action', name === 'land' ? 'fly' : name);
-      e.currentTarget.blur();
-    };
-    const buttons = Object.entries(BUTTONS[mode] ?? {});
+    const button = (name, label, action, on = false) =>
+      h(
+        `button.round${on ? '.is-on' : ''}`,
+        {
+          type: 'button',
+          ariaLabel: label,
+          title: label,
+          onclick: (e) => {
+            events.emit('action', action);
+            e.currentTarget.blur();
+          },
+        },
+        icon(name),
+      );
+    const own = BUTTONS[mode],
+      now = mode === 'tour' ? 'carpet' : mode;
     touch.replaceChildren(
-      ...buttons.map(([name, label]) =>
-        h('button.round', { type: 'button', ariaLabel: label(), title: label(), onclick: press(name) }, icon(name)),
-      ),
+      ...(own
+        ? [
+            ...Object.entries(WAYS).map(([way, { action }]) => button(way, wayWord(way), action, way === now)),
+            ...Object.entries(own).map(([name, label]) => button(name, label(), name)),
+          ]
+        : []),
     );
   }
   events.on('hint', setMode);
@@ -178,10 +188,12 @@ export function createHud(ctx) {
       fill();
       buildButtons();
       hints.translate();
+      ways.translate();
     },
     start() {
       active = true;
       hints.start();
+      ways.start();
     },
     update(dt, player) {
       if (!active || !player) return;
@@ -189,6 +201,7 @@ export function createHud(ctx) {
       shade.update();
       element.classList.toggle('on-tour', !!ctx.params.tour);
       hints.update(dt, (hushed() && mode !== 'tour') || lit || !!ctx.game?.busy);
+      ways.update(dt);
       if (hushed()) return;
       if (showing && !spoken && (left -= dt) <= 0) next();
       clock -= dt;

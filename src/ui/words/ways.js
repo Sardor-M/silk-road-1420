@@ -1,0 +1,53 @@
+import { getLanguage } from '../text.js';
+
+/** The three ways to travel and what the keys do on each. [key] is a key, the rest its meaning. */
+const WAYS = {
+  en: {
+    foot: 'On foot',
+    ride: 'Camel',
+    carpet: 'Carpet',
+    coming: 'Coming',
+    keys: 'Show or hide the keys',
+    touch: 'talk, touch things',
+    greet: 'greet people',
+    run: 'run',
+    jump: 'jump',
+    look: 'look around',
+    gallop: 'gallop',
+    bow: 'hold for the bow',
+    bell: 'ring the bell',
+    time: 'change the hour',
+    view: 'change the view',
+    photo: 'take a picture',
+    steer: 'steer',
+    height: 'up, down',
+    rush: 'rush',
+    self: 'steer yourself',
+    mouse: 'Mouse',
+  },
+  uz: {
+    foot: 'Yayov',
+    ride: 'Tuya',
+    carpet: 'Gilam',
+    coming: 'Kelyapti',
+    keys: 'Tugmalarni koʻrsatish yoki yashirish',
+    touch: 'gaplashish, ushlash',
+    greet: 'salomlashish',
+    run: 'yugurish',
+    jump: 'sakrash',
+    look: 'atrofga qarash',
+    gallop: 'choptirish',
+    bow: 'kamon, bosib turing',
+    bell: 'qoʻngʻiroq chalish',
+    time: 'vaqtni almashtirish',
+    view: 'koʻrinishni almashtirish',
+    photo: 'suratga olish',
+    steer: 'burilish',
+    height: 'yuqoriga, pastga',
+    rush: 'shiddat',
+    self: 'oʻzingiz boshqaring',
+    mouse: 'Sichqoncha',
+  },
+};
+
+export const wayWord = (key) => WAYS[getLanguage()][key];

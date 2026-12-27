@@ -10,35 +10,34 @@ const FAR_CAMEL = 14; // metres
 
 /**
  * What a newcomer has to know, in this order, one at a time. `done` ends a hint as soon as the visitor has done it, `when` holds it
- * back until it is useful, `calm` asks for some seconds of peace before it, `seconds` is how long it stays. `touch` is the line for fingers, null where a finger needs none.
+ * back until it is useful, `calm` asks for some seconds of peace before it, `seconds` is how long it stays. `touch` is the line for fingers, null where a finger needs none. `keys: null`: the list of keys says it already.
  */
 const LESSONS = {
   ride: [
-    { id: 'ride', touch: 'rideTouch', done: (now, start) => now.way - start.way > 5 },
-    { id: 'steer', touch: 'steerTouch', done: (now, start) => Math.abs(now.heading - start.heading) > 0.3 },
-    { id: 'gallop', touch: 'gallopTouch', when: (now) => now.game, done: (now) => now.speed > 4 },
+    { id: 'ride', keys: null, touch: 'rideTouch', done: (now, start) => now.way - start.way > 5 },
+    { id: 'steer', keys: null, touch: 'steerTouch', done: (now, start) => Math.abs(now.heading - start.heading) > 0.3 },
+    { id: 'gallop', keys: null, touch: 'gallopTouch', when: (now) => now.game, done: (now) => now.speed > 4 },
     { id: 'thread', touch: 'thread', when: (now) => now.game?.thread, seconds: 7 },
     { id: 'bow', touch: 'bowTouch', when: (now) => now.game?.gourd, done: (now) => now.game?.pull },
     { id: 'greet', touch: null, when: (now) => now.game?.person && now.speed < 3, calm: CALM },
     { id: 'journal', touch: null, when: (now) => now.game?.worked, calm: 3 },
-    { id: 'off', touch: 'offTouch', calm: CALM },
-    { id: 'fly', touch: 'flyTouch', when: (now) => now.carpet, calm: CALM },
+    { id: 'off', keys: null, touch: 'offTouch', calm: CALM },
+    { id: 'fly', keys: null, touch: 'flyTouch', when: (now) => now.carpet, calm: CALM },
     { id: 'menu', touch: null, calm: CALM },
   ],
   foot: [
-    { id: 'walk', touch: 'walkTouch', done: (now, start) => now.way - start.way > 2 },
+    { id: 'walk', keys: null, touch: 'walkTouch', done: (now, start) => now.way - start.way > 2 },
     { id: 'look', touch: 'lookTouch', done: (now, start) => now.locked || Math.abs(now.heading - start.heading) > 0.5 },
     { id: 'star', keys: null, touch: 'starTouch', when: (now) => now.focus },
     { id: 'notebook', touch: null, when: (now) => now.touched },
-    { id: 'call', touch: null, when: (now) => now.camel > FAR_CAMEL },
-    { id: 'fly', touch: 'flyTouch', when: (now) => now.carpet },
+    { id: 'call', keys: null, touch: 'callTouch', when: (now) => now.camel > FAR_CAMEL },
+    { id: 'fly', keys: null, touch: 'flyTouch', when: (now) => now.carpet },
   ],
   carpet: [
-    { id: 'airSteer', touch: 'airSteerTouch', seconds: 7 },
-    { id: 'airSpeed', touch: null, seconds: 7 },
-    { id: 'airHeight', touch: 'airHeightTouch', seconds: 7 },
-    { id: 'airRush', touch: 'airRushTouch', seconds: 7 },
-    { id: 'land', touch: 'landTouch', seconds: 7 },
+    { id: 'airSteer', keys: null, touch: 'airSteerTouch', seconds: 7 },
+    { id: 'airHeight', keys: null, touch: 'airHeightTouch', seconds: 7 },
+    { id: 'airRush', keys: null, touch: 'airRushTouch', seconds: 7 },
+    { id: 'land', keys: null, touch: 'landTouch', seconds: 7 },
   ],
   tour: [{ id: 'tourLook', touch: 'tourLook', seconds: 6, when: (now) => now.flown < LATE }],
 };
