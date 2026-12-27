@@ -1,0 +1,33 @@
+/** Names shown while riding, in English and Uzbek. A key and its note: `gate`, `gateNote`. */
+export const WORDS = {
+  en: {
+    tashkent: 'Tashkent',
+    tashkentNote: 'The caravan leaves this morning. Samarkand is nine days away.',
+    day: 'Morning',
+    lane: 'Lane of courtyards',
+    laneNote: 'Mud-brick houses turn their backs to the street. Life goes on behind the walls.',
+    market: 'Covered market',
+    marketNote: 'Reed mats keep the sun off silk and melons. In the yard they are loading camels.',
+    square: 'Pond square',
+    squareNote: 'Drivers eat under the mulberry trees and water their animals before the road.',
+    gate: 'South gate',
+    gateNote: 'The gate opens at sunrise and closes at dusk.',
+    road: 'Samarkand road',
+    roadNote: 'Orchards and poplars first, then the open steppe.',
+  },
+  uz: {
+    tashkent: 'Toshkent',
+    tashkentNote: 'Karvon bugun ertalab yoʻlga chiqadi. Samarqandgacha toʻqqiz kunlik yoʻl.',
+    day: 'Ertalab',
+    lane: 'Hovlilar koʻchasi',
+    laneNote: 'Paxsa uylar koʻchaga orqa oʻgirgan. Hayot devorlar ortida oʻtadi.',
+    market: 'Usti yopiq bozor',
+    marketNote: 'Qamish boʻyralar ipak va qovunlarni oftobdan saqlaydi. Hovlida tuyalarga yuk ortilmoqda.',
+    square: 'Hovuz maydoni',
+    squareNote: 'Tuyakashlar yoʻl oldidan tut soyasida ovqatlanib, hayvonlarini sugʻoradi.',
+    gate: 'Janubiy darvoza',
+    gateNote: 'Darvoza quyosh chiqqanda ochiladi, shom tushganda yopiladi.',
+    road: 'Samarqand yoʻli',
+    roadNote: 'Avval bogʻlar va teraklar, keyin ochiq dasht.',
+  },
+};
