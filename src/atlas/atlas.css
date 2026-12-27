@@ -1,0 +1,342 @@
+.atlas,
+.atlas-cover {
+  position: absolute;
+  inset: 0;
+  background: #0a1430 center / cover;
+  pointer-events: auto;
+  overflow: hidden;
+}
+.atlas {
+  outline: none;
+  touch-action: none;
+  cursor: grab;
+}
+.atlas:active {
+  cursor: grabbing;
+}
+.atlas.waiting {
+  pointer-events: none;
+}
+.atlas .sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.atlas.ready .sky {
+  opacity: 1;
+}
+/* never the short form here: it would also reset the size, and the clouds would repeat like tiles */
+.atlas.flying {
+  background-color: transparent;
+  background-image: none;
+  cursor: default;
+}
+.atlas.open {
+  background-color: transparent;
+  background-image: none;
+  pointer-events: none;
+}
+.atlas.resting {
+  visibility: hidden;
+}
+.atlas-cover {
+  animation: atlas-close 0.8s both;
+}
+@keyframes atlas-close {
+  from {
+    opacity: 0;
+  }
+}
+
+.atlas .free {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.6s,
+    visibility 0s 0.6s;
+}
+.atlas .free.shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.2s 0.6s;
+}
+.atlas.introducing .tools,
+.atlas.introducing .foot {
+  opacity: 0;
+  visibility: hidden;
+}
+.atlas.flying .free {
+  transition:
+    opacity 0.3s 0.18s,
+    visibility 0s 0.48s;
+}
+/* everything written on the map */
+.atlas .lead,
+.atlas .tools,
+.atlas .foot {
+  text-shadow:
+    0 0 2px rgb(9 16 40 / 0.7),
+    0 1px 7px rgb(9 16 40 / 0.7),
+    0 0 20px rgb(9 16 40 / 0.6);
+}
+.atlas .lead {
+  position: absolute;
+  left: max(3vw, 26px);
+  bottom: max(3vh, 26px, env(safe-area-inset-bottom));
+}
+#ui .atlas .lead p {
+  font-size: 21px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+/* the quiet buttons on the map and on the tour: dark glass with a fine line */
+#ui .slim {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 0 18px 0 9px;
+  font-size: 18px;
+  line-height: 1.2;
+  color: #fffdf4;
+  text-align: left;
+  text-shadow: none;
+  background: rgb(9 16 40 / 0.62);
+  border: 1px solid rgb(255 253 244 / 0.36);
+  border-radius: 14px;
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s;
+}
+#ui .slim[hidden] {
+  display: none;
+}
+#ui .slim:hover,
+#ui .slim:focus-visible {
+  background: rgb(22 40 88 / 0.86);
+  border-color: rgb(255 253 244 / 0.75);
+}
+#ui .slim:active {
+  background: rgb(9 16 40 / 0.9);
+}
+#ui .atlas .whole-road {
+  margin-top: 12px;
+}
+.atlas .play {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #ffd98c;
+  border-radius: 50%;
+  transition: background-color 0.25s;
+}
+.atlas .play::after {
+  content: '';
+  position: absolute;
+  inset: 7px 6px 7px 9px;
+  background: #ffd98c;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: background-color 0.25s;
+}
+.atlas .whole-road:hover .play {
+  background: #ffd98c;
+}
+.atlas .whole-road:hover .play::after {
+  background: #0f2553;
+}
+.atlas.introducing .whole-road {
+  opacity: 0;
+  visibility: hidden;
+}
+.atlas .tools {
+  position: absolute;
+  right: max(2.4vw, 26px);
+  bottom: calc(max(3vh, 26px) + 40px);
+  display: grid;
+}
+#ui .atlas .round {
+  width: 50px;
+  height: 48px;
+  font-size: 28px;
+  line-height: 1;
+  padding-top: 0.12em;
+  color: #fff;
+  background: radial-gradient(closest-side, rgb(9 16 40 / 0.62), rgb(9 16 40 / 0.36) 58%, transparent);
+}
+#ui .atlas .round:hover,
+#ui .atlas .round:focus-visible {
+  color: #ffd98c;
+}
+#ui .atlas .back {
+  position: absolute;
+  left: max(3vw, 26px);
+  top: max(3vh, 26px, env(safe-area-inset-top));
+  width: 46px;
+  height: 46px;
+  justify-content: center;
+  padding: 0;
+  font-size: 23px;
+  animation: atlas-close 0.3s 0.25s both;
+}
+#ui .atlas:not(.settled) .back {
+  display: none;
+}
+.atlas .free::before,
+.atlas .free::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(9 18 44 / 0.55), rgb(9 18 44 / 0.16) 17%, transparent 30%);
+}
+/* a place that is settled on stands alone in the light */
+.atlas .free::after {
+  z-index: -1;
+  background: radial-gradient(75% 75% at 50% 46%, rgb(9 16 40 / 0.36), rgb(9 16 40 / 0.72));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.atlas.settled .free::after {
+  opacity: 1;
+}
+.atlas .free {
+  isolation: isolate;
+}
+.atlas .lead,
+.atlas .tools,
+.atlas .foot {
+  transition:
+    opacity 0.3s,
+    visibility 0s;
+}
+.atlas.settled .lead,
+.atlas.settled .tools,
+.atlas.settled .foot {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0s 0.25s;
+}
+.atlas .foot {
+  position: absolute;
+  right: max(2.4vw, 26px);
+  bottom: max(3vh, 26px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.atlas .languages {
+  display: flex;
+  gap: 12px;
+}
+#ui .atlas .foot .link {
+  opacity: 0.85;
+  text-decoration-color: transparent;
+}
+#ui .atlas .foot .link:hover,
+#ui .atlas .foot .link:focus-visible {
+  opacity: 1;
+  text-decoration-color: currentcolor;
+}
+#ui .atlas .languages [aria-pressed='true'] {
+  opacity: 1;
+  text-decoration-color: #ffd98c;
+}
+
+#ui .atlas .place {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#ui .atlas .place:focus-visible {
+  outline-offset: 0;
+}
+.atlas .status,
+.atlas-cover p {
+  position: absolute;
+  left: 50%;
+  bottom: max(7vh, 44px);
+  width: max-content;
+  max-width: 76vw;
+  translate: -50% 0;
+  isolation: isolate;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 21px;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow:
+    0 0 3px rgb(9 16 40 / 0.95),
+    0 0 8px rgb(9 16 40 / 0.85),
+    0 0 22px rgb(9 16 40 / 0.7);
+  transition: opacity 0.8s;
+}
+.atlas.flying .status,
+.atlas-cover p {
+  opacity: 1;
+}
+.atlas.open .status {
+  opacity: 0;
+}
+#ui .atlas .skip {
+  position: absolute;
+  right: max(2.4vw, 26px);
+  bottom: max(3vh, 26px, env(safe-area-inset-bottom));
+  min-width: 64px;
+  min-height: 48px;
+  font-size: 20px;
+  pointer-events: auto;
+  text-shadow:
+    0 0 4px rgb(9 16 40 / 0.8),
+    0 0 14px rgb(9 16 40 / 0.7);
+}
+
+@media (max-width: 699px) {
+  .atlas .lead {
+    left: 26px;
+    right: 76px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  #ui .atlas .lead p {
+    font-size: 20px;
+  }
+  .atlas .foot {
+    left: 26px;
+    right: 26px;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    justify-content: flex-start;
+    font-size: 13px;
+    gap: 0 16px;
+  }
+  .atlas .tools {
+    right: 26px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .atlas .free::before {
+    background: linear-gradient(to top, rgb(9 18 44 / 0.66), rgb(9 18 44 / 0.2) 24%, transparent 36%);
+  }
+  .atlas .status,
+  .atlas-cover p {
+    max-width: calc(100vw - 48px);
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-cover {
+    animation: none;
+  }
+  .atlas .free.shown {
+    transition: none;
+  }
+}

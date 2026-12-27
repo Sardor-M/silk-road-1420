@@ -1,0 +1,440 @@
+/* A place that has caught the eye: a small theatre of painted paper on the map, its name, and later the two ways to travel. */
+.stage {
+  --paper: #fbf4e4;
+  --wide: min(clamp(360px, 36vw, 620px), 76vh);
+  --small: 0.6;
+  --ground: 82.7%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  text-shadow:
+    0 0 2px rgb(9 16 40 / 0.75),
+    0 1px 7px rgb(9 16 40 / 0.75),
+    0 0 22px rgb(9 16 40 / 0.65);
+}
+.stage .spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.stage.shown .group {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.stage.settled .group,
+.stage.homing .group {
+  pointer-events: none;
+}
+.stage .figure {
+  position: absolute;
+  width: var(--wide);
+  translate: -50% calc(-1 * var(--ground));
+  transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--small));
+  transform-origin: 50% var(--ground);
+  opacity: 0;
+  transition: opacity 0.14s;
+}
+.stage.shown .figure {
+  opacity: 1;
+}
+/* both parts of the way to the middle take the time of the camera, so that together they make one straight path */
+.stage.settled .spot,
+.stage.homing .spot,
+.stage.settled .figure,
+.stage.homing .figure {
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.stage.home .spot {
+  transition: transform 0.25s;
+}
+.stage.settled .figure {
+  transform: none;
+}
+
+/* the dotted line from the star to the scene: a mask lets it draw itself, and take itself back */
+.stage .thread {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  transition: opacity 0.15s;
+}
+.stage .thread .drawn {
+  stroke: #fff;
+  stroke-width: 14;
+  stroke-linecap: butt;
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.05;
+  transition: stroke-dashoffset 0.15s 0.08s ease-in;
+}
+.stage.shown .thread .drawn {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.25s ease-out;
+}
+.stage .thread .shade,
+.stage .thread .dashes {
+  stroke-dasharray: 5 8;
+  stroke: #fff6e2;
+  stroke-width: 2.4;
+}
+.stage .thread .shade {
+  stroke: rgb(9 16 40 / 0.6);
+  stroke-width: 5.5;
+}
+.stage .thread .reach {
+  stroke: transparent;
+  stroke-width: 44;
+}
+.stage.shown:not(.settled, .homing) .thread .reach {
+  pointer-events: stroke;
+}
+.stage .thread circle {
+  fill: #1c418d;
+  stroke: #fff6e2;
+  stroke-width: 2.4;
+  opacity: 0;
+  transition: opacity 0.08s;
+}
+.stage.shown .thread circle {
+  opacity: 1;
+  transition: opacity 0.12s 0.2s;
+}
+.stage.settled .thread,
+.stage.homing .thread {
+  opacity: 0;
+}
+
+.stage .below {
+  position: absolute;
+  left: var(--dx);
+  top: calc(var(--dy) + var(--under));
+  translate: -50% 0;
+  width: max-content;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+#ui .stage .says {
+  position: relative;
+  width: max-content;
+  max-width: 250px;
+  font-size: 18.5px;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  color: #fffdf4;
+  text-shadow:
+    0 0 2px rgb(9 16 40),
+    0 0 6px rgb(9 16 40 / 0.95),
+    0 0 16px rgb(9 16 40 / 0.85);
+  isolation: isolate;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+/* a glow without an edge, so that the words stand out from the busiest ground */
+.stage .says::before {
+  content: '';
+  position: absolute;
+  inset: -26px -40px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(9 16 40 / 0.6), rgb(9 16 40 / 0.36) 55%, transparent);
+}
+#ui .stage.shown .says {
+  opacity: 1;
+  transition: opacity 0.25s 0.36s;
+}
+#ui .stage.settled .says,
+#ui .stage.homing .says {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+/* comes last and goes first */
+#ui .stage .go {
+  position: relative;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 0.08s,
+    translate 0s 0.1s;
+}
+.stage .go .face {
+  height: 42px;
+  padding: 0 28px;
+}
+#ui .stage.shown .go {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.2s 0.48s,
+    translate 0.25s 0.48s ease-out;
+}
+#ui .stage.settled .go,
+#ui .stage.homing .go {
+  opacity: 0;
+  transition: opacity 0.08s;
+}
+/* answers a little before the pointer has reached it */
+.stage .go::after {
+  content: '';
+  position: absolute;
+  inset: -12px -18px;
+}
+.stage .offer {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  width: min(660px, 100vw - 32px);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    visibility 0s 0.18s;
+}
+.stage.settled .offer {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s 0.3s,
+    transform 0.35s 0.3s ease-out;
+}
+#ui .stage h2 {
+  font-size: clamp(27px, 2.1vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+#ui .stage .today {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.stage .ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 272px));
+  justify-content: center;
+  gap: 16px;
+  margin-top: 22px;
+}
+/* what is pressed never moves: only its face rises under the pointer */
+#ui .stage .way {
+  display: block;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+.stage .face {
+  display: flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgb(5 10 28 / 0.32);
+  text-shadow: none;
+  white-space: nowrap;
+  transition:
+    transform 0.18s ease-out,
+    background-color 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.stage .way .face {
+  gap: 14px;
+  min-height: 78px;
+  padding: 8px 18px 8px 16px;
+  text-align: left;
+}
+.stage .carpet .face,
+.stage .go .face {
+  color: #10265a;
+  background: #f1f0e6;
+}
+.stage .camel .face {
+  color: #fffdf4;
+  background: rgb(9 16 40 / 0.78);
+  border-color: rgb(255 253 244 / 0.5);
+}
+.stage button:hover .face,
+.stage button:focus-visible .face {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(5 10 28 / 0.42);
+}
+.stage .carpet:hover .face,
+.stage .carpet:focus-visible .face,
+.stage .go:hover .face {
+  background: #fff;
+}
+.stage .camel:hover .face,
+.stage .camel:focus-visible .face {
+  background: rgb(22 40 88 / 0.92);
+  border-color: #fffdf4;
+}
+.stage button:active .face {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgb(5 10 28 / 0.4);
+}
+#ui .stage .way:focus-visible {
+  outline: 3px solid #ffd98c;
+  outline-offset: 5px;
+}
+/* the way that was chosen stays a moment longer than the other */
+.stage .way.taken .face {
+  transform: scale(1.03);
+  background: #ffd98c;
+  border-color: #ffd98c;
+  color: #10265a;
+}
+#ui .stage .way.passed {
+  opacity: 0.25;
+}
+.stage .sketch {
+  flex: none;
+  width: 64px;
+}
+.stage .sketch svg {
+  display: block;
+  overflow: visible;
+}
+.stage .sketch .live {
+  animation-play-state: paused;
+}
+.stage .way:hover .live,
+.stage .way:focus-visible .live,
+.stage .way.taken .live {
+  animation-play-state: running;
+}
+.stage .what,
+.stage .how {
+  display: block;
+}
+.stage .what {
+  font-size: 22px;
+  line-height: 1.15;
+}
+#ui .stage .how {
+  margin-top: 2px;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+/* the theatre */
+.stage .scene {
+  position: relative;
+  perspective: 1150px;
+  perspective-origin: 50% 20%;
+  aspect-ratio: 412 / 272;
+}
+.stage .theatre,
+.stage .theatre > div {
+  position: absolute;
+  inset: 0;
+}
+.stage .theatre {
+  transform-style: preserve-3d;
+  transform-origin: 50% 80%;
+  transform: rotateX(var(--nod, 0deg)) rotateY(var(--lean, 0deg));
+  transition: transform 0.35s ease-out;
+}
+.stage .theatre svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stage .sheet {
+  transform-origin: 50% 86%;
+  transform: translateZ(var(--z));
+  transition:
+    transform 0.38s cubic-bezier(0.25, 1.2, 0.4, 1),
+    opacity 0.1s;
+  transition-delay: calc(0.2s + var(--turn) * 0.05s);
+}
+.stage .paper * {
+  fill: var(--paper);
+  stroke: var(--paper);
+  stroke-width: 6;
+  opacity: 1;
+}
+.stage .paper [fill='none'] {
+  fill: none;
+}
+.stage .theatre > .plate {
+  inset: 44% -3% -12%;
+  transform: translateZ(-30px);
+  filter: drop-shadow(0 7px 8px rgb(20 14 34 / 0.45));
+  transition:
+    transform 0.3s 0.18s ease-out,
+    opacity 0.15s 0.18s;
+}
+.stage .cast {
+  transform-origin: 50% 82%;
+  transform: translate(3%, 0) skewX(-52deg) scaleY(-0.3);
+  opacity: 0.3;
+  filter: brightness(0) blur(3px);
+  transition:
+    transform 0.38s 0.3s,
+    opacity 0.3s 0.35s;
+}
+.stage .folded .sheet {
+  transform: translateZ(var(--z)) rotateX(-92deg);
+  opacity: 0;
+  transition: none;
+}
+.stage .folded > .plate {
+  transform: translateZ(-30px) scale(0.3);
+  opacity: 0;
+  transition: none;
+}
+.stage .folded .cast {
+  transform: translate(0, 0) scaleY(0);
+  opacity: 0;
+  transition: none;
+}
+
+@media (max-width: 699px) {
+  .stage {
+    --wide: min(92vw, 46vh);
+    --small: 0.54;
+  }
+  #ui .stage .today {
+    font-size: 17px;
+  }
+  .stage .ways {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .stage .way .face {
+    min-height: 68px;
+    padding-left: 22px;
+    gap: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .figure,
+  .stage.settled .figure,
+  .stage.homing .figure,
+  .stage .offer,
+  .stage.settled .offer,
+  #ui .stage .way,
+  .stage .face,
+  .stage .spot,
+  .stage.settled .spot,
+  .stage.homing .spot,
+  #ui .stage.shown .says,
+  #ui .stage.shown .go,
+  .stage.shown .thread .drawn,
+  .stage.shown .thread circle {
+    transition: none;
+  }
+}

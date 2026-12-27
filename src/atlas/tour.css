@@ -1,0 +1,176 @@
+iframe.place {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  border: 0;
+}
+.tour {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  isolation: isolate;
+  transition: opacity 0.6s;
+  text-shadow:
+    0 0 3px rgb(9 16 40 / 0.9),
+    0 0 12px rgb(9 16 40 / 0.8);
+}
+/* over the land nothing else darkens the sky behind the line, and the mist is bright */
+.tour::before {
+  content: '';
+  position: absolute;
+  inset: -50px -14% -34px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(9 16 40 / 0.6), rgb(9 16 40 / 0.34) 55%, transparent);
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.tour[data-stage='between']::before {
+  opacity: 1;
+}
+.tour .stops {
+  display: flex;
+  align-items: center;
+}
+#ui .tour .stop {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+.tour .sign {
+  display: block;
+  width: 27px;
+  height: 27px;
+  transition: scale 0.25s;
+}
+.tour .sign svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 3px rgb(9 16 40 / 0.7));
+}
+.tour .stop:not(.past, [aria-current]) .sign {
+  opacity: 0.72;
+}
+.tour .stop:enabled:hover .sign {
+  scale: 1.2;
+  opacity: 1;
+}
+.tour [aria-current] .sign {
+  scale: 1.45;
+}
+.tour .name {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: 18px;
+  line-height: 1.1;
+  /* browsers take the shadow of the line off everything inside a button */
+  text-shadow:
+    0 0 2px rgb(9 16 40),
+    0 0 5px rgb(9 16 40 / 0.9),
+    0 0 14px rgb(9 16 40 / 0.75);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tour .stop:hover .name,
+.tour .stop:focus-visible .name,
+.tour .stops:not(:hover) [aria-current] .name {
+  opacity: 1;
+}
+.tour .thread {
+  width: clamp(12px, 4.4vw, 74px);
+  height: 2px;
+  margin: 0 -2px;
+  background: linear-gradient(90deg, #ffe2a0 calc(var(--done, 0) * 100%), rgb(255 253 244 / 0.42) calc(var(--done, 0) * 100%));
+  box-shadow: 0 0 5px rgb(9 16 40 / 0.6);
+}
+/* the buttons stand beside the line, so that the line stays in the middle of the sky */
+.tour .acts {
+  position: absolute;
+  left: calc(100% + 22px);
+  top: 0;
+  display: flex;
+  gap: 10px;
+}
+#ui .tour .act {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 17px;
+  white-space: nowrap;
+}
+#ui .tour .stop:disabled {
+  cursor: default;
+}
+#ui .tour .act:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#ui .tour .seen {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 30px;
+  line-height: 1.2;
+}
+.tour[data-stage='between'] .stay {
+  visibility: hidden;
+}
+.tour[data-stage='over'] {
+  translate: -50% 12vh;
+}
+.tour[data-stage='over'] .acts {
+  position: static;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 44px;
+}
+@media (max-width: 1159px) {
+  .tour .acts {
+    position: static;
+    margin-top: 28px;
+  }
+}
+@media (max-width: 999px) and (pointer: coarse) {
+  /* the corner on the right belongs to the round buttons */
+  .tour {
+    top: calc(max(14px, env(safe-area-inset-top)) + 58px);
+  }
+}
+.quiet .tour:not([data-stage='between']) {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (max-width: 699px) {
+  .tour .stops {
+    width: calc(100vw - 64px);
+    margin: 0 20px;
+  }
+  #ui .tour .stop {
+    width: 34px;
+  }
+  .tour .thread {
+    flex: 1;
+  }
+  .tour:not([data-stage='over']) {
+    left: 12px;
+    translate: none;
+    justify-items: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour,
+  .tour .sign {
+    transition: none;
+  }
+}
