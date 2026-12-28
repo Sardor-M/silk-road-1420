@@ -45,7 +45,9 @@ async function start() {
   ctx.sky = createSky(ctx);
   ctx.sky.setTime(params.time || 'day', { instant: true });
   const nature = await createNature(ctx);
-  await SAMPLES[asked.get('show') ?? 'trees'](ctx, nature);
+  const show = asked.get('show') ?? 'trees',
+    sample = Object.hasOwn(SAMPLES, show) ? SAMPLES[show] : SAMPLES.trees;
+  if (typeof sample === 'function') await sample(ctx, nature);
 
   const picture = createPicture(ctx),
     stats = { fps: 0 };

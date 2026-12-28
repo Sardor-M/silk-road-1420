@@ -194,7 +194,8 @@ export function createJourney({ view, ground, light, clouds, veil, birds, dissol
     view.glideTo(view.overview(), GLIDE);
   }
 
-  BEGIN[start.kind]();
+  const begin = Object.hasOwn(BEGIN, start.kind) ? BEGIN[start.kind] : BEGIN.map;
+  if (typeof begin === 'function') begin();
   return {
     state,
     step(dt) {
