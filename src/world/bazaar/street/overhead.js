@@ -1,11 +1,14 @@
 import { archWall, box, rod, sheet, tube } from '../kit/shapes.js';
 import { shift } from '../kit/joinery.js';
-import { drape, herbs, lantern, someCloth } from '../goods/pieces.js';
+import { drape, herbs, lantern } from '../goods/pieces.js';
 import { AWNINGS } from './houses.js';
 import { BAY, STREET } from '../plan.js';
 
 const REACH = 3.0; // awnings hang between the balconies
 const CLEAR = 4.35; // nothing hangs lower than this over the lane
+
+/** Fresh from the dyers: madder, indigo, weld and cotton that has not been dyed yet. */
+const DYED = [0x9c4a3c, 0x3f5a80, 0xc9a45c, 0xdccdaa].map((tint) => ({ layer: 'cloth', tint, rough: 0.8 }));
 
 /** Line sagging between the two sides at height y0 (south) and y1 (north). */
 const line = (y0, y1, z, sag, n = 10) =>
@@ -31,7 +34,7 @@ export function overhead(kitAt) {
       stiff = style.layer === 'mat';
     const y0 = r.range(5.55, 6.15),
       y1 = r.range(5.55, 6.15),
-      sag = stiff ? 0.12 : r.range(0.55, Math.min(y0, y1) - CLEAR - 0.35),
+      sag = stiff ? 0.12 : r.range(0.3, Math.min(0.75, Math.min(y0, y1) - CLEAR - 0.35)),
       skew = r.around(0, 0.5),
       a = r.next() * 6;
     const rope = { layer: 'sack', tint: 0xb89a70 };
@@ -70,7 +73,7 @@ export function overhead(kitAt) {
             0.8,
             0.7,
           ),
-          { ...someCloth(k), sway: (x) => 0.75 * Math.cos(((x / REACH) * Math.PI) / 2) },
+          { layer: 'sack', tint: 0xc9b48c, sway: (x) => 0.75 * Math.cos(((x / REACH) * Math.PI) / 2) },
           0,
           0,
           z,
@@ -100,11 +103,11 @@ export function overhead(kitAt) {
       }
       k.block(0, Math.min(y0, y1) - sag * 0.6, z, REACH * 2, 0.35, w, stiff ? 0.12 : 0.35);
     }
-    z -= w + (late ? r.range(1.6, 3) : r.range(0.35, 1.5));
+    z -= w + (late ? r.range(2.4, 4.5) : r.range(1.1, 3.4));
   }
 
-  // a lantern over every bay, swinging from side to side; every third one is lit, so that they make pools
-  for (let i = 0; i < STREET.bays - 1; i++) {
+  // a lantern over every third bay, to one side and the other in turn
+  for (let i = 1; i < STREET.bays - 1; i += 3) {
     const at = STREET.startZ - (i + 0.5) * BAY + (i % 2 ? 0.5 : -0.5),
       k = kitAt(at),
       x = (i % 2 ? 1 : -1) * k.rnd.range(0.5, 1.5),
@@ -114,17 +117,18 @@ export function overhead(kitAt) {
     const hang = y - Math.sin((x / 8 + 0.5) * Math.PI) * sag;
     k.solid(tube(line(y, y, at, sag), 0.012, 4), { layer: 'sack', tint: 0xa88a62 });
     const foot = Math.max(CLEAR - 0.05, hang - 1.0);
-    lantern(k, x, foot, at, { size, rope: hang - foot - 0.34 * size, kind: i % 2, lit: i % 3 === 1 });
-    if (i % 3 === 1) k.lamp(x, foot - 0.15, at, { intensity: k.rnd.range(16, 26), range: 7.5, color: 0xffa858 });
+    lantern(k, x, foot, at, { size, rope: hang - foot - 0.34 * size, kind: i % 2 });
+    k.lamp(x, foot - 0.15, at, { intensity: k.rnd.range(12, 18), range: 7.5, color: 0xffbe88 });
   }
 
   // drying cloth on poles
-  for (const at of [223, 209.5, 187, 171.5, 158, 137, 124.5]) {
+  for (const at of [209.5, 171.5, 137]) {
     const k = kitAt(at),
       y = 6.0;
     k.solid(rod([-4.1, y, at], [4.1, y + 0.1, at], 0.04, 6), { layer: 'log' });
     for (let x = -2.3; x < 2.4; x += k.rnd.range(0.75, 1.1)) {
-      if (k.rnd.chance(0.8)) drape(k, x, y + 0.03, at + 0.05, { w: 0.7, h: k.rnd.range(0.9, y - CLEAR - 0.1), folds: 2 });
+      if (k.rnd.chance(0.8))
+        drape(k, x, y + 0.03, at + 0.05, { w: 0.7, h: k.rnd.range(0.9, y - CLEAR - 0.1), folds: 2, style: k.rnd.pick(DYED) });
     }
   }
 }

@@ -8,13 +8,13 @@ import { cart, fodder, trough } from './carts.js';
 import { spread } from './pitches.js';
 
 const AWNINGS = [
-  { layer: 'cloth', tint: 0xb8452e },
-  { layer: 'stripes', tint: 0xfff0dc },
+  { layer: 'cloth', tint: 0xa8705a },
+  { layer: 'mat' },
   { layer: 'cloth', tint: 0xe2d2ae },
-  { layer: 'cloth', tint: 0xd09038 },
-  { layer: 'cloth', tint: 0x3b6f78 },
+  { layer: 'cloth', tint: 0xcdb58a },
+  { layer: 'cloth', tint: 0x6f8490 },
   { layer: 'sack', tint: 0xfff0d8 },
-  { layer: 'cloth', tint: 0x8c3a42 },
+  { layer: 'cloth', tint: 0xb89c74 },
 ];
 const LOW = 2.15,
   HIGH = 2.6,
@@ -25,14 +25,14 @@ function booth(site, chunk, { goods, x, z, heading }, i) {
   const k = new Kit(site, chunk, site.frame(x, z, heading), rng(`booth${i}`)),
     style = { ...AWNINGS[i % AWNINGS.length], shift: shift(k) };
   const wood = { layer: 'log', shift: shift(k) };
-  awning(k, { w: WIDE, y0: HIGH, y1: LOW, z0: -1.4, z1: 1.35, style });
+  awning(k, { w: WIDE, y0: HIGH, y1: LOW, z0: -1.4, z1: 1.35, style, valance: false });
   for (const s of [-1, 1]) k.solid(pole(0.04, 0.032, HIGH + 0.08, 6), wood, s * (WIDE / 2 - 0.04), 0, -1.4);
   k.solid(rod([-WIDE / 2, HIGH, -1.4], [WIDE / 2, HIGH, -1.4], 0.028, 5), wood);
   if (k.rnd.chance(0.7)) for (const s of [-0.8, 0.8]) drape(k, s, HIGH - 0.04, -1.38, { w: 1.55, h: 1.9, folds: 3 });
   spread(k, goods, i);
   if (i % 3 !== 1) return;
   lantern(k, 0.4, LOW - 0.5, 0.7, { size: 1.1, kind: i % 2, rope: 0.3 });
-  k.lamp(0.4, LOW - 0.35, 0.8, { intensity: 15, range: 10, color: 0xffa050 });
+  k.lamp(0.4, LOW - 0.35, 0.8, { intensity: 15, range: 10, color: 0xffbe88 });
 }
 
 /** Melons piled up as they come from the fields; those that nobody can see are left out. */
@@ -63,11 +63,11 @@ function grainHeap(k, x, z, r, tint) {
   }
 }
 
-/** A brass lantern on a low crate, where nothing hangs overhead. */
+/** A lantern on a low crate, where nothing hangs overhead. */
 function lamplight(k, x, z) {
   k.solid(box(0.5, 0.45, 0.42), { layer: 'planks', shift: shift(k) }, x, 0, z);
   lantern(k, x, 0.5, z, { size: 1.2, kind: 1, rope: 0 });
-  k.lamp(x, 1.5, z, { intensity: 14, range: 11, color: 0xffa858 });
+  k.lamp(x, 1.5, z, { intensity: 14, range: 11, color: 0xffbe88 });
 }
 
 function buildFarmers(site, chunk) {
@@ -146,7 +146,7 @@ function buildAnimalMarket(site, chunk) {
   const { x: dx, z: dz } = MARKET.drivers;
   k.solid(box(3.6, 0.016, 2.8, { bevel: 0.005 }), { layer: 'mat', shift: shift(k) }, dx, 0.004, dz, 0.2);
   lantern(k, dx, 0.03, dz, { size: 1.3, kind: 0, rope: 0 });
-  k.lamp(dx, 1.1, dz, { intensity: 17, range: 12, color: 0xffa858 });
+  k.lamp(dx, 1.1, dz, { intensity: 17, range: 12, color: 0xffbe88 });
 }
 
 /** Glazed tiles laid out face up, sorted before the masons carry them to the lodge. */

@@ -6,15 +6,14 @@ import { TRADES } from '../goods/trades.js';
 import { bale, basket, carpet, drape, jar, lantern } from '../goods/pieces.js';
 import { stalls } from '../plan.js';
 
+/** Undyed cotton, felt and sacking, with a few old dyes that the sun has faded. */
 const CANOPY = [
-  { layer: 'cloth', tint: 0xc04a2e },
-  { layer: 'stripes', tint: 0xfff0dc },
-  { layer: 'cloth', tint: 0xe0cda6 },
-  { layer: 'cloth', tint: 0xd8963a },
+  { layer: 'cloth', tint: 0xdccdaa },
+  { layer: 'sack', tint: 0xf0e2c8 },
+  { layer: 'cloth', tint: 0xa8705a },
+  { layer: 'cloth', tint: 0xc9b48c },
+  { layer: 'cloth', tint: 0x6f8490 },
   { layer: 'sack', tint: 0xfff0d8 },
-  { layer: 'cloth', tint: 0x3c7078 },
-  { layer: 'cloth', tint: 0xb03a38 },
-  { layer: 'brocade', tint: 0xd88a40 },
   { layer: 'cloth', tint: 0xd9c08c },
 ];
 const W = 3.9,
@@ -41,7 +40,7 @@ function canopy(k, style, low, high) {
     const n = Math.round(len / 0.36),
       hem = (u, v) => {
         const s = Math.abs(u * 2 - 1);
-        return [(u - 0.5) * len, low - 0.1 * (1 - s ** 4) - v * (0.13 + 0.12 * Math.abs(Math.sin(u * n * Math.PI))), far + 0.01];
+        return [(u - 0.5) * len, low - 0.1 * (1 - s ** 4) - v * (0.1 + 0.015 * Math.sin(u * n * Math.PI)), far + 0.01];
       };
     k.within(0, 0, 0, turn).cloth(sheet(hem, n * 5, 1, len, 0.25), { ...style, shift: [0.4, 0.55], sway: 0.6 });
   }
@@ -75,7 +74,7 @@ export function buildStalls(site) {
     const k = new Kit(site, site.chunk(s.x < -40 ? 'square-south' : 'square-east'), site.frame(s.x, s.z, s.heading), rng(`stall${i}`)),
       r = k.rnd;
     const low = r.range(2.45, 2.65);
-    canopy(k, { ...CANOPY[i % CANOPY.length], shift: shift(k) }, low, low + r.range(0.8, 1.15));
+    canopy(k, { ...CANOPY[i % CANOPY.length], shift: shift(k) }, low, low + r.range(0.45, 0.65));
     // table, covered by a cloth down to the ground
     for (const x of [-1.3, 0, 1.3]) for (const z of [0.05, 0.8]) plank(k, 0.09, 0.62, 0.09, x, 0, z, { layer: 'log' });
     plank(k, 3.4, 0.05, 1.05, 0, 0.62, 0.42);
@@ -104,6 +103,6 @@ export function buildStalls(site) {
     if (r.chance(0.6)) jar(k, 1.95, 0, 0.9, { h: 0.65 });
     k.collideBox(0, 0.15, 3.7, 3.1);
     lantern(k, 0.35, low - 0.62, 0.5, { size: 1.15, kind: i % 3 === 1 ? 1 : 0, rope: 0.35 });
-    k.lamp(0.3, low - 0.42, 0.75, { intensity: 15, range: 9, color: 0xffa050 });
+    k.lamp(0.3, low - 0.42, 0.75, { intensity: 15, range: 9, color: 0xffbe88 });
   });
 }
