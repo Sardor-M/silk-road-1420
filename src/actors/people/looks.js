@@ -3,18 +3,18 @@ import { CONTRAST, DYE, FACES, GREY, HAIR, MODEST, PALE, PATTERN, RICH, SKIN } f
 
 const OLD = new Set(['elder', 'elder_turkic', 'woman_old']);
 
-const TURBANS = ['turban', 'turban_wide', 'turban_small'];
+/** Felt, fur and skullcaps of the steppe and the oases before turbans, which belong to scholars most of all. */
 const HATS = {
-  merchant: ['turban', 'turban', 'turban_wide', 'turban_small', 'felt_hat', 'turban_wide'],
-  chapan: ['fur_hat', 'felt_hat', 'turban_small', 'turban_wide', 'felt_cone', 'fur_hat', 'skullcap'],
+  merchant: ['felt_hat', 'turban_small', 'fur_hat', 'skullcap', 'felt_cone', 'turban'],
+  chapan: ['fur_hat', 'felt_hat', 'skullcap', 'turban_small', 'felt_cone', 'fur_hat', 'skullcap'],
   traveller: ['turban_small', 'fur_hat'],
   scholar: ['turban_scholar', 'turban_scholar', 'turban_scholar', 'turban'],
-  worker: ['turban_small', 'skullcap', 'turban_small', 'felt_cone'],
+  worker: ['skullcap', 'felt_cone', 'skullcap', 'turban_small'],
   guard: ['helmet'],
-  woman: ['veil_long', 'veil_short', 'veil_long'],
+  woman: ['veil_short', 'veil_short', 'veil_long'],
   dervish: ['dervish_hat', 'dervish_hat', 'turban_small'],
-  child: ['skullcap', 'skullcap', 'turban_small'],
-  seated: [...TURBANS, 'turban_scholar', 'fur_hat', 'felt_hat'],
+  child: ['skullcap'],
+  seated: ['turban_small', 'skullcap', 'turban', 'felt_cone', 'fur_hat', 'felt_hat'],
 };
 const BEARDS = {
   persian: ['short', 'full', 'full', 'short', null],
