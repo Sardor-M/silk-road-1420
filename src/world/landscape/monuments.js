@@ -291,15 +291,10 @@ function citadel() {
         .block(15, 2 + f * 9.8, i * 4.6 - 1.1, 15.05, 7.2 + f * 9.8, i * 4.6 + 1.1, 'shade')
         .block(-15.05, 2 + f * 9.8, i * 4.6 - 1.1, -15, 7.2 + f * 9.8, i * 4.6 + 1.1, 'shade');
     }
-  for (const [x, z] of [
-    [-15, 13],
-    [15, 13],
-    [-15, -13],
-    [15, -13],
-  ])
-    b.minaret(x + 20, z, 2.1, 45, place);
-  place(20, 0, 0, 0.1);
-  b.band('lapis', 8, 41, 44.5, PATTERN).turn('turquoise', dome(8, 11, 44.5), 48, { info: GLAZED });
+  // a flat roof behind a parapet, with a look-out room set back on it
+  for (const z of [-13, 12.2]) b.block(-15, 41, z, 15, 42.6, z + 0.8, 'pale', PATTERN);
+  for (const x of [-15, 14.2]) b.block(x, 41, -13, x + 0.8, 42.6, 13, 'pale', PATTERN);
+  b.block(-6, 41, -6, 6, 46, 6, 'pale').block(-6.6, 46, -6.6, 6.6, 46.5, 6.6, 'brick');
   for (const [x, z, w, h] of [
     [-60, 10, 34, 17],
     [-40, -36, 26, 21],
