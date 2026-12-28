@@ -11,6 +11,10 @@ First public version.
 - The look of Samarkand and of every sunrise and sunset, after visitors said it felt like the Arabian Nights: natural skies instead of purple ones, a morning arrival that shows the blue of the tiles, and less lamplight.
 - Cloth lanterns instead of pierced globes and mosque lamps, verandas with balusters and timber-framed walls instead of lattice balconies, reed mats and faded cotton instead of bright drapes, a plain Kok Saray, and more felt, fur and skullcaps than turbans.
 
+### Fixed
+
+- The sleeves no longer flash red in the wind of the carpet, and the fringe no longer comes through the hands.
+
 ### Added
 
 - Six places of the year 1420: Tashkent, the Syr Darya, the Hungry Steppe, a caravan inn, the gorge and Samarkand.
@@ -18,7 +22,7 @@ First public version.
 - Three ways to travel: by camel with a caravan, on foot, and on a flying carpet that can be steered freely.
 - A guided flight through all six places in about three minutes.
 - A game to play in all six places: 28 jobs with a story, deliveries, races on the ground and in the air, archery, a chase and lost purses, paid in tanga that buys robes and dyes.
-- A traditional game in each place: kite flying, chillak, kurash, nine pebbles, knucklebones and rope walking, each with a short note on its history.
+- Eleven traditional games, at least three in every place and a whole fair in Tashkent and Samarkand: archery at gourds, five stones, the flying skullcap, ram and rooster duels, rope walking, kite flying, chillak, kurash, nine pebbles and knucklebones, each with a short note on its history.
 - Trade along the road, with prices that depend on the place, and haggling.
 - People who greet you, answer and pass on rumours, and light that changes while you play.
 - A figure of your own on foot, with a coat, a walk and a run made for it, whose steps follow the speed.

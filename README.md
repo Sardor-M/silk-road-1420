@@ -21,7 +21,7 @@ You start above today's Uzbekistan, seen from the sky. Choose a place, dive six 
 
 - **Travel three ways.** By camel with your caravan, on foot, or on a flying carpet. One key changes between them, anywhere.
 - **Play a story.** 28 jobs: deliveries, races, archery, a thief to catch, and a sealed letter for Ulugh Beg.
-- **Learn the old games.** Kite flying, chillak, kurash, nine pebbles, knucklebones and rope walking, one in each place, each with its history.
+- **Learn the old games.** Eleven of them, at least three in every place: archery at gourds, five stones, the flying skullcap, ram and rooster duels, rope walking, kurash, kites, chillak, nine pebbles and knucklebones, each with its history.
 - **Trade and talk.** Prices differ from town to town, traders haggle, and everybody speaks, in both languages.
 - **Look closer.** Small hidden scenes, things to touch, four times of day and a photo mode.
 - **Or just watch.** A guided flight shows the whole road in about three minutes.

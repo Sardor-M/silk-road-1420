@@ -27,7 +27,7 @@ On a phone, hold a finger down to ride and push it up to gallop. The journal, th
 | `bow.js` | bow, arrows and gourds on poles |
 | `chatter.js`, `lines.js` | what people in the street say, and how they answer a greeting |
 | `day.js` | the light that changes while you play |
-| `play/` | the traditional games |
+| `play/` | the eleven traditional games |
 | `marks.js`, `minimap.js` | stars, gates and purses in the world, and the small map |
 | `thread.js` | the silk thread on the ground that leads to the goal |
 | `watch.js`, `breakables.js` | the town guard; pots and melons |
@@ -73,21 +73,28 @@ The finale in Samarkand opens once the other five parts of the letter are delive
 Every place has one trader. Goods are cheap where they come from and dear at the other end of the road; prices move a little from trip to trip, and fall when you sell much at once. Stop the haggling mark near the middle for a better price. Your camel carries 8 loads, and 2 more for every title you earn. People you greet sometimes tell where something sells well.
 
 ## Traditional games
-| Place | Game | `play/` |
+| Game | `play/` | Where |
 |---|---|---|
-| Tashkent | varrak, the paper kite | `kite.js` |
-| Syr Darya | chillak, stick and peg | `stick.js` |
-| Hungry Steppe | kurash, wrestling belt to belt | `wrestling.js` |
-| Caravan inn | toʻqqiz qumaloq, nine pebbles, by the full rules | `pebbles.js`, `sowing.js` |
-| Gorge | oshiq, knucklebones | `bones.js` |
-| Samarkand | dorboz, walking the rope | `rope.js` |
+| varrak, the paper kite | `kite.js` | Tashkent |
+| chillak, stick and peg | `stick.js` | Syr Darya |
+| kurash, wrestling belt to belt | `wrestling.js` | Hungry Steppe |
+| toʻqqiz qumaloq, nine pebbles, by the full rules | `pebbles.js`, `sowing.js` | caravan inn |
+| oshiq, knucklebones | `bones.js` | gorge |
+| dorboz, walking the rope | `rope.js` | Tashkent, Samarkand |
+| qabaq, shooting at gourds | `archery.js` | Tashkent, steppe, Samarkand |
+| besh tosh, five stones | `stones.js` | everywhere but the steppe |
+| doʻppi tashlar, the flying cap | `cap.js` | Tashkent, Syr Darya, Samarkand |
+| qoʻchqor urishtirish, the ram fight | `rams.js` | Tashkent, steppe, gorge, Samarkand |
+| xoʻroz urishtirish, the rooster duel | `roosters.js` | Tashkent, inn, Samarkand |
+
+Every place has at least three, and both cities have the whole fair. The animals never bleed: whoever has had enough turns away.
 
 Each game has three medals, pays for a better medal than before, and ends with a short true note. The notes stay in the journal. Titles, rules, notes and words are in `play/about.js`; [ACCURACY.md](ACCURACY.md) has the sources.
 
-A game is a module with `create(stage)` that returns `{ object, begin, update, view, leave }`. `play/index.js` does the rest: card, camera, pointer, medals and pay. Where a game is played stands in `jobs/<place>.js`:
+A game is a module with `create(stage)` that returns `{ object, begin, update, view, leave }`. `play/index.js` does the rest: card, camera, pointer, medals and pay. Rams and roosters come from `play/beasts.js`, cursor, ring, onlookers and dust from `play/props.js`. Where a game is played stands in `games` of `jobs/<place>.js`, who watches it and the ground it needs in `jobs/crowds.js`. Nothing grows on that ground and passers-by go round it (`jobs/grounds.js`):
 
 ```js
-game: { id: 'kite', host: 'boy', at: [-128, -13], heading: -0.35, room: 7, park: [5, -7], audience: [] }
+{ id: 'kite', host: 'boy', at: [-128, -13], heading: -0.35, room: 7, park: [5, -7], audience: [] }
 ```
 
 ## The town guard
@@ -99,7 +106,7 @@ With `npm run dev` running:
 ```sh
 node tools/game/check.mjs [place …]        # can everybody be reached, and is the time fair?
 node tools/game/play.mjs [place or job …]  # a rider plays the jobs from offer to pay
-node tools/game/traditional.mjs [place …]  # a steady hand plays the traditional games to the end
+node tools/game/traditional.mjs [place …] [--games=cap,rams]  # a steady hand plays the traditional games to the end
 node tools/game/keys.mjs [webgl]           # talking, trading, greeting, shooting and paying, with real keys
 node tools/game/walk.mjs [place …] [--wander]  # walks with real keys: no jolts, no camera in a wall, no climbing on air
 node tools/game/ways.mjs [place …]         # camel, foot, carpet and back with the buttons on the screen

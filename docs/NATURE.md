@@ -20,7 +20,7 @@ into each other, and shadows use only the boughs. `src/nature/plants/detail.js` 
 **Vines** a list of `{ roof: four [x, z], height: (x, z) => y, stems: [[x, z, y]], leaves?, grapes?, hang?, seed? }`. Give all vines of a place in one call: the far ones share a draw.
 
 **Cover** `{ kind, x, z, y, size?, turn?, tint? }`. Kinds: grass, dryGrass, tussock, herbs, camelThorn, wormwood, featherGrass, reeds, leaves, straw,
-pebbles, stones, dung, clods. Leave out what would grow through a bridge or a step. Lists may be long: only what is near is drawn, at most 1400 of each shape.
+pebbles, stones, dung, clods. Leave out what would grow through a bridge or a step; the ground of the traditional games is kept clear by itself. Lists may be long: only what is near is drawn, at most 1400 of each shape.
 
 **Animals** one plan with lists, all optional; `heightAt` is needed on uneven ground. At most 160 animals in a place.
 
