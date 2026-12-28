@@ -426,8 +426,9 @@ export async function create(stage) {
     view(camera, dt) {
       close = damp(close, mode === 'charge' ? 0.55 : mode === 'clash' ? 1 : 0, mode === 'clash' ? 2.6 : 1.8, dt);
       const wide = clamp(1.5 / camera.aspect, 1, 1.8),
+        side = mix(3.1, 2.3, (wide - 1) / 0.8), // on a narrow screen more from behind, or your own ram would be cut off
         at = line * 0.9;
-      stage.spot(mix(3.1, 2.75, close) * wide, mix(-5.9 * wide, at - 1.5, close), mix(1.95, 1.0, close), camera.position);
+      stage.spot(mix(side, 2.75 * wide, close), mix(-5.9 * wide, at - 1.5, close), mix(1.95, 1.0, close), camera.position);
       camera.position.y += sway(t * 22, 2) * 0.05 * shake;
       stage.spot(0, mix(-0.4, at + 0.05, close), mix(0.7, 0.72, close), look);
       look.x += sway(t * 19, 5) * 0.04 * shake;

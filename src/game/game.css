@@ -905,6 +905,12 @@
 .play-top.shown {
   opacity: 1;
 }
+/* the ground behind may be as bright as the letters */
+#ui .play-top > * {
+  padding: 8px 16px 5px;
+  background: rgb(15 37 83 / 0.86);
+  text-shadow: none;
+}
 #ui .play-top strong {
   display: block;
   font-size: 26px;
@@ -918,6 +924,12 @@
 .play-top.shown .game-link {
   pointer-events: auto;
   white-space: nowrap;
+}
+#ui :is(.play-top, .play-card) .game-link {
+  min-height: 44px;
+}
+#ui .play-card .game-link {
+  padding-inline: 8px;
 }
 .play-hint {
   position: absolute;
@@ -1014,7 +1026,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 26px;
+  gap: 12px 18px;
   margin-top: 18px;
 }
 .play-card .result {
@@ -1202,9 +1214,29 @@
     padding: 4px 12px 0;
     font-size: 17px;
   }
+  .play-top {
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    top: max(14px, env(safe-area-inset-top));
+    gap: 10px;
+  }
+  #ui .play-top > * {
+    padding-inline: 12px;
+  }
+  #ui .play-top strong {
+    font-size: 21px;
+  }
+  #ui .play-top :is(span, .game-link) {
+    font-size: 17px;
+  }
   .play-meter {
-    top: calc(max(20px, env(safe-area-inset-top)) + 72px);
+    top: auto;
+    bottom: calc(max(5vh, 30px) + 112px);
     width: 52vw;
+  }
+  /* above a hint of two lines */
+  .play-balance {
+    bottom: calc(max(5vh, 30px) + 80px);
   }
   .play-card {
     padding: 18px 20px;
