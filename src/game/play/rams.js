@@ -17,7 +17,8 @@ const RUN = 0.72,
   ROUNDS = 8,
   MEDALS = [8, 6, 4]; // seconds of the charge, clashes at most, and clashes to win within for a medal
 const HORN = [0.34, 0.25, 0.15],
-  WOOL = { walk: 0.62, stride: 0.72, graze: [1.42, 0.1], lie: 0.3, does: ['stand'], shy: 0 };
+  WOOL = { walk: 0.62, stride: 0.72, graze: [1.42, 0.1], lie: 0.3, does: ['stand'], shy: 0 },
+  GALLOP = { ...WOOL, stride: 1.05 };
 
 /** One curled horn on each side of the head, ridged like a real one. */
 function horns() {
@@ -128,6 +129,7 @@ export async function create(stage) {
     shake = 0,
     close = 0,
     beat = 0,
+    tick = 0,
     winner = null,
     pushes = 0;
 
@@ -143,7 +145,7 @@ export async function create(stage) {
     const speed = Math.abs(r.go),
       moving = clamp(speed / 0.6, 0, 1),
       gallop = clamp((speed - 1.2) / 2, 0, 1);
-    b.kind = gallop > 0.2 ? { ...WOOL, stride: 1.05 } : WOOL;
+    b.kind = gallop > 0.2 ? GALLOP : WOOL;
     const was = Math.floor(b.step * 2);
     b.step += (r.go * dt) / b.kind.stride;
     if (Math.floor(b.step * 2) !== was && speed > 0.3) {
@@ -328,7 +330,7 @@ export async function create(stage) {
   /** The owner behind the ram, with both hands on its back until it runs. */
   const holds = (r) => (body) => {
     const near = mode === 'gather' && !(r === mine && ran) && (r === mine || clock < starts) ? 1 : 0;
-    r.hands = damp(r.hands ?? 0, near, 9, 0.016);
+    r.hands = damp(r.hands ?? 0, near, 9, tick);
     const k = ease(r.hands);
     body.sink(0.16 * k);
     body.bend(0.62 * k, 0);
@@ -368,6 +370,7 @@ export async function create(stage) {
     },
     idle(dt) {
       t += dt;
+      dust.update(dt);
       crowd.update(dt);
       const { position } = ctx.camera;
       for (const { beast, animal } of both) if (Math.hypot(position.x - animal.x, position.z - animal.z) < 60) beast.update(dt, position);
@@ -399,6 +402,7 @@ export async function create(stage) {
     },
     update(dt, phase) {
       t += dt;
+      tick = dt;
       shake = Math.max(0, shake - dt * 1.6);
       if (phase === 'on') playing(dt);
       else for (const r of both) r.go = damp(r.go, 0, 5, dt);

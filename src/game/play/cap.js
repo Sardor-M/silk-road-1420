@@ -81,7 +81,7 @@ export async function create(stage) {
     seconds = 1.3,
     ring = null,
     up = 0,
-    happy = 0,
+    tick = 0,
     wrong = false,
     lost = null;
 
@@ -128,7 +128,7 @@ export async function create(stage) {
       waves = mode === 'mine' && !mineIs && caller === i,
       busy = (goal === i && mode === 'flies') || (holder === i && mode !== 'flies'),
       want = waves ? 1 : busy ? 1 : 0.28;
-    it.lift = damp(it.lift, want, 9, 0.016);
+    it.lift = damp(it.lift, want, 9, tick);
     const wide = it.lift < 0.9 && !busy ? 0.42 : waves ? 0.26 : 0.1,
       side = mineIs ? mine.side : 0,
       beat = waves ? Math.sin(t * 13) * 0.13 : 0;
@@ -163,7 +163,6 @@ export async function create(stage) {
       return;
     }
     caught++;
-    happy = 1;
     let next = caller;
     while (next === caller) next = Math.floor(Math.random() * 3);
     caller = next;
@@ -292,6 +291,7 @@ export async function create(stage) {
       idles();
     },
     idle(dt) {
+      dust.update(dt);
       for (const p of extras) cast.rest(p, dt);
     },
     arrive() {
@@ -330,12 +330,12 @@ export async function create(stage) {
     },
     update(dt, phase) {
       t += dt;
+      tick = dt;
       up = Math.min(1, up + dt / 1.1);
       build(stage.host, stage.hero, MINE, mine);
       for (const it of towers) build(it.under, it.top, it, it);
       if (phase === 'on') playing(dt);
       else hands(holder, at);
-      happy = Math.max(0, happy - dt);
       cap.position.copy(at);
       if (mode === 'flies') cap.rotation.set(Math.sin(clock * 7) * 0.5, clock * 4, Math.cos(clock * 6) * 0.4);
       else if (mode !== 'fell') cap.rotation.set(0.1, topOf(holder).heading, 0);

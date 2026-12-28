@@ -148,10 +148,10 @@ export async function create(stage) {
       g.whole = true;
     }
   }
-  function swing() {
+  function swing(dt) {
     const rises = [0, 0.42, 0.55][round] ?? 0;
     gourds.forEach((g, i) => {
-      g.swing = damp(g.swing, g.top ? 0 : rises, 1.5, 0.016);
+      g.swing = damp(g.swing, g.top ? 0 : rises, 1.5, dt);
       const a = Math.sin(t * (1.75 + i * 0.22) + i * 2) * g.swing;
       g.mesh.visible = g.whole;
       if (g.top) g.mesh.position.copy(g.hook).y -= 0.02;
@@ -355,15 +355,16 @@ export async function create(stage) {
       }
       p.needsUpdate = true;
       hang();
-      swing();
+      swing(0);
       crowd.settle();
     },
     idle(dt) {
       t += dt;
+      shards.update(dt);
       if (ctx.camera.position.distanceTo(stands.position) > 120) return;
       round = 0;
       wind = 0.25;
-      swing();
+      swing(dt);
       crowd.update(dt);
     },
     arrive() {
@@ -393,7 +394,7 @@ export async function create(stage) {
     update(dt, phase) {
       t += dt;
       glow.shine();
-      swing();
+      swing(dt);
       if (phase === 'on') playing(dt);
       else pull = damp(pull, 0, 8, dt);
       fly(dt);

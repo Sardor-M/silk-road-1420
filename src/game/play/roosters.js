@@ -374,11 +374,12 @@ export async function create(stage) {
       for (const r of both) pose(r, 0);
     },
     idle(dt) {
+      feathers.update(dt);
+      dust.update(dt);
       if (ctx.camera.position.distanceTo(ring3.position) > 70) return;
       t += dt;
       scratch(dt);
       for (const r of both) pose(r, dt);
-      dust.update(dt);
       crowd.update(dt);
     },
     arrive() {
