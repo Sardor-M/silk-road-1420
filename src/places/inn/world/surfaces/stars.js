@@ -25,7 +25,7 @@ const AROUND = 18,
 const starSize = (p) => min(max(abs(p.x), abs(p.y)), abs(p.x).add(abs(p.y)).mul(Math.SQRT1_2));
 
 /**
- * Light through the cut stars of a few brass lanterns, thrown on whatever is near. `lanterns`: positions of the flames.
+ * Light through the stars cut into the lids of a few lanterns, thrown on whatever is near. `lanterns`: positions of the flames.
  * The pattern is laid out on the lantern as on a globe map (Mercator), so every star keeps its shape.
  */
 export function starlight(lanterns, normal) {
@@ -66,6 +66,6 @@ export function starlight(lanterns, normal) {
         sum.addAssign(max(star, small).mul(0.9).add(0.1).mul(open).mul(facing).mul(fall).mul(flicker));
       });
     });
-    return vec3(1.0, 0.56, 0.24).mul(sum);
+    return vec3(1.0, 0.62, 0.32).mul(sum).mul(0.6);
   })();
 }

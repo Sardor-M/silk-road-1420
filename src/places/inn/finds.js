@@ -5,7 +5,7 @@ import { ROOF } from './layout.js';
 const { sin, PI } = Math;
 
 const SPOTS = {
-  // all three in the light of the pierced lanterns on their low stands
+  // all three in the light of the lanterns on their low stands
   ring: { x: -6.3, z: -195.9, heading: 0.9, solid: [[0, 0, 0.6]], seen: 40, near: 7 },
   spots: { x: 3.2, z: -211.7, heading: -1.2, near: 6 },
   snore: {

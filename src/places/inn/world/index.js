@@ -59,7 +59,7 @@ function assemble(site, far, materials, object, detail) {
 
 /** Lamps, lamp light in the materials and the light of the sky, all following the hour. */
 function createLighting(ctx, site, materials, carried) {
-  // a pierced lantern's light on the walls is drawn as stars (see surfaces/stars.js), so its even light is kept low
+  // light through the pierced lid of a yard lantern is drawn as stars (see surfaces/stars.js), so its even light is kept low
   const lamps = site.lamps.map(({ position, pierced, ...options }) => {
     const full = (options.intensity ?? 10) * (pierced ? 0.55 : 1);
     return { lamp: ctx.lamps.add(position, { ...options, intensity: full }), full };
