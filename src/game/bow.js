@@ -19,7 +19,7 @@ const WALL = 3.2,
 const HIDDEN = new THREE.Matrix4().makeScale(0, 0, 0),
   AHEAD = new THREE.Vector3(0, 0, 1);
 
-const GOURD = [
+export const GOURD = [
   [0, 0],
   [0.12, 0.015],
   [0.2, 0.09],
@@ -34,7 +34,7 @@ const GOURD = [
 ];
 
 /** An arrow that points along +Z, its tip at the origin. */
-function arrowShape() {
+export function arrowShape() {
   const shaft = painted(new THREE.CylinderGeometry(0.008, 0.008, 0.8, 6).rotateX(Math.PI / 2).translate(0, 0, -0.44), [0.42, 0.26, 0.12]);
   const head = painted(new THREE.ConeGeometry(0.02, 0.08, 6).rotateX(Math.PI / 2).translate(0, 0, -0.03), [0.32, 0.33, 0.36]);
   const vanes = [0, 2.09, 4.19].map((a) =>
@@ -43,7 +43,7 @@ function arrowShape() {
   return merged([shaft, head, ...vanes]);
 }
 /** The short recurved bow of the steppe, strung; the string is drawn apart from it. */
-function bowShape() {
+export function bowShape() {
   const limb = (k) => {
     const line = new THREE.CatmullRomCurve3(
       [
@@ -60,8 +60,43 @@ function bowShape() {
   const grip = painted(new THREE.CylinderGeometry(0.02, 0.02, 0.13, 8).translate(0, 0, 0.02), [0.55, 0.08, 0.05]);
   return merged([limb(1), limb(-1), grip]);
 }
-const TIP = 0.585,
+export const TIP = 0.585,
   STRING = -0.19;
+
+/** A strung bow with an arrow on the string. pull goes from 0 to 1. */
+export function createBowModel(material) {
+  const object = new THREE.Group(),
+    limbs = new THREE.Mesh(bowShape(), material),
+    nocked = new THREE.Mesh(arrowShape(), material),
+    cord = new THREE.CylinderGeometry(0.0022, 0.0022, 1, 4).translate(0, 0.5, 0),
+    linen = new THREE.MeshStandardNodeMaterial({ color: 0xe8dcc0, roughness: 0.9 }),
+    line = new THREE.Vector3(),
+    up = new THREE.Vector3(0, 1, 0);
+  const strings = [1, -1].map((k) => {
+    const mesh = new THREE.Mesh(cord, linen);
+    mesh.position.set(0, TIP * k, STRING);
+    object.add(mesh);
+    return { mesh, k };
+  });
+  object.add(limbs, nocked);
+  object.traverse((o) => {
+    o.userData.moves = true;
+    o.castShadow = true;
+  });
+  return {
+    object,
+    nocked,
+    draw(pull) {
+      const nock = STRING - pull * 0.42;
+      nocked.position.z = nock + 0.84;
+      for (const { mesh, k } of strings) {
+        line.set(0, -TIP * k, nock - STRING);
+        mesh.scale.y = line.length();
+        mesh.quaternion.setFromUnitVectors(up, line.normalize());
+      }
+    },
+  };
+}
 
 /** A bow, and gourds on poles to shoot at: the riders' game of qabaq, which means gourd. */
 export async function createBow(ctx, { breakables, lanes, away, hear }) {
@@ -98,7 +133,7 @@ export async function createBow(ctx, { breakables, lanes, away, hear }) {
           const x = ax + dx * owed + dz * off * side,
             z = az + dz * owed - dx * off * side;
           if (ctx.collision.resolve({ x, z }, 1.3) || ctx.place.sound?.wet?.(x, z)) continue;
-          if (Math.hypot(x - away.x, z - away.z) < away.r) continue;
+          if (away.some((it) => Math.hypot(x - it.x, z - it.z) < it.r)) continue;
           if (Math.abs(ctx.heightAt(x, z) - ctx.heightAt(ax + dx * owed, az + dz * owed)) > 1.6) continue;
           if (
             out.some((p) => Math.hypot(p.x - x, p.z - z) < EVERY * 0.7) ||
@@ -170,22 +205,8 @@ export async function createBow(ctx, { breakables, lanes, away, hear }) {
   });
   for (let i = 0; i < ARROWS; i++) arrowMesh.setMatrixAt(i, HIDDEN);
 
-  const bow = new THREE.Group(),
-    limbs = new THREE.Mesh(bowShape(), tools),
-    nocked = new THREE.Mesh(arrowShape(), tools);
-  const cord = new THREE.CylinderGeometry(0.0022, 0.0022, 1, 4).translate(0, 0.5, 0),
-    linen = new THREE.MeshStandardNodeMaterial({ color: 0xe8dcc0, roughness: 0.9 });
-  const strings = [1, -1].map((k) => {
-    const mesh = new THREE.Mesh(cord, linen);
-    mesh.position.set(0, TIP * k, STRING);
-    bow.add(mesh);
-    return { mesh, k };
-  });
-  bow.add(limbs, nocked);
-  bow.traverse((o) => {
-    o.userData.moves = true;
-    o.castShadow = true;
-  });
+  const model = createBowModel(tools),
+    bow = model.object;
   bow.visible = false;
   object.add(bow);
   let pull = 0,
@@ -318,13 +339,7 @@ export async function createBow(ctx, { breakables, lanes, away, hear }) {
     bow.position.copy(hand);
     bow.lookAt(pointAt());
     bow.rotateZ(own ? -0.28 : -0.12);
-    const nock = STRING - pull * 0.42;
-    nocked.position.z = nock + 0.84;
-    for (const { mesh, k } of strings) {
-      a.set(0, -TIP * k, nock - STRING);
-      mesh.scale.y = a.length();
-      mesh.quaternion.setFromUnitVectors(b.set(0, 1, 0), a.normalize());
-    }
+    model.draw(pull);
   }
 
   ctx.collision.add(poles.map(({ x, z }) => ({ type: 'circle', x, z, r: 0.12 })));

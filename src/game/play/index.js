@@ -1,9 +1,9 @@
 import { say } from '../../explore/words.js';
-import { gameWord } from '../words.js';
 import { addStreetLight } from '../../actors/camel/streetlight.js';
 import { createPanel } from './panel.js';
 import { createPointer } from './pointer.js';
 import { ABOUT } from './about.js';
+import { beastsOf } from './beasts.js';
 
 const MAKE = {
   kite: () => import('./kite.js'),
@@ -12,7 +12,13 @@ const MAKE = {
   pebbles: () => import('./pebbles.js'),
   bones: () => import('./bones.js'),
   rope: () => import('./rope.js'),
+  archery: () => import('./archery.js'),
+  stones: () => import('./stones.js'),
+  cap: () => import('./cap.js'),
+  rams: () => import('./rams.js'),
+  roosters: () => import('./roosters.js'),
 };
+const WITH_BEASTS = new Set(['rams', 'roosters']);
 export const PRIZE = [0, 15, 25, 40],
   AGAIN = 4; // tanga for a bronze, silver and gold result, and for one that is no better than before
 const ARRIVE = 1.3; // seconds the camera takes to the game and back
@@ -23,18 +29,17 @@ const smooth = (k) => {
 };
 
 /**
- * One traditional game in every place, see docs/GAME.md. A game is a module with create(stage), which gives
+ * One traditional game, see docs/GAME.md. A game is a module with create(stage), which gives
  * { object, colliders?, idle(dt)?, begin(options), update(dt), leave()?, view(camera) }.
+ * extras: the people around it. pointer and panel are shared by all games of a place.
  */
-export async function createPlay(ctx, { cast, hero, plan, persons, save, hear }) {
+async function createPlay(ctx, { cast, hero, plan, persons, extras, pointer, panel, save, hear }) {
   const { THREE, camera } = ctx,
     about = ABOUT[plan.id],
     sin = Math.sin(plan.heading),
     cos = Math.cos(plan.heading),
     [ox, oz] = plan.at;
-  const pointer = createPointer(),
-    extras = cast.extras,
-    was = { position: new THREE.Vector3(), quaternion: new THREE.Quaternion(), fov: 58 };
+  const was = { position: new THREE.Vector3(), quaternion: new THREE.Quaternion(), fov: 58 };
   let phase = null,
     game = null,
     arrive = 0,
@@ -101,7 +106,6 @@ export async function createPlay(ctx, { cast, hero, plan, persons, save, hear })
       panel.over({ line: result.line, medal, prize, fact: say(about.fact), again: () => start({}), leave });
     },
   };
-  const panel = createPanel(ctx, { about, pointer });
   game = await (await MAKE[plan.id]()).create(stage);
   game.object.name = `play-${plan.id}`;
   game.object.traverse((o) => {
@@ -158,7 +162,7 @@ export async function createPlay(ctx, { cast, hero, plan, persons, save, hear })
     ctx.view = see;
     pointer.on(true);
     document.getElementById('ui').classList.add('at-play');
-    panel.ask({ start, leave });
+    panel.ask({ about, start, leave });
   }
   function start(options) {
     phase = 'on';
@@ -187,7 +191,6 @@ export async function createPlay(ctx, { cast, hero, plan, persons, save, hear })
 
   return {
     object: game.object,
-    element: panel.element,
     about,
     plan,
     stage,
@@ -195,7 +198,6 @@ export async function createPlay(ctx, { cast, hero, plan, persons, save, hear })
     open,
     start,
     leave,
-    translate: panel.translate,
     get on() {
       return !!phase;
     },
@@ -219,4 +221,63 @@ export async function createPlay(ctx, { cast, hero, plan, persons, save, hear })
     },
   };
 }
-export { ABOUT, gameWord };
+
+/** All traditional games of a place. One is played at a time; what is said about a game goes for that one, or for the first. */
+export async function createPlays(ctx, { cast, plans, ...rest }) {
+  const pointer = createPointer(),
+    panel = createPanel(ctx, { pointer }),
+    object = new ctx.THREE.Group();
+  let seats = 0;
+  const all = await Promise.all(
+    plans.map((plan) => {
+      const extras = cast.extras.slice(seats, (seats += plan.audience.length));
+      return createPlay(ctx, { cast, plan, extras, pointer, panel, ...rest });
+    }),
+  );
+  const beasts = plans.some(({ id }) => WITH_BEASTS.has(id)) ? await beastsOf(ctx) : null;
+  if (beasts) object.add(beasts.object);
+  let last = all[0];
+  object.name = 'traditional games';
+  object.add(...all.map((it) => it.object));
+  const of = (host) => all.find((it) => it.plan.host === host);
+
+  return {
+    object,
+    element: panel.element,
+    all,
+    of,
+    /** host: whoever invites to the game. */
+    open(host = last.plan.host) {
+      if (last.on) return;
+      last = of(host);
+      last.open();
+    },
+    start: (options) => last.start(options),
+    leave: () => last.leave(),
+    translate: panel.translate,
+    get plan() {
+      return last.plan;
+    },
+    get stage() {
+      return last.stage;
+    },
+    get game() {
+      return last.game;
+    },
+    get on() {
+      return last.on;
+    },
+    get phase() {
+      return last.phase;
+    },
+    /** Whether a game moves this person now. */
+    moves: (host) => last.on && last.plan.host === host,
+    settle() {
+      for (const it of all) it.settle();
+    },
+    update(dt) {
+      for (const it of all) it.update(dt);
+      beasts?.draw();
+    },
+  };
+}

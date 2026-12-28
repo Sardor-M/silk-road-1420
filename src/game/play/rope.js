@@ -212,7 +212,7 @@ export async function create(stage) {
       fell += dt;
       if (was < 0.93 && fell >= 0.93) {
         stage.sound('robe', { level: 3, rate: 0.6 });
-        stage.sound('earth', { level: 2, rate: 0.6 });
+        stage.sound('step earth', { level: 2, rate: 0.6 });
       }
       if (fell > 1.9) {
         mode = 'rest';

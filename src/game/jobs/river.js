@@ -1,4 +1,5 @@
 import { t } from '../words.js';
+import { CROWDS } from './crowds.js';
 
 export default {
   people: {
@@ -63,20 +64,60 @@ export default {
       want: { face: 'child', hat: 'felt_cone' },
       clip: 'stand',
     },
+    sister: {
+      name: t('Zebo and her five stones', 'Zebo va besh toshi'),
+      x: -133.72,
+      z: -75.91,
+      heading: -2.24,
+      plays: true,
+      outfit: 'seated',
+      want: { hat: 'veil_short', face: 'woman', beard: null, wealth: 0.8 },
+      clip: 'sit',
+    },
+    bearer: {
+      name: t('Davron and his friends', 'Davron va oʻrtoqlari'),
+      x: -114.78,
+      z: -111.12,
+      heading: -0.54,
+      plays: true,
+      outfit: 'worker',
+      want: { hat: 'skullcap', face: 'tajik', beard: 'moustache' },
+      clip: 'stand',
+    },
   },
-  game: {
-    id: 'stick',
-    host: 'herder',
-    at: [-60, -116],
-    heading: -0.77,
-    clear: 42,
-    room: 6,
-    park: [5, -5],
-    audience: [
-      { outfit: 'child', want: { face: 'child' }, clip: 'stand' },
-      { outfit: 'child', want: { face: 'girl' }, clip: 'stand' },
-    ],
-  },
+  games: [
+    {
+      id: 'stick',
+      host: 'herder',
+      at: [-60, -116],
+      heading: -0.77,
+      clear: 42,
+      room: 6,
+      park: [5, -5],
+      audience: [
+        { outfit: 'child', want: { face: 'child' }, clip: 'stand' },
+        { outfit: 'child', want: { face: 'girl' }, clip: 'stand' },
+      ],
+    },
+    {
+      id: 'stones',
+      host: 'sister',
+      at: [-134.5, -76.5],
+      heading: 0.9,
+      room: 2.2,
+      park: [-3.5, -3.5],
+      audience: CROWDS.stones,
+    },
+    {
+      id: 'cap',
+      host: 'bearer',
+      at: [-112, -114],
+      heading: 2.6,
+      room: 5.5,
+      park: [8, -4],
+      audience: CROWDS.cap,
+    },
+  ],
   jobs: [
     {
       id: 'river.story',

@@ -16,7 +16,7 @@ export const medalStars = (n) =>
   );
 
 /** All that is written over a traditional game: the invitation, score and hint, and the result with something to learn. */
-export function createPanel(ctx, { about, pointer }) {
+export function createPanel(ctx, { pointer }) {
   const area = h('div.area'),
     title = h('strong'),
     score = h('span'),
@@ -28,7 +28,8 @@ export function createPanel(ctx, { about, pointer }) {
     card = h('div.play-card', { role: 'dialog' });
   const element = h('section.play', { hidden: true }, area, slot, top, call, hint, card);
   let again = null,
-    fades = null;
+    fades = null,
+    about = null;
   pointer.listen(area);
 
   const button = (label, onclick) => h('button.tile-button', { type: 'button', onclick }, label);
@@ -45,8 +46,9 @@ export function createPanel(ctx, { about, pointer }) {
   return {
     element,
     slot,
-    ask({ start, leave }) {
-      again = () => this.ask({ start, leave });
+    ask({ about: game, start, leave }) {
+      about = game;
+      again = () => this.ask({ about, start, leave });
       element.hidden = false;
       const go = button(gameWord('play'), () => start({}));
       deal(
@@ -119,7 +121,8 @@ export function createPanel(ctx, { about, pointer }) {
       pointer.meaning(null, null);
     },
     translate() {
-      if (!element.hidden) again?.();
+      if (element.hidden) return;
+      again?.();
       title.textContent = say(about.title);
       away.textContent = gameWord('stopPlay');
     },

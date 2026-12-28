@@ -85,6 +85,9 @@ export async function create(ctx) {
     closeNotebook: notebook.close,
     /** Somebody else shows the visitor for a while: a traditional game. */
     away: false,
+    /** True while such a game shows your own two hands, which it then moves with visitor.hands. */
+    handsOut: false,
+    visitor,
     get steady() {
       return eyes.steady;
     },
@@ -292,7 +295,8 @@ export async function create(ctx) {
 
   function showVisitor(dt) {
     const holds = ctx.modules.camel?.holds;
-    if (api.away || (state.shown && state.behind)) visitor.hide();
+    if (api.away && api.handsOut) visitor.ride(dt, null, null);
+    else if (api.away || (state.shown && state.behind)) visitor.hide();
     else if (state.shown) visitor.walk(dt, state);
     else if (ctx.carpet?.seat) visitor.fly(dt, ctx.carpet.seat);
     else if (holds) visitor.ride(dt, holds, api.boarding ? null : ctx.rider.state.heading);

@@ -1,4 +1,5 @@
 import { t } from '../words.js';
+import { CROWDS } from './crowds.js';
 
 export default {
   people: {
@@ -64,16 +65,56 @@ export default {
       want: { face: 'steppe', hat: 'fur_hat', beard: 'wisp', wealth: 0.1 },
       clip: 'sit',
     },
+    sister: {
+      name: t('Hilola and her five stones', 'Hilola va besh toshi'),
+      x: 40.72,
+      z: -236.33,
+      heading: -2.34,
+      plays: true,
+      outfit: 'seated',
+      want: { hat: 'veil_short', face: 'woman', beard: null, wealth: 0.8 },
+      clip: 'sit',
+    },
+    ramkeeper: {
+      name: t('Mamat and his ram', 'Qoʻchqorboz Mamat'),
+      x: -15.45,
+      z: -33.99,
+      heading: 0,
+      plays: true,
+      outfit: 'chapan',
+      want: { hat: 'felt_hat', face: 'steppe', beard: 'chin_tuft' },
+      clip: 'stand_clasped',
+    },
   },
-  game: {
-    id: 'bones',
-    host: 'shepherd',
-    at: [-15.1, -64.4],
-    heading: 2.04,
-    room: 5,
-    park: [0, -5],
-    audience: [],
-  },
+  games: [
+    {
+      id: 'bones',
+      host: 'shepherd',
+      at: [-15.1, -64.4],
+      heading: 2.04,
+      room: 5,
+      park: [0, -5],
+      audience: [],
+    },
+    {
+      id: 'stones',
+      host: 'sister',
+      at: [40, -237],
+      heading: 0.8,
+      room: 2.2,
+      park: [-3.5, -3.5],
+      audience: CROWDS.stones,
+    },
+    {
+      id: 'rams',
+      host: 'ramkeeper',
+      at: [-14.5, -39],
+      heading: -2.6,
+      room: 6.5,
+      park: [9, -3],
+      audience: CROWDS.rams,
+    },
+  ],
   jobs: [
     {
       id: 'pass.story',

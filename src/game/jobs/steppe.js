@@ -1,4 +1,5 @@
 import { t } from '../words.js';
+import { CROWDS } from './crowds.js';
 
 export default {
   people: {
@@ -72,22 +73,62 @@ export default {
       want: { face: 'turkic', hat: 'skullcap', beard: 'short', wealth: 0.5 },
       clip: 'stand',
     },
+    marksman: {
+      name: t('Botir the archer', 'Mergan Botir'),
+      x: -11.9,
+      z: 3.3,
+      heading: -0.31,
+      plays: true,
+      outfit: 'chapan',
+      want: { hat: 'fur_hat', face: 'turkic', beard: 'moustache' },
+      clip: 'stand_behind',
+    },
+    ramkeeper: {
+      name: t('Qoʻldosh and his ram', 'Qoʻchqorboz Qoʻldosh'),
+      x: -11.96,
+      z: -63.33,
+      heading: 0.6,
+      plays: true,
+      outfit: 'chapan',
+      want: { hat: 'felt_hat', face: 'steppe', beard: 'chin_tuft' },
+      clip: 'stand_clasped',
+    },
   },
-  game: {
-    id: 'wrestling',
-    host: 'wrestler',
-    at: [-7, -46],
-    heading: 1.2,
-    room: 6,
-    park: [1, -7],
-    audience: [
-      { outfit: 'seated', want: { hat: 'fur_hat', face: 'elder_turkic' }, clip: 'sit' },
-      { outfit: 'seated', want: { hat: 'felt_hat', face: 'steppe' }, clip: 'sit_talk' },
-      { outfit: 'chapan', want: { hat: 'fur_hat', face: 'turkic' }, clip: 'stand_clasped' },
-      { outfit: 'woman', want: { face: 'woman_turkic', hat: 'veil_long', wealth: 0.8 }, clip: 'stand_clasped' },
-      { outfit: 'child', want: { face: 'child' }, clip: 'stand' },
-    ],
-  },
+  games: [
+    {
+      id: 'wrestling',
+      host: 'wrestler',
+      at: [-7, -46],
+      heading: 1.2,
+      room: 6,
+      park: [1, -7],
+      audience: [
+        { outfit: 'seated', want: { hat: 'fur_hat', face: 'elder_turkic' }, clip: 'sit' },
+        { outfit: 'seated', want: { hat: 'felt_hat', face: 'steppe' }, clip: 'sit_talk' },
+        { outfit: 'chapan', want: { hat: 'fur_hat', face: 'turkic' }, clip: 'stand_clasped' },
+        { outfit: 'woman', want: { face: 'woman_turkic', hat: 'veil_long', wealth: 0.8 }, clip: 'stand_clasped' },
+        { outfit: 'child', want: { face: 'child' }, clip: 'stand' },
+      ],
+    },
+    {
+      id: 'archery',
+      host: 'marksman',
+      at: [-10, 2],
+      heading: 3.14,
+      room: 4,
+      park: [6, -3],
+      audience: CROWDS.archery,
+    },
+    {
+      id: 'rams',
+      host: 'ramkeeper',
+      at: [-14, -68],
+      heading: -2,
+      room: 6.5,
+      park: [9, -3],
+      audience: CROWDS.rams,
+    },
+  ],
   jobs: [
     {
       id: 'steppe.story',

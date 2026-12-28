@@ -21,7 +21,7 @@ const ROBE_COLOURS = {
 };
 
 /** The book of the game: work, bazaar and map. */
-export function createJournal(ctx, { save, map, stall, running, onShow, onGiveUp, onDress, onToggle }) {
+export function createJournal(ctx, { save, map, stall, running, onShow, onFind, onGiveUp, onDress, onToggle }) {
   const element = h('section.journal', { role: 'dialog', ariaModal: 'true', hidden: true });
   let open = false,
     page = 'jobs';
@@ -162,31 +162,56 @@ export function createJournal(ctx, { save, map, stall, running, onShow, onGiveUp
     ...shelf('carpets', 'carpet', DYES),
     ...barley(),
   ];
-  /** The six traditional games, with what you have learnt about those you have played. */
-  const games = () => [
-    h('p.progress', {}, `${gameWord('gamesWon')(Object.values(save.state.games).reduce((a, b) => a + b, 0))}. ${gameWord('gamesNote')}`),
+  /** A traditional game, with what you have learnt about it if you have played it. */
+  const gameRow = (id, under, action = null) =>
     h(
-      'ul.games',
+      'li',
       {},
-      ROAD.map((id) => {
-        const { game } = JOBS[id],
-          played = game.id in save.state.games,
-          about = ABOUT[game.id];
-        return h(
-          'li',
-          {},
-          h(
-            'div',
-            {},
-            h('strong', {}, say(about.title)),
-            h('span', {}, text('stops')[id]),
-            h('p', {}, played ? say(about.fact) : gameWord('unplayed')),
+      h(
+        'div',
+        {},
+        h('strong', {}, say(ABOUT[id].title)),
+        h('span', {}, under),
+        id in save.state.games ? h('p', {}, say(ABOUT[id].fact)) : null,
+      ),
+      h('div.beside', {}, medalStars(save.state.games[id] ?? 0), action),
+    );
+  const games = () => {
+    const here = JOBS[ctx.place.id].games,
+      way = (game) =>
+        button(
+          gameWord('show'),
+          () => {
+            onFind(game);
+            close();
+          },
+          { disabled: !!running() },
+        ),
+      elsewhere = Object.keys(ABOUT).filter((id) => !here.some((game) => game.id === id)),
+      placesOf = (id) => ROAD.filter((place) => JOBS[place].games.some((game) => game.id === id));
+    const won = Object.values(save.state.games).reduce((a, b) => a + b, 0);
+    return [
+      h('p.progress', {}, `${gameWord('gamesWon')(won, Object.keys(ABOUT).length * 3)}. ${gameWord('gamesNote')}`),
+      h(
+        'ul.games',
+        {},
+        here.map((game) => gameRow(game.id, game.id in save.state.games ? '' : gameWord('unplayed'), way(game))),
+      ),
+      elsewhere.length ? h('h3', {}, gameWord('elsewhere')) : null,
+      h(
+        'ul.games',
+        {},
+        elsewhere.map((id) =>
+          gameRow(
+            id,
+            placesOf(id)
+              .map((place) => text('stops')[place])
+              .join(', '),
           ),
-          medalStars(save.state.games[game.id] ?? 0),
-        );
-      }),
-    ),
-  ];
+        ),
+      ),
+    ];
+  };
   const chart = () => [map.large(Math.min(900, innerWidth - 76), Math.min(620, innerHeight - 220))];
   const PAGES = { jobs, games, trade: stall, bazaar, map: chart };
 

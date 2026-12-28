@@ -13,12 +13,14 @@ import { dyeable } from './dyes.js';
 import { createTrade, ends, GOODS } from './goods.js';
 import { createHero } from './hero.js';
 import { createGameHud } from './hud.js';
+import { groundsOf } from './jobs/grounds.js';
 import { JOBS } from './jobs/index.js';
 import { createJournal } from './journal.js';
 import { createMarks } from './marks.js';
 import { createMinimap } from './minimap.js';
 import { createNav } from './nav.js';
-import { createPlay } from './play/index.js';
+import { ABOUT } from './play/about.js';
+import { createPlays } from './play/index.js';
 import { createRunner } from './runner.js';
 import { createSave } from './save.js';
 import { createStall } from './stall.js';
@@ -50,7 +52,7 @@ export async function create(ctx) {
     nav = createNav(ctx.collision),
     object = new THREE.Group();
   const names = Object.keys(plan.people),
-    cast = createCast(ctx, { givers: Object.values(plan.people), audience: plan.game.audience, nav });
+    cast = createCast(ctx, { givers: Object.values(plan.people), audience: plan.games.flatMap((it) => it.audience), nav });
   const persons = Object.fromEntries(names.map((id, i) => [id, Object.assign(cast.workers[i], { title: plan.people[id].name })]));
   const marks = createMarks(ctx),
     thread = createThread(ctx, { nav, glow: marks.glow }),
@@ -65,7 +67,7 @@ export async function create(ctx) {
   const bow = await createBow(ctx, {
     breakables,
     lanes,
-    away: { x: plan.game.at[0], z: plan.game.at[1], r: plan.game.clear ?? 9 },
+    away: plan.games.map(({ at: [x, z], clear = 9 }) => ({ x, z, r: clear })),
     hear: { hit: shot, people: () => hud.notice(gameWord('people'), true) },
   });
   const trade = createTrade(save, place.id),
@@ -79,7 +81,8 @@ export async function create(ctx) {
     hero: () => cast.heroes.find(({ robe }) => robe === save.state.robe),
     onGreeted: (xp) => pay(0, xp),
   });
-  const play = await createPlay(ctx, { cast, hero, plan: plan.game, persons, save, hear: { pay } });
+  ctx.modules.people?.avoid?.(groundsOf(ctx.place.id));
+  const play = await createPlays(ctx, { cast, hero, plans: plan.games, persons, save, hear: { pay } });
   const camelCloth = [],
     root = document.getElementById('ui');
   ctx.modules.camel?.object.traverse((o) => {
@@ -132,6 +135,10 @@ export async function create(ctx) {
     running: () => runner.run?.job ?? null,
     onShow(job) {
       shown = job;
+    },
+    onFind(game) {
+      shown = null;
+      idea = toGame(game);
     },
     onGiveUp: () => runner.stop(),
     onDress: dress,
@@ -282,7 +289,7 @@ export async function create(ctx) {
     if (!near) return false;
     if (plan.people[near].plays) {
       hud.hush();
-      play.open();
+      play.open(near);
       return true;
     }
     if (plan.people[near].trades) {
@@ -337,6 +344,12 @@ export async function create(ctx) {
     if (!idea || idea.over()) idea = proposal();
     return idea?.goal ?? null;
   }
+  const titleOf = (id) => say(ABOUT[id].title);
+  const toGame = ({ id, host }) => ({
+    goal: persons[host],
+    words: gameWord('playIt')(titleOf(id)),
+    over: () => play.on && play.plan.host === host,
+  });
   /** What to do next when you have not chosen anything: the letter, some work nearby, the traditional game, and then the road. */
   function proposal() {
     const { done, games } = save.state,
@@ -353,8 +366,7 @@ export async function create(ctx) {
       return visit(
         sides.reduce((a, b) => (flat(persons[a.giver], ctx.player.position) <= flat(persons[b.giver], ctx.player.position) ? a : b)),
       );
-    if (!(plan.game.id in games))
-      return { goal: persons[plan.game.host], words: gameWord('playIt')(say(play.about.title)), over: () => plan.game.id in games };
+    if (!plan.games.some(({ id }) => id in games)) return toGame(plan.games[0]);
     return storyDone() && beyond ? { goal: ctx.layout.exit, words: gameWord('rideOn')(text('stops')[beyond]), over: () => false } : null;
   }
   function task() {
@@ -478,7 +490,7 @@ export async function create(ctx) {
     get prompt() {
       return near && !asked && !play.on
         ? plan.people[near].plays
-          ? gameWord('playIt')(say(play.about.title))
+          ? gameWord('playIt')(titleOf(play.of(near).plan.id))
           : gameWord('talk')(say(persons[near].title))
         : failed
           ? gameWord('again')
@@ -497,7 +509,7 @@ export async function create(ctx) {
       if (ctx.paused) return;
       play.update(dt);
       for (const id of names) {
-        if (persons[id].act || (play.on && plan.people[id].plays)) continue;
+        if (persons[id].act || play.moves(id)) continue;
         const p = persons[id],
           talks = flat(p, ctx.player.position) < 6;
         if (talks && !p.clipFirst.startsWith('sit')) cast.face(p, ctx.player.position, dt);

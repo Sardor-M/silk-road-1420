@@ -149,7 +149,7 @@ export async function create(stage) {
   }
   function answer(right, why) {
     balance = clamp(balance + (right ? GAIN : -LOSS), -1, 1);
-    stage.sound(right ? 'robe' : 'earth', { level: right ? 2.2 : 1.8 });
+    stage.sound(right ? 'robe' : 'step earth', { level: right ? 2.2 : 1.8 });
     mine = right ? { x: way.x * 0.6, y: way.y * 0.6 } : { x: -way.x, y: -way.y };
     if (!right) {
       stage.call(word(why), false);
@@ -184,7 +184,7 @@ export async function create(stage) {
       it.k = Math.min(1, it.k + dt / THROW);
       if (it.k === 1) {
         shake = 1;
-        stage.sound('earth', { level: 3, rate: 0.7 });
+        stage.sound('step earth', { level: 3, rate: 0.7 });
         stage.sound('robe', { level: 2.4, rate: 0.7 });
       }
       return;

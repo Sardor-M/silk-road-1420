@@ -1,4 +1,5 @@
 import { t } from '../words.js';
+import { CROWDS } from './crowds.js';
 
 export default {
   people: {
@@ -63,16 +64,56 @@ export default {
       want: { face: 'elder', hat: 'turban_wide', beard: 'long', wealth: 0.5 },
       clip: 'sit',
     },
+    sister: {
+      name: t('Sabo and her five stones', 'Sabo va besh toshi'),
+      x: -2.62,
+      z: -46.43,
+      heading: -1.14,
+      plays: true,
+      outfit: 'seated',
+      want: { hat: 'veil_short', face: 'woman', beard: null, wealth: 0.8 },
+      clip: 'sit',
+    },
+    cockkeeper: {
+      name: t('Olim and his roosters', 'Xoʻrozboz Olim'),
+      x: -17.39,
+      z: -113.81,
+      heading: 0.94,
+      plays: true,
+      outfit: 'chapan',
+      want: { hat: 'turban_small', face: 'persian', beard: 'trim' },
+      clip: 'stand_clasped',
+    },
   },
-  game: {
-    id: 'pebbles',
-    host: 'player',
-    at: [6, -207],
-    heading: 0,
-    room: 3,
-    park: [0, -5],
-    audience: [],
-  },
+  games: [
+    {
+      id: 'pebbles',
+      host: 'player',
+      at: [6, -207],
+      heading: 0,
+      room: 3,
+      park: [0, -5],
+      audience: [],
+    },
+    {
+      id: 'stones',
+      host: 'sister',
+      at: [-3.5, -46],
+      heading: 2,
+      room: 2.2,
+      park: [-3.5, -3.5],
+      audience: CROWDS.stones,
+    },
+    {
+      id: 'roosters',
+      host: 'cockkeeper',
+      at: [-15, -112.5],
+      heading: -2.2,
+      room: 4,
+      park: [5, -4],
+      audience: CROWDS.roosters,
+    },
+  ],
   jobs: [
     {
       id: 'inn.story',
