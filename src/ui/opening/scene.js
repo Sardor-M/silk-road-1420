@@ -25,15 +25,15 @@ const SKY = [
   [1, '#1d3f7c', '#7c8fb4'],
 ];
 const HILLS = [
-  { y: -0.02, tall: 0.15, wave: 430, drift: 0.008, seed: 5, night: '#2b549a', day: '#b9a3bd', peaks: true },
-  { y: 0.02, tall: 0.085, wave: 300, drift: 0.02, seed: 17, night: '#1f4484', day: '#a5839c', peaks: true },
+  { y: -0.02, tall: 0.15, wave: 430, drift: 0.008, seed: 5, night: '#2b549a', day: '#a9b4bf', peaks: true },
+  { y: 0.02, tall: 0.085, wave: 300, drift: 0.02, seed: 17, night: '#1f4484', day: '#949a9e', peaks: true },
 ];
 const DUNES = [
-  { y: 0.05, tall: 0.02, wave: 300, drift: 0.07, seed: 3, night: '#24498a', day: '#c08d80', rim: 0.35 },
-  { y: 0.2, tall: 0.06, wave: 520, drift: 0.17, seed: 21, night: '#1f417e', day: '#b57f69', rim: 0.7 },
-  { y: 0.46, tall: 0.085, wave: 760, drift: 0.38, seed: 34, night: '#1a3870', day: '#a56e58', rim: 1 },
+  { y: 0.05, tall: 0.02, wave: 300, drift: 0.07, seed: 3, night: '#24498a', day: '#bf9f78', rim: 0.35 },
+  { y: 0.2, tall: 0.06, wave: 520, drift: 0.17, seed: 21, night: '#1f417e', day: '#ae8a62', rim: 0.7 },
+  { y: 0.46, tall: 0.085, wave: 760, drift: 0.38, seed: 34, night: '#1a3870', day: '#9a7650', rim: 1 },
 ];
-const GROUND = { night: '#16305f', day: '#8a5848' },
+const GROUND = { night: '#16305f', day: '#836246' },
   DEEP = '#081230',
   STRAP = '#eef2ec';
 const TILE = { star: '#2250a6', heart: '#2f9fa4', kite: '#c99c62', field: '#13306c' };
@@ -418,9 +418,9 @@ export function createScene(canvas, { still = false, onOpened, onGone }) {
     g.closePath();
     const colour = mix(night, light, day),
       f = g.createLinearGradient(0, foot - high * 0.6, 0, foot + h * (peaks ? 0.03 : 0.15));
-    f.addColorStop(0, mix(colour, peaks ? mix('#3d6db0', '#e9d3cf', day) : mix('#3f73b2', '#f0bb8c', day), peaks ? 0.35 : 0.3));
+    f.addColorStop(0, mix(colour, peaks ? mix('#3d6db0', '#e6ddd0', day) : mix('#3f73b2', '#f0bb8c', day), peaks ? 0.35 : 0.3));
     // mountains sink into the haze, dunes into their own shade
-    f.addColorStop(1, peaks ? mix(colour, mix('#3a6eae', '#f0bd92', day), 0.65) : mix(colour, mix('#0d2150', '#5a3a42', day), 0.62));
+    f.addColorStop(1, peaks ? mix(colour, mix('#3a6eae', '#f0bd92', day), 0.65) : mix(colour, mix('#0d2150', '#4e4034', day), 0.62));
     g.fillStyle = f;
     g.fill();
     if (!rim) return; // the crest catches the light under the star
@@ -502,7 +502,7 @@ export function createScene(canvas, { still = false, onOpened, onGone }) {
     g.fillStyle = f;
     g.fill();
     // stones and camel thorn go by
-    g.strokeStyle = mix('#0d1f49', '#4a2f33', day);
+    g.strokeStyle = mix('#0d1f49', '#42342a', day);
     g.fillStyle = g.strokeStyle;
     g.lineWidth = Math.max(1, m * 0.018);
     for (const s of tufts) {
