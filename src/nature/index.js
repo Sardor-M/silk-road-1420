@@ -18,7 +18,7 @@ export async function createNature(ctx, options = {}) {
   const { detail } = ctx.quality,
     tiles = await loadPlantTiles(detail),
     reach = REACH[detail],
-    isTrodden = trodden(ctx.place.id);
+    isTrodden = trodden(ctx.place?.id);
   const material = createPlantMaterial(tiles, { ...options, reach });
   const parts = [];
   const keep = (part) => {
