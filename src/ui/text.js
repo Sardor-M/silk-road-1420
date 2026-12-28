@@ -56,7 +56,7 @@ const INTERFACE = {
     close: 'Close',
     time: 'Time of day',
     dawn: 'Dawn',
-    day: 'Afternoon',
+    day: 'Day',
     dusk: 'Dusk',
     night: 'Night',
     view: 'View',

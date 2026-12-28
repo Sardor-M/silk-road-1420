@@ -21,7 +21,22 @@ const STUDENTS = [
 export default {
   id: 'samarkand',
   layout: LAYOUT,
-  time: 'dusk',
+  time: 'day',
+  sky: {
+    // the madrasa faces east, so only the morning sun brings out its blue
+    day: {
+      sun: { azimuth: 143, elevation: 38 },
+      sunColor: [1, 0.88, 0.7],
+      sunIntensity: 7,
+      zenith: [0.07, 0.23, 0.66],
+      horizon: [0.56, 0.68, 0.8],
+      cloudAmount: 0.44,
+      skyIntensity: 0.85,
+      exposure: 0.62,
+      fog: [0.56, 0.6, 0.63],
+      fogDensity: 0.0004,
+    },
+  },
   scene: 'bazaar',
   modules: {
     tiles: () => import('../../world/tiles/index.js'),

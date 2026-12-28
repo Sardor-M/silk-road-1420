@@ -72,4 +72,4 @@ export const HOURS = {
 };
 
 /** The hour in which each place opens. */
-export const HOUR_OF = { tashkent: 'day', river: 'dawn', steppe: 'dust', inn: 'night', pass: 'dawn', samarkand: 'dusk' };
+export const HOUR_OF = { tashkent: 'day', river: 'dawn', steppe: 'dust', inn: 'night', pass: 'dawn', samarkand: 'day' };
