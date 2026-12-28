@@ -28,6 +28,7 @@ export function createPointer() {
     };
   let active = false,
     from = null,
+    finger = null, // the first one down plays, others do not disturb it
     area = null,
     primary = null,
     leave = null;
@@ -84,6 +85,7 @@ export function createPointer() {
   addEventListener('keyup', keyup, true);
   addEventListener('blur', () => {
     down.clear();
+    finger = null;
     release();
   });
 
@@ -100,13 +102,15 @@ export function createPointer() {
     listen(element) {
       area = element;
       area.addEventListener('pointerdown', (e) => {
-        if (e.target !== area) return;
+        if (e.target !== area || (finger !== null && finger !== e.pointerId)) return;
+        finger = e.pointerId;
         place(e);
         press();
         from = { x: e.clientX, y: e.clientY };
         area.setPointerCapture(e.pointerId);
       });
       area.addEventListener('pointermove', (e) => {
+        if (finger !== null && e.pointerId !== finger) return;
         place(e);
         if (!from) return;
         const dx = e.clientX - from.x,
@@ -115,19 +119,22 @@ export function createPointer() {
         state.flick = Math.abs(dx) > Math.abs(dy) ? { x: Math.sign(dx), y: 0 } : { x: 0, y: Math.sign(dy) };
         from = null;
       });
-      const up = () => {
+      const up = (e) => {
+        if (e.pointerId !== finger) return;
+        finger = null;
         from = null;
         release();
       };
       area.addEventListener('pointerup', up);
       area.addEventListener('pointercancel', up);
+      area.addEventListener('lostpointercapture', up);
       area.addEventListener('contextmenu', (e) => e.preventDefault());
     },
     clear() {
       down.clear();
       state.held = state.pressed = state.released = false;
       state.flick = null;
-      from = null;
+      from = finger = null;
     },
     /** Presses last one frame. */
     after() {

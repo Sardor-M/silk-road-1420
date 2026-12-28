@@ -1,3 +1,4 @@
+import { patiently } from '../../core/download.js';
 import { say } from '../../explore/words.js';
 import { addStreetLight } from '../../actors/camel/streetlight.js';
 import { createPanel } from './panel.js';
@@ -106,7 +107,7 @@ async function createPlay(ctx, { cast, hero, plan, persons, extras, pointer, pan
       panel.over({ line: result.line, medal, prize, fact: say(about.fact), again: () => start({}), leave });
     },
   };
-  game = await (await MAKE[plan.id]()).create(stage);
+  game = await (await patiently(MAKE[plan.id])).create(stage);
   game.object.name = `play-${plan.id}`;
   game.object.traverse((o) => {
     o.userData.moves = true;
@@ -141,7 +142,7 @@ async function createPlay(ctx, { cast, hero, plan, persons, extras, pointer, pan
   }
 
   function open() {
-    if (phase) return;
+    if (phase || ctx.explore.mode === 'busy') return; // getting on or off comes first
     Object.assign(was, { fov: camera.fov });
     was.position.copy(camera.position);
     was.quaternion.copy(camera.quaternion);
