@@ -12,11 +12,12 @@ export function clearOfPosts(p, posts) {
   for (const post of posts) {
     const dx = p.x - post.x,
       dz = p.z - post.z,
-      d = Math.hypot(dx, dz);
-    if (d >= POST_CLEAR) continue;
+      d = Math.hypot(dx, dz),
+      clear = post.r ?? POST_CLEAR;
+    if (d >= clear) continue;
     // dead centre has no direction of its own
-    p.x = post.x + (d > 0.01 ? dx / d : 0) * POST_CLEAR;
-    p.z = post.z + (d > 0.01 ? dz / d : 1) * POST_CLEAR;
+    p.x = post.x + (d > 0.01 ? dx / d : 0) * clear;
+    p.z = post.z + (d > 0.01 ? dz / d : 1) * clear;
   }
   return p;
 }

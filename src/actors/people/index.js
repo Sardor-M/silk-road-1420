@@ -31,6 +31,7 @@ export async function create(ctx) {
   let crowd = null,
     behaviour = null,
     people = [];
+  const kept = [];
 
   function gather(list) {
     people = list;
@@ -38,7 +39,7 @@ export async function create(ctx) {
       p.id = i;
     });
     crowd = createCrowd({ library, cloth, faces, people, streetLight: ctx.local?.light });
-    behaviour = createBehaviour({ ctx, people, crowd, clips: library.clips, staged: !!stage });
+    behaviour = createBehaviour({ ctx, people, crowd, clips: library.clips, staged: !!stage, kept });
     ctx.collision.add(behaviour.colliders);
     object.add(crowd.object);
     if (detail && ctx.isWebGPU) {
@@ -56,6 +57,8 @@ export async function create(ctx) {
       return people;
     },
     clips: library.clips,
+    /** circles: { x, z, r } that people go round. */
+    avoid: (circles) => kept.push(...circles),
     /** For people whom another module moves: those with `puppet` set. */
     play(p, clip) {
       crowd?.play(p, clip);

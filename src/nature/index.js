@@ -5,6 +5,7 @@ import { createCover } from './plants/cover.js';
 import { createVines } from './plants/vine.js';
 import { createTrees } from './plants/trees.js';
 import { createAnimals } from './animals/index.js';
+import { trodden } from '../game/jobs/grounds.js';
 
 /** How far detail reaches at each quality, in plant heights. */
 const REACH = [1.2, 1.6, 2.3];
@@ -16,7 +17,8 @@ const REACH = [1.2, 1.6, 2.3];
 export async function createNature(ctx, options = {}) {
   const { detail } = ctx.quality,
     tiles = await loadPlantTiles(detail),
-    reach = REACH[detail];
+    reach = REACH[detail],
+    isTrodden = trodden(ctx.place.id);
   const material = createPlantMaterial(tiles, { ...options, reach });
   const parts = [];
   const keep = (part) => {
@@ -29,7 +31,13 @@ export async function createNature(ctx, options = {}) {
     reach,
     tiles,
     trees: (list) => keep(createTrees(list, { material, reach })),
-    cover: (list) => keep(createCover(list, { material, far: [0.45, 0.75, 1][detail] })),
+    cover: (list) =>
+      keep(
+        createCover(
+          list.filter(({ x, z }) => !isTrodden(x, z)),
+          { material, far: [0.45, 0.75, 1][detail] },
+        ),
+      ),
     vines: (plans) => keep(createVines(plans, { material, reach })),
     animals: async (plan) =>
       keep(

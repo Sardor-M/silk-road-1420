@@ -22,10 +22,10 @@ const CHASE = { from: 7, fromAir: 18, to: 16, seconds: 24, most: 3 };
  * How people move about and what they make of the camel. Walkers follow their path, keep apart
  * and step off the camel's line early. Those who stand and can move do the same, then come back.
  */
-export function createBehaviour({ ctx, people, crowd, clips, staged }) {
+export function createBehaviour({ ctx, people, crowd, clips, staged, kept }) {
   const r = dice(77),
     { collision } = ctx,
-    posts = ctx.place?.people?.keepClear || [];
+    around = [...(ctx.place?.people?.keepClear ?? []), ...kept];
   const heightAt = (x, z) => ctx.heightAt(x, z);
   const movers = people.filter((p) => !p.fixed && !p.puppet);
   for (const p of people) {
@@ -166,7 +166,7 @@ export function createBehaviour({ ctx, people, crowd, clips, staged }) {
       p.girth = damp(p.girth ?? BODY, p.fleeing || p.calm > 0 ? ROBE : BODY, 3, dt);
       p.touching = collision.resolve(p, p.girth);
     }
-    if (!p.raised) clearOfPosts(p, posts);
+    if (!p.raised) clearOfPosts(p, around);
     p.travelled += (p.x - ox) * Math.sin(p.heading) + (p.z - oz) * Math.cos(p.heading);
   }
 
@@ -356,7 +356,7 @@ export function createBehaviour({ ctx, people, crowd, clips, staged }) {
     else if (p.s < 0.5) p.way = 1;
     p.s = Math.max(0.5, Math.min(end, p.s));
     const at = pointOn(p.path, p.s + 1.3 * p.way);
-    const goal = clearOfPosts({ x: at.x + at.dz * p.aside, z: at.z - at.dx * p.aside }, posts);
+    const goal = clearOfPosts({ x: at.x + at.dz * p.aside, z: at.z - at.dx * p.aside }, around);
     const d = walkTo(p, goal.x, goal.z, 9, dt);
     p.speed = Math.min(p.speed, p.pace * Math.max(0.55, Math.min(1.35, d / 1.3)));
     if (d > 3.5) rejoin(p);

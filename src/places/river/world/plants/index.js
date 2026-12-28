@@ -5,6 +5,7 @@ import { createPictures } from './pictures.js';
 import { placePlants, TREES } from './place.js';
 import { createReal } from './real.js';
 import { createShade } from './shade.js';
+import { trodden } from '../../../../game/jobs/grounds.js';
 
 const CHUNK = 14;
 /** Metres around the eye whose shadows matter: the low sun draws a reed's shadow out to thirty metres. */
@@ -40,7 +41,9 @@ export async function createPlants(ctx) {
   map.flipY = false;
   const { detail } = ctx.quality,
     light = createPlantLight(ctx.sky),
-    { near, far } = placePlants(),
+    isTrodden = trodden(ctx.place.id),
+    { near: all, far } = placePlants(),
+    near = all.filter(({ x, z }) => !isTrodden(x, z, 0.5)),
     object = new THREE.Group();
   for (const p of [...near, ...far]) p.index = NAMES.indexOf(p.kind);
 
