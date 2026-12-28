@@ -35,15 +35,6 @@ export function skyColor(u) {
     const band = pow(toward, 5).mul(exp(h.mul(-7.0)));
     col.addAssign(u.glow.mul(band).mul(u.glowPower).mul(0.62));
     col.addAssign(u.glow.mul(pow(sunDot, 22)).mul(u.glowPower).mul(0.55));
-    // pink "belt" opposite the sun
-    col.addAssign(
-      vec3(0.3, 0.13, 0.17)
-        .mul(pow(toward.oneMinus(), 3))
-        .mul(exp(h.sub(0.14).abs().mul(-13)))
-        .mul(u.glowPower)
-        .mul(0.22),
-    );
-
     // stars: one jittered point per cell
     const cell = d.mul(210).toVar();
     const id = floor(cell);

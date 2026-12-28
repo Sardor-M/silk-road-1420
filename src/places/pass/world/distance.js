@@ -101,17 +101,17 @@ export function createRanges(tex, air) {
   return mesh;
 }
 
-/** Dawn in the sky opposite the sun: gold at the edge of the land, rose above it, and streaks of lit cloud. */
+/** Dawn in the sky opposite the sun: gold at the edge of the land, pale above it, and streaks of lit cloud. */
 export function createDawnSky(sky, air, blots) {
   const g = new THREE.SphereGeometry(11000, 48, 24, 0, Math.PI, Math.PI * 0.18, Math.PI * 0.36);
   const m = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, fog: false });
   const d = positionWorld.sub(cameraPosition).normalize().toVar(),
     up = asin(d.y).mul(57.3).toVar(),
     round = atan(d.x, d.z.negate()).toVar();
-  const gold = vec3(0.66, 0.395, 0.225),
-    rose = vec3(0.575, 0.3, 0.25),
-    mauve = vec3(0.235, 0.215, 0.345);
-  const glow = mix(mix(gold, rose, smoothstep(0.8, 6.5, up)), mauve, smoothstep(6, 19, up));
+  const gold = vec3(0.62, 0.49, 0.34),
+    pale = vec3(0.47, 0.45, 0.4),
+    blue = vec3(0.19, 0.27, 0.42);
+  const glow = mix(mix(gold, pale, smoothstep(0.8, 6.5, up)), blue, smoothstep(6, 19, up));
   const veil = smoothstep(30, 7, up).mul(0.86);
   // long thin streaks that lie flatter toward the horizon
   const drift = vec2(round.mul(2.1).add(time.mul(0.002)), up.div(4.2).add(round.mul(0.9)));
@@ -125,7 +125,9 @@ export function createDawnSky(sky, air, blots) {
     .mul(smoothstep(2.2, 6, up))
     .mul(smoothstep(26, 13, up))
     .mul(0.62);
-  m.colorNode = mix(glow, mix(vec3(1.02, 0.54, 0.3), vec3(0.8, 0.42, 0.4), smoothstep(4, 18, up)), cloud).mul(sky.skyIntensity.div(0.62));
+  m.colorNode = mix(glow, mix(vec3(0.98, 0.78, 0.56), vec3(0.78, 0.72, 0.67), smoothstep(4, 18, up)), cloud).mul(
+    sky.skyIntensity.div(0.62),
+  );
   const side = smoothstep(1.5, 0.95, round.abs());
   m.opacityNode = veil.add(cloud.mul(0.8)).min(1).mul(side).mul(air.dawn);
   const mesh = new THREE.Mesh(g, m);

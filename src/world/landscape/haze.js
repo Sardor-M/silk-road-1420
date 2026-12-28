@@ -23,7 +23,6 @@ export function createHaze(sky) {
           .add(pow(max(dot(dir, u.sunDir), 0), 22).mul(0.42)),
       ),
     )
-    .add(vec3(0.05, 0.021, 0.028).mul(pow(toward.oneMinus(), 3)).mul(u.glowPower).mul(0.35))
     .mul(u.skyIntensity)
     .toVar();
 
