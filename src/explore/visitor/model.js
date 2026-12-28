@@ -1,18 +1,22 @@
 import * as THREE from 'three/webgpu';
-import { normalLocal, positionGeometry, positionLocal, sin, time, uniform } from 'three/tsl';
+import { positionGeometry, positionLocal, sin, time, uniform, vec3 } from 'three/tsl';
 import { paintedMaterial } from '../../actors/camel/materials.js';
 import { addStreetLight } from '../../actors/camel/streetlight.js';
 
 const FILE = 'models/explore-visitor.glb';
 const EVERY_POSE = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 2.5);
 
-/** Lets cloth beat in the wind, in waves that run along it. */
+/**
+ * Lets cloth beat in the wind, in waves that run along it. Outer cloth and lining move the same way:
+ * along their normals they would pass through each other, and the lining would flash.
+ */
 function flutter(material, wind, amount) {
-  const run = positionGeometry.z.mul(38).add(positionGeometry.y.mul(31)).add(positionGeometry.x.mul(17));
-  const beat = sin(run.sub(time.mul(19)))
-    .add(sin(run.mul(0.57).add(time.mul(13))))
-    .mul(0.5);
-  material.positionNode = positionLocal.add(normalLocal.mul(beat.mul(wind).mul(amount)));
+  const run = positionGeometry.z.mul(24).add(positionGeometry.y.mul(19)).add(positionGeometry.x.mul(11));
+  const across = sin(run.mul(0.6).add(time.mul(5.3))),
+    up = sin(run.sub(time.mul(8.1)))
+      .add(sin(run.mul(0.45).sub(time.mul(3.7))))
+      .mul(0.5);
+  material.positionNode = positionLocal.add(vec3(across.mul(0.5), up, 0).mul(wind).mul(amount));
 }
 
 /** Loads the visitor's own body, hands and sleeves. Returns their bones by name. */
@@ -33,8 +37,8 @@ export async function loadVisitor(ctx) {
     dressed('body', { side: THREE.DoubleSide }),
   ]);
   const wind = uniform(0);
-  flutter(sleeves, wind, 0.006);
-  flutter(body, wind, 0.008);
+  flutter(sleeves, wind, 0.004);
+  flutter(body, wind, 0.006);
   // your own head is never seen, but it belongs to your shadow
   const head = new THREE.MeshBasicNodeMaterial({ colorWrite: false, depthWrite: false });
   const materials = { hands, sleeves, body, shade: head },

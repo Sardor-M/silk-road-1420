@@ -183,13 +183,15 @@ export async function createCloth(ctx) {
     for (let n = 0; n < KNOTS * 2; n++) {
       const end = n < KNOTS ? 1 : -1,
         x = (((n % KNOTS) + 0.5) / KNOTS - 0.5) * 2 * (HALF_WIDE - 0.012),
-        odd = Math.sin(n * 12.9898) * 0.5;
+        odd = Math.sin(n * 12.9898) * 0.5,
+        // tassels under a hand are held down, or they would come through its back
+        held = end > 0 ? air * (1 - smooth(0.06, 0.085, Math.abs(Math.abs(x) - HANDS))) : 0;
       knot.copy(frame(x, end * HALF_LONG));
       side.copy(across);
       hang.copy(along).multiplyScalar(end);
       const streaming = air * Math.min(1, 0.25 + wind),
-        long = TASSEL * (1 + odd * 0.3);
-      const flutter = Math.sin(wave * 2.1 + n * 1.7) * (0.12 + 0.5 * wind) * air;
+        long = TASSEL * (1 + odd * 0.3) * (1 - 0.86 * held);
+      const flutter = Math.sin(wave * 2.1 + n * 1.7) * (0.12 + 0.5 * wind) * air * (1 - held);
       v.set(odd * 0.25 + flutter * 0.4, air < 0.5 ? -0.02 : -0.75 + flutter * 0.5, air < 0.5 ? end : -streaming * 1.2);
       for (let r = 0; r < STRAND; r++) {
         const t = r / (STRAND - 1),
