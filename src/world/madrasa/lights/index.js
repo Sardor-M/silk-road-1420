@@ -1,13 +1,16 @@
 import * as THREE from 'three/webgpu';
 import { EAST, Frame } from '../kit/builder.js';
 import { candlestick, glassLamp, lampRing, lanternModel, ledgeLamp, marbleStand } from './models.js';
-import { createLanterns, createStarShadows } from './fittings.js';
+import { createLanterns } from './fittings.js';
 import { createFlames } from './flames.js';
 import { ARCH, COURT, FLOOR, PASSAGE, SQUARE_LANTERNS, STEPS, WING } from '../plan.js';
 
 /** Paler than flames look, so that turquoise and cobalt keep their colour by lamplight. */
-const WARM = 0xffa866,
-  OIL = 0xffbb7c;
+const WARM = 0xffc48e,
+  OIL = 0xffcb98;
+
+/** Oil and wax only pick out the tiles nearest to them. The building itself is lit by the sky. */
+const LOW = 0.4;
 
 /**
  * Places every light of the building: 6 lanterns on marble stands on the square, 8 candlesticks on the stair, rings and
@@ -16,17 +19,15 @@ const WARM = 0xffa866,
  */
 export function placeLights(b, inner, ledges, lamps, lampLevel) {
   const flames = [],
-    feet = [],
-    pools = [];
+    feet = [];
   const fire = (at, size) => flames.push({ at, size });
   const light = (x, y, z, color, intensity, range, flicker = 0.05) =>
-    lamps.add(new THREE.Vector3(x, y, z), { color, intensity, range, flicker });
+    lamps.add(new THREE.Vector3(x, y, z), { color, intensity: intensity * LOW, range, flicker });
 
   // The light of each lantern is held above it and a little toward the wall: it washes the tiles
   // upward and leaves a pool on the ground without burning out the marble.
   const lantern = (x, ground, y, z, strength, height) => {
     feet.push([x, y, z]);
-    pools.push([x, ground + 0.035, z]);
     light(x, ground + height, z + (ground ? 0 : -1.1), WARM, strength, 40);
   };
   for (const s of [-1, 1]) for (const [x, z] of SQUARE_LANTERNS) lantern(s * x, 0, marbleStand(b, s * x, 0, z), z, 70, 3.5);
@@ -93,6 +94,6 @@ export function placeLights(b, inner, ledges, lamps, lampLevel) {
 
   const meshes = new THREE.Group();
   meshes.name = 'madrasa-lights';
-  meshes.add(createLanterns(lanternModel(), feet, lampLevel), createStarShadows(pools, lampLevel), createFlames(flames, lampLevel));
+  meshes.add(createLanterns(lanternModel(), feet, lampLevel), createFlames(flames, lampLevel));
   return meshes;
 }

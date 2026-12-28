@@ -24,12 +24,11 @@ import {
   step,
   time,
   uv,
-  vec2,
   vec3,
 } from 'three/tsl';
 
 /** Metal and wax share one material, told apart by a number on each vertex, so all fittings of a zone are one draw. */
-const KINDS = ['iron', 'brass', 'engraved', 'wax', 'pierced'];
+const KINDS = ['iron', 'brass', 'engraved', 'wax', 'cloth'];
 export const isFitting = (name) => KINDS.includes(name);
 
 /** Joins the fitting sheets of one builder into a single geometry with a `kind` attribute. */
@@ -96,13 +95,13 @@ function metals(lampLevel) {
     .add(is('wax').mul(0.45));
   m.emissiveNode = vec3(1.0, 0.45, 0.13).mul(is('wax')).mul(lampLevel).mul(0.4);
   m.aoNode = attribute('shade', 'float');
-  return { m, is, star: d, corner };
+  return { m, is };
 }
 
 /** For everything that stands or hangs still. */
 export const createFittingMaterial = (lampLevel) => metals(lampLevel).m;
 
-/** All lanterns in one draw. The light shows through cut stars. */
+/** All lanterns in one draw. The light shows softly through the waxed cloth. */
 export function createLanterns(model, feet, lampLevel) {
   const source = joinFittings(model),
     g = new THREE.InstancedBufferGeometry();
@@ -110,28 +109,27 @@ export function createLanterns(model, feet, lampLevel) {
   for (const k in source.attributes) g.setAttribute(k, source.attributes[k]);
   g.instanceCount = feet.length;
   g.setAttribute('foot', new THREE.InstancedBufferAttribute(new Float32Array(feet.flatMap((p, i) => [...p, i * 2.4])), 4));
-  const { m, is, star, corner } = metals(lampLevel),
+  const { m, is } = metals(lampLevel),
     foot = attribute('foot', 'vec4');
   m.positionNode = positionLocal.add(foot.xyz);
 
-  const hole = max(inside(star.sub(0.3)), inside(corner.sub(0.19))).mul(is('pierced'));
-  // brighter where the eye looks straight through to the wick
+  // brighter where the eye looks straight at the wick behind the cloth
   const heart = foot.xyz.add(vec3(0, 0.3, 0)),
     ray = normalize(positionWorld.sub(cameraPosition));
   const near = length(cross(heart.sub(cameraPosition), ray)),
-    hot = exp(near.mul(near).mul(-75));
+    hot = exp(near.mul(near).mul(-60)),
+    cloth = is('cloth');
   const pulse = sin(time.mul(7.3).add(foot.w.mul(5)))
     .mul(0.04)
     .add(sin(time.mul(2.9).add(foot.w)).mul(0.05))
     .add(1);
-  const light = mix(vec3(1.0, 0.36, 0.085), vec3(1.0, 0.62, 0.27), hot)
-    .mul(hot.mul(6.5).add(1.7))
+  m.colorNode = m.colorNode.add(vec3(0.68, 0.6, 0.45).mul(cloth));
+  m.roughnessNode = m.roughnessNode.add(cloth.mul(0.8));
+  m.emissiveNode = mix(vec3(0.62, 0.34, 0.14), vec3(1.0, 0.68, 0.36), hot)
+    .mul(hot.mul(1.3).add(0.35))
     .mul(pulse)
-    .mul(lampLevel);
-  m.colorNode = mix(m.colorNode.add(vec3(0.55, 0.33, 0.1).mul(is('pierced'))), vec3(0.16, 0.1, 0.05), hole);
-  m.metalnessNode = mix(m.metalnessNode.add(is('pierced')), float(0), hole);
-  m.roughnessNode = mix(m.roughnessNode.add(is('pierced').mul(0.32)), float(0.15), hole);
-  m.emissiveNode = light.mul(hole).mul(0.8);
+    .mul(lampLevel)
+    .mul(cloth);
   const mesh = new THREE.Mesh(g, m);
   mesh.name = 'madrasa-lanterns';
   mesh.frustumCulled = false;
@@ -140,7 +138,7 @@ export function createLanterns(model, feet, lampLevel) {
   return mesh;
 }
 
-/** Thin blown glass with cobalt and gold enamel; `shade` near 1 is a burning oil lamp, near 0 a clear candle shade. */
+/** Thin blown glass; `shade` near 1 is a burning oil lamp, near 0 a clear candle shade. */
 export function createGlass(lampLevel) {
   const m = new THREE.MeshStandardNodeMaterial({
     transparent: true,
@@ -153,52 +151,10 @@ export function createGlass(lampLevel) {
     rim = float(1)
       .sub(abs(dot(normalView, positionViewDirection)))
       .pow(2.2);
-  const d = starSize(cell()),
-    enamel = inside(abs(d.sub(0.36)).sub(0.045)).mul(lamp),
-    gold = inside(d.sub(0.13)).mul(lamp);
   // a burning lamp is seen by its own light: pale glass so close to the lights of the vault would turn white
-  const body = mix(vec3(0.75, 0.8, 0.74), vec3(0.09, 0.05, 0.02), lamp);
-  m.colorNode = mix(mix(body, vec3(0.02, 0.06, 0.3), enamel), mix(vec3(0.75, 0.48, 0.14), vec3(0.2, 0.11, 0.03), lamp), gold);
-  m.opacityNode = max(rim.mul(0.55).add(0.07), max(enamel, gold).mul(0.85)).add(lamp.mul(0.34)).min(1);
-  const warm = mix(vec3(1.0, 0.52, 0.16), vec3(0.95, 0.3, 0.06), rim)
-    .mul(lamp.mul(0.7).add(0.1))
-    .mul(float(1).sub(enamel.mul(0.8)));
+  m.colorNode = mix(vec3(0.75, 0.8, 0.74), vec3(0.09, 0.06, 0.03), lamp);
+  m.opacityNode = rim.mul(0.55).add(0.07).add(lamp.mul(0.2)).min(1);
+  const warm = mix(vec3(1.0, 0.52, 0.16), vec3(0.95, 0.3, 0.06), rim).mul(lamp.mul(0.7).add(0.1));
   m.emissiveNode = warm.mul(lampLevel);
   return m;
-}
-
-/** Faint net of star-shaped shadow that a pierced lantern throws on the ground beneath it. */
-export function createStarShadows(spots, lampLevel) {
-  const R = 4.6,
-    base = new THREE.PlaneGeometry(2 * R, 2 * R).rotateX(-Math.PI / 2),
-    g = new THREE.InstancedBufferGeometry();
-  g.setIndex(base.index);
-  for (const k of ['position', 'normal', 'uv']) g.setAttribute(k, base.getAttribute(k));
-  g.instanceCount = spots.length;
-  g.setAttribute('spot', new THREE.InstancedBufferAttribute(new Float32Array(spots.flat()), 3));
-  const m = new THREE.MeshBasicNodeMaterial({
-    transparent: true,
-    depthWrite: false,
-    color: 0x000000,
-    polygonOffset: true,
-    polygonOffsetFactor: -2,
-    polygonOffsetUnits: -2,
-  });
-  m.positionNode = positionLocal.add(attribute('spot', 'vec3'));
-  // star cells grow with distance, as a shadow does, so they are laid out on log(radius)
-  const p = uv()
-      .sub(0.5)
-      .mul(2 * R),
-    far = length(p),
-    k = 20 / (2 * Math.PI);
-  const q = fract(vec2(p.y.atan(p.x), far.max(0.05).log()).mul(k)).sub(0.5),
-    soft = far.mul(0.012).add(0.025);
-  const bright = smoothstep(soft, soft.negate(), starSize(q).sub(0.31));
-  const reach = smoothstep(0.4, 0.95, far).mul(smoothstep(R, 1.4, far));
-  m.opacityNode = bright.oneMinus().mul(reach).mul(0.5).mul(lampLevel.min(1));
-  const mesh = new THREE.Mesh(g, m);
-  mesh.name = 'madrasa-star-shadows';
-  mesh.frustumCulled = false;
-  mesh.renderOrder = 2;
-  return mesh;
 }

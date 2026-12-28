@@ -4,8 +4,8 @@ import { muqarnasTier, ring, turned } from '../kit/turned.js';
 import { archPath, box2 } from '../kit/arch.js';
 
 /*
- * Lights of a Timurid court, about 1420: pierced brass lanterns on low marble stands,
- * bell-based candlesticks, enamelled glass oil lamps on chains, and little glazed lamps on ledges.
+ * Lights of a Timurid court, about 1420: cloth lanterns between brass trays and lids on low marble stands,
+ * bell-based candlesticks, plain glass oil lamps on chains, and little glazed lamps on ledges.
  * Each function draws one into a builder and returns where its flame sits.
  */
 
@@ -137,16 +137,18 @@ export function marbleStand(b, x, y, z) {
   return y + 0.9;
 }
 
-/** Large standing lantern of pierced brass, 0.8 m tall, modelled once with its foot at the origin. Drawn many times. */
+/** Large standing lantern (fanus) of waxed cloth between a brass tray and lid, 0.8 m tall. Modelled once with its foot at the origin, drawn many times. */
 export function lanternModel() {
-  const b = new Builder('lantern');
-  octagon(b, 'brass', 0, 0, [
+  const b = new Builder('lantern'),
+    o = { segments: 40, repeats: 1 };
+  const metal = (p) => turned(b, 'brass', 0, 0, p, o);
+  metal([
     [0.225, 0],
     [0.225, 0.022],
     [0.205, 0.032],
     [0.195, 0.05],
   ]);
-  octagon(
+  turned(
     b,
     'engraved',
     0,
@@ -155,100 +157,59 @@ export function lanternModel() {
       [0.195, 0.05],
       [0.193, 0.12],
     ],
-    [2, 1],
+    { segments: 40, repeats: 16 },
   );
-  octagon(b, 'brass', 0, 0, [
+  metal([
     [0.193, 0.12],
-    [0.203, 0.124],
-    [0.203, 0.134],
-    [0.19, 0.138],
+    [0.205, 0.124],
+    [0.205, 0.136],
+    [0.184, 0.14],
   ]);
-  octagon(
-    b,
-    'pierced',
-    0,
-    0,
-    [
-      [0.19, 0.138],
-      [0.182, 0.488],
-    ],
-    [2, 5],
-  );
-  octagon(b, 'brass', 0, 0, [
-    [0.182, 0.488],
-    [0.2, 0.494],
-    [0.226, 0.51],
-    [0.226, 0.524],
-    [0.19, 0.534],
-    [0.168, 0.536],
-  ]);
-  for (let i = 0; i < 8; i++) {
-    const a = ((i + 0.5) * Math.PI) / 4,
-      c = Math.cos(a),
-      s = Math.sin(a);
-    rod(b, 'brass', [0.19 * c, 0.13, 0.19 * s], [0.183 * c, 0.495, 0.183 * s], 0.0065);
+  // the cloth folds up like a bellows between its hoops
+  const folds = 9,
+    from = 0.138,
+    rise = 0.4 / folds,
+    side = [];
+  for (let i = 0; i <= folds; i++) {
+    side.push([0.18, from + i * rise]);
+    if (i < folds) side.push([0.171, from + (i + 0.5) * rise]);
   }
+  turned(b, 'cloth', 0, 0, side, o);
+  for (let i = 0; i < 4; i++) {
+    const a = ((i + 0.5) * Math.PI) / 2,
+      c = 0.196 * Math.cos(a),
+      s = 0.196 * Math.sin(a);
+    rod(b, 'brass', [c, 0.13, s], [c, 0.545, s], 0.0055);
+  }
+  metal([
+    [0.17, 0.538],
+    [0.21, 0.54],
+    [0.213, 0.556],
+    [0.2, 0.566],
+  ]);
   turned(
     b,
-    'pierced',
+    'engraved',
     0,
     0,
     [
-      [0.158, 0.534],
-      [0.156, 0.582],
+      [0.2, 0.566],
+      [0.194, 0.606],
     ],
-    { segments: 32, repeats: 20 },
+    { segments: 40, repeats: 20 },
   );
-  turned(
-    b,
-    'brass',
-    0,
-    0,
-    [
-      [0.156, 0.582],
-      [0.166, 0.586],
-      [0.166, 0.594],
-      [0.156, 0.598],
-    ],
-    { segments: 32, repeats: 1 },
-  );
-  // ribbed like the turquoise domes behind it
-  turned(
-    b,
-    'brass',
-    0,
-    0,
-    [
-      [0.154, 0.598],
-      [0.164, 0.615],
-      [0.164, 0.635],
-      [0.15, 0.662],
-      [0.118, 0.69],
-      [0.074, 0.712],
-      [0.032, 0.728],
-      [0.014, 0.736],
-    ],
-    { segments: 80, repeats: 1, lobes: 16, lobeDepth: 0.1 },
-  );
-  turned(
-    b,
-    'brass',
-    0,
-    0,
-    [
-      [0.012, 0.732],
-      [0.02, 0.744],
-      [0.02, 0.75],
-      [0.008, 0.76],
-      [0.014, 0.77],
-      [0.006, 0.78],
-      [0.001, 0.805],
-    ],
-    {
-      segments: 12,
-      repeats: 1,
-    },
-  );
+  metal([
+    [0.194, 0.606],
+    [0.2, 0.612],
+    [0.186, 0.63],
+    [0.14, 0.652],
+    [0.075, 0.67],
+    [0.03, 0.684],
+    [0.022, 0.72],
+    [0.034, 0.736],
+    [0.03, 0.756],
+    [0.001, 0.77],
+  ]);
   return b;
 }
 
@@ -367,7 +328,7 @@ export function candlestick(b, x, y, z) {
   return [x, y + 1.33, z];
 }
 
-/** Flared glass oil lamp with enamel, hung by three fine chains from (x, top, z). `y` is the oil level. */
+/** Plain bowl of blown glass with oil in it, hung by three fine chains from (x, top, z). `y` is the oil level. */
 export function glassLamp(b, x, y, z, top, k = 1) {
   const g = (p) => p.map(([r, h]) => [r * k, y + h * k]);
   turned(
@@ -376,17 +337,13 @@ export function glassLamp(b, x, y, z, top, k = 1) {
     x,
     z,
     g([
-      [0.035, -0.17],
-      [0.05, -0.165],
-      [0.028, -0.14],
-      [0.05, -0.125],
-      [0.094, -0.08],
-      [0.108, -0.03],
-      [0.096, 0.02],
-      [0.062, 0.055],
-      [0.066, 0.08],
-      [0.09, 0.13],
-      [0.118, 0.175],
+      [0.004, -0.13],
+      [0.04, -0.125],
+      [0.078, -0.1],
+      [0.102, -0.06],
+      [0.112, -0.01],
+      [0.112, 0.04],
+      [0.118, 0.07],
     ]),
     { segments: 18, repeats: 6 },
   );
@@ -396,24 +353,17 @@ export function glassLamp(b, x, y, z, top, k = 1) {
     x,
     z,
     g([
-      [0.117, 0.17],
-      [0.122, 0.174],
-      [0.121, 0.182],
-      [0.115, 0.179],
+      [0.117, 0.066],
+      [0.123, 0.069],
+      [0.122, 0.078],
+      [0.116, 0.075],
     ]),
     { segments: 18, repeats: 1 },
   );
   const join = y + 0.52 * k;
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * 2 * Math.PI + 0.5;
-    rod(
-      b,
-      'brass',
-      [x + 0.108 * k * Math.cos(a), y - 0.02 * k, z + 0.108 * k * Math.sin(a)],
-      [x + 0.122 * k * Math.cos(a), y + 0.17 * k, z + 0.122 * k * Math.sin(a)],
-      0.005,
-    );
-    rod(b, 'iron', [x + 0.122 * k * Math.cos(a), y + 0.17 * k, z + 0.122 * k * Math.sin(a)], [x, join, z], 0.006);
+    rod(b, 'iron', [x + 0.122 * k * Math.cos(a), y + 0.07 * k, z + 0.122 * k * Math.sin(a)], [x, join, z], 0.006);
   }
   turned(
     b,
