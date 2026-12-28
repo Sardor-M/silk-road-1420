@@ -1,7 +1,7 @@
 import { archWall, box, lathe, pole, rod } from '../kit/shapes.js';
 import { Kit } from '../kit/site.js';
 import { rng } from '../kit/random.js';
-import { archWindow, door, lattice, wall } from '../kit/joinery.js';
+import { archWindow, balustrade, door, wall } from '../kit/joinery.js';
 import { bale, basket, candlestick, carpet, carpetRoll, ewer, jar, lantern, lanternStand, saddle, tray } from '../goods/pieces.js';
 import { cart, fodder, trough } from './carts.js';
 import { LAYOUT } from '../../layout.js';
@@ -39,7 +39,7 @@ export function buildCaravanserai(site) {
       else archWindow(k, 1.0, 1.6, x, 1.0, -3.42, { glow: r.pick([0.4, 0.8]) });
       if (i % 3 === 1) door(k, x, LOW, -2.83, { w: 1.1, h: 2.1, ring: false });
       else archWindow(k, 0.95, 1.5, x, LOW + 0.9, -2.85, { glow: r.pick([0.1, 0.6, 0.9]) });
-      lattice(k, 3.25, 0.85, x, LOW + 0.02, -0.3);
+      balustrade(k, 3.25, 0.85, x, LOW + 0.05, -0.3);
       if (r.chance(0.4)) carpet(k, x + r.around(0, 0.7), LOW + 0.95, -0.2, { w: 1.1, h: 1.5 });
       stock(k, x, r);
     }

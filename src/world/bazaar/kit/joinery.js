@@ -169,6 +169,45 @@ export function lattice(k, w, h, x, y, z, { glow = 0, frame = 0.06, tint = 0xfff
   for (const s of [-1, 1]) m.solid(box(frame, h, 0.07), { layer: 'planks', tint }, (s * w) / 2, 0, 0.01);
   for (const q of [0, h]) m.solid(box(w + frame * 1.6, frame, 0.085), { layer: 'planks', tint }, 0, q - frame / 2, 0.012);
 }
+/** Upright boards in a frame, closing the gap above a lintel. */
+export function boards(k, w, h, x, y, z, { tint = 0xffffff } = {}) {
+  const n = Math.max(3, Math.round(w / 0.3));
+  for (let i = 0; i < n; i++) {
+    plank(k, w / n - 0.012, h, 0.035, x + ((i + 0.5) / n - 0.5) * w, y, z + (i % 2) * 0.01, { layer: 'log', tint });
+  }
+}
+
+/** Low railing of turned balusters under a flat handrail. */
+export function balustrade(k, w, h, x, y, z, { tint = 0xffffff } = {}) {
+  const n = Math.max(3, Math.round(w / 0.17));
+  const post = [
+    [0.02, 0],
+    [0.02, h * 0.12],
+    [0.032, h * 0.3],
+    [0.016, h * 0.52],
+    [0.026, h * 0.72],
+    [0.018, h * 0.9],
+    [0.018, h],
+  ];
+  for (let i = 0; i < n; i++) k.detail(lathe(post, 7), { layer: 'log', tint }, x + ((i + 0.5) / n - 0.5) * w, y, z);
+  plank(k, w, 0.06, 0.09, x, y - 0.03, z, { tint });
+}
+
+/** Window closed by two plain wooden shutters, one of them sometimes ajar. */
+export function shutters(k, w, h, x, y, z, { tint = 0xffffff } = {}) {
+  plank(k, w, h, 0.03, x, y, z - 0.015, { layer: 'log', tint: 0x4a3a2c });
+  const ajar = k.rnd.chance(0.35) ? k.rnd.pick([-1, 1]) : 0;
+  for (const s of [-1, 1]) {
+    const open = s === ajar;
+    plank(k, open ? w * 0.2 : w / 2 - 0.02, h - 0.06, 0.03, x + (open ? s * w * 0.42 : (s * w) / 4), y + 0.03, z + (open ? 0.09 : 0.02), {
+      tint,
+      turn: open ? s * 1.15 : 0,
+    });
+  }
+  for (const s of [-1, 1]) plank(k, 0.07, h + 0.1, 0.08, x + (s * w) / 2, y - 0.05, z + 0.02, { tint });
+  for (const q of [-0.07, h]) plank(k, w + 0.2, 0.08, 0.1, x, y + q, z + 0.03, { tint });
+}
+
 /** Arched window in a wall face at z, with a mud surround. */
 export function archWindow(k, w, h, x, y, z, { glow = 0.6, tint = 0xffffff, mud = 0xffffff } = {}) {
   const spring = h * 0.62,

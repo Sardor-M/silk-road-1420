@@ -1,6 +1,6 @@
 import { box, heap, lathe, mudBox, pole, rod, sheet } from '../kit/shapes.js';
 import { Kit } from '../kit/site.js';
-import { lattice, plank, shift, wall } from '../kit/joinery.js';
+import { plank, shift, shutters, wall } from '../kit/joinery.js';
 import { bale, basket, carpet, jar } from '../goods/pieces.js';
 import { BAY } from '../plan.js';
 
@@ -127,7 +127,7 @@ function backWall(k, w, bays, top, tint) {
     for (let beam = x - 1.5; beam < x + 1.6; beam += 0.6) {
       k.solid(rod([beam, top - 0.75, -0.1], [beam, top - 0.77, 0.32], 0.06, 6), { layer: 'log' });
     }
-    if (r.chance(0.75)) lattice(k, 0.75, 0.95, x + side, top - r.range(2, 2.4), 0.05, { glow: r.chance(0.5) ? 0.7 : 0 });
+    if (r.chance(0.75)) shutters(k, 0.75, 0.95, x + side, top - r.range(2, 2.4), 0.05);
     if (r.chance(0.4)) plank(k, 0.16, 0.1, 0.9, x - side, top - 0.2, 0.4);
     if (r.chance(0.35)) {
       plank(k, 1, 1.95, 0.08, x - side, 0, 0.05, { tint: 0xc8a888 });

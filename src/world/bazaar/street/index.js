@@ -12,8 +12,40 @@ const chunkAt = (i) => `street-${Math.min(3, Math.floor(i / PART))}`;
 
 /** Which upper floor each house gets, in order. */
 const UPPERS = {
-  '-1': ['ayvan', 'box', 'plain', 'ayvan', 'box', 'terrace', 'ayvan', 'plain', 'box', 'ayvan', 'plain', 'ayvan', 'box', 'plain', 'ayvan'],
-  1: ['box', 'plain', 'ayvan', 'box', 'ayvan', 'plain', 'box', 'terrace', 'ayvan', 'box', 'plain', 'ayvan', 'box', 'ayvan', 'plain'],
+  '-1': [
+    'ayvan',
+    'framed',
+    'plain',
+    'ayvan',
+    'framed',
+    'terrace',
+    'ayvan',
+    'plain',
+    'framed',
+    'ayvan',
+    'plain',
+    'ayvan',
+    'framed',
+    'plain',
+    'ayvan',
+  ],
+  1: [
+    'framed',
+    'plain',
+    'ayvan',
+    'framed',
+    'ayvan',
+    'plain',
+    'framed',
+    'terrace',
+    'ayvan',
+    'framed',
+    'plain',
+    'ayvan',
+    'framed',
+    'ayvan',
+    'plain',
+  ],
 };
 
 export function buildStreet(site) {

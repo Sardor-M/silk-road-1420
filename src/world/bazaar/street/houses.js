@@ -1,5 +1,5 @@
 import { archWall, box, moved, mudBox, panel, pole, rod } from '../kit/shapes.js';
-import { archWindow, awning, column, door, joists, lattice, plank, shift, wall } from '../kit/joinery.js';
+import { awning, balustrade, boards, column, door, joists, plank, shift, shutters, wall } from '../kit/joinery.js';
 import { TRADES } from '../goods/trades.js';
 import { bale, basket, carpet, jar, lantern, lidBasket, oilLamp, vine } from '../goods/pieces.js';
 import { BAY, FLOOR } from '../plan.js';
@@ -9,16 +9,15 @@ import { streetRoof } from './roofs.js';
 const GROUND = 3.45,
   UPPER = 2.75;
 const DEEP = 3.3; // shops go this far back
+/** Shade over the street: reed mats, undyed cotton and sacking, now and then an old dye that the sun has faded. */
 export const AWNINGS = [
-  { layer: 'cloth', tint: 0xb8452c },
-  { layer: 'cloth', tint: 0xd89a3c },
-  { layer: 'cloth', tint: 0xdcc9a4 },
-  { layer: 'stripes', tint: 0xf4e4cc },
-  { layer: 'cloth', tint: 0x9a3a34 },
-  { layer: 'cloth', tint: 0x3f6f78 },
   { layer: 'mat' },
-  { layer: 'cloth', tint: 0xc9713a },
-  { layer: 'sack', tint: 0xffe8c8 },
+  { layer: 'cloth', tint: 0xdccdaa },
+  { layer: 'mat', tint: 0xe8d8b8 },
+  { layer: 'sack', tint: 0xf0e2c8 },
+  { layer: 'cloth', tint: 0xa8705a },
+  { layer: 'mat' },
+  { layer: 'cloth', tint: 0x6f8490 },
 ];
 const OPEN = (trade) => trade in TRADES;
 
@@ -93,7 +92,7 @@ function bay(k, b, house) {
       const style = { ...k.rnd.pick(AWNINGS), shift: shift(k) },
         y1 = k.rnd.range(2.5, 2.66),
         poles = k.rnd.chance(0.5);
-      awning(k, { w: BAY - 0.35, y0: GROUND - 0.3, y1, z0: 0.16, z1: 1.56, style, poles, sag: k.rnd.range(0.05, 0.14) });
+      awning(k, { w: BAY - 0.35, y0: GROUND - 0.3, y1, z0: 0.16, z1: 1.56, style, poles, sag: k.rnd.range(0.05, 0.14), valance: false });
       if (poles) {
         for (const s of [-1, 1]) k.collideCircle(s * (BAY / 2 - 0.21), 1.56, 0.05);
       }
@@ -101,10 +100,10 @@ function bay(k, b, house) {
     shopLight(k, b.light, inner);
     clutter(k, inner);
   }
-  // carved lintel, lattice above it, ceiling
+  // carved lintel, boards above it, ceiling
   plank(k, BAY - 0.2, 0.22, 0.16, 0, 2.74, 0.08, { layer: 'carved', tint: wood });
   if (open) {
-    lattice(k, inner, 0.42, 0, 2.97, 0.06, { tint: wood, frame: 0.05 });
+    boards(k, inner, 0.46, 0, 2.95, 0.04, { tint: wood });
     k.block(0, 2.74, 0.06, BAY, 0.7, 0.15, 0.3);
   } else wall(k, BAY, 0.5, 0.2, 0, 2.95, -0.02, { tint: mud });
 }
@@ -114,12 +113,12 @@ function shopLight(k, level, inner) {
   const x = k.rnd.pick([-1, 1]) * k.rnd.range(0.7, 1.1);
   if (level >= 2) {
     lantern(k, x, 2.2, -0.75, { size: 1.05, rope: 0.8 });
-    k.lamp(x, 2.1, -0.6, { intensity: level === 3 ? 7.5 : 3.8, range: 5.5, color: 0xffb06a });
+    k.lamp(x, 2.1, -0.6, { intensity: level === 3 ? 7.5 : 3.8, range: 5.5, color: 0xffbe88 });
   } else if (level === 1) {
     const side = Math.sign(x) * (inner / 2 - 0.28);
     k.solid(pole(0.07, 0.06, 0.5, 8), { layer: 'log' }, side, FLOOR, -0.8);
     oilLamp(k, side, FLOOR + 0.5, -0.8);
-    k.lamp(side * 0.94, FLOOR + 0.72, -0.76, { intensity: 1.5, range: 4, color: 0xffa050 });
+    k.lamp(side * 0.94, FLOOR + 0.72, -0.76, { intensity: 1.5, range: 4, color: 0xffbe88 });
   }
 }
 
@@ -183,11 +182,10 @@ const UPPERS = {
     for (let i = 0; i < n; i++) {
       const x = ((i + 0.5) / n - 0.5) * (W - 0.24),
         w = W / n - 0.24;
-      lattice(k, w, 0.62, x, y + 0.1, 0.92, { tint: wood, frame: 0.05 });
-      lattice(k, w, 0.62, x, y + 0.1, 0.9, { tint: wood, frame: 0, turn: Math.PI });
+      balustrade(k, w, 0.62, x, y + 0.1, 0.91, { tint: wood });
       plank(k, w + 0.1, 0.06, 0.12, x, y + 0.74, 0.91, { tint: wood });
       if (i % 2) door(k, x, y, -0.73, { w: 0.95, h: 1.95, tint: wood, ring: false });
-      else lattice(k, 1.0, 1.15, x, y + 0.65, -0.73, { glow: k.rnd.pick([0.25, 0.6, 0.8]), tint: wood });
+      else shutters(k, 1.0, 1.15, x, y + 0.65, -0.73, { tint: wood });
     }
     if (k.rnd.chance(0.8)) carpet(k, k.rnd.around(0, W * 0.3), y + 0.82, 1.1, { w: 0.95, h: 1.35 });
     const lit = k.rnd.chance(0.3),
@@ -207,34 +205,27 @@ const UPPERS = {
     }
     return { y: y + UPPER, out: 1.15 };
   },
-  box(k, W, { mud, wood }) {
+  /** Timber frame filled with mud (sinch), standing out over the street on its joists. */
+  framed(k, W, { mud, wood }) {
     const y = GROUND + 0.1,
-      w = W - 0.5,
-      z = 0.82,
-      n = Math.round(w / 1.05);
-    wall(k, W, UPPER, 0.4, 0, y, -0.2, { tint: mud });
-    plank(k, w + 0.1, 0.14, 0.95, 0, y, 0.4, { tint: wood });
-    plank(k, w, 0.62, 0.08, 0, y + 0.14, z - 0.02, { layer: 'carved', tint: wood });
-    for (const s of [-1, 1]) {
-      plank(k, 0.06, 0.62, 0.8, s * (w / 2 - 0.03), y + 0.14, 0.4, { layer: 'carved', tint: wood });
-      lattice(k, 0.7, 1.25, s * (w / 2 - 0.02), y + 0.86, 0.42, { turn: (s * Math.PI) / 2, tint: wood, glow: 0.35 });
-    }
+      z = 0.5,
+      n = Math.round(W / 1.5),
+      step = (W - 0.14) / n,
+      post = { layer: 'log', tint: wood, bevel: 0.02 };
+    wall(k, W, UPPER, 0.62, 0, y, z - 0.36, { tint: mud, layer: 'brickmud' });
+    for (const h of [0, 0.78, 2.05, UPPER - 0.14]) plank(k, W, 0.13, 0.12, 0, y + h, z, post);
     for (let i = 0; i <= n; i++) {
-      const x = (i / n - 0.5) * (w - 0.08);
-      plank(k, 0.09, 1.6, 0.09, x, y + 0.74, z, { tint: wood, layer: 'log' });
-      k.solid(rod([x, y - 0.85, 0.06], [x, y, 0.72], 0.045, 6), { layer: 'log', tint: wood });
+      const x = (i - n / 2) * step;
+      plank(k, 0.13, UPPER, 0.11, x, y, z, post);
+      if (i === n) break;
+      const lean = i % 2 ? 1 : -1,
+        middle = x + step / 2,
+        half = step / 2 - 0.1;
+      k.solid(rod([middle - lean * half, y + 0.14, z], [middle + lean * half, y + 0.77, z], 0.045, 6), { layer: 'log', tint: wood });
+      if (i % 2) shutters(k, step - 0.3, 1.1, middle, y + 0.92, z - 0.02, { tint: wood });
     }
-    const lit = k.rnd.int(0, n - 1);
-    for (let i = 0; i < n; i++) {
-      lattice(k, w / n - 0.1, 1.25, ((i + 0.5) / n - 0.5) * w, y + 0.86, z - 0.01, {
-        glow: i === lit || k.rnd.chance(0.45) ? k.rnd.range(0.5, 0.9) : 0.08,
-        tint: wood,
-      });
-    }
-    plank(k, w + 0.1, 0.2, 0.12, 0, y + 2.2, z, { layer: 'carved', tint: wood });
-    wall(k, w, UPPER - 2.4, 0.9, 0, y + 2.4, 0.4, { tint: mud });
-    k.block(0, y, 0.4, w, UPPER, 0.85);
-    return { y: y + UPPER, out: 1.05 };
+    k.block(0, y, 0.2, W, UPPER, 0.75);
+    return { y: y + UPPER, out: 0.95 };
   },
   plain(k, W, { mud, wood }) {
     const y = GROUND,
@@ -242,7 +233,7 @@ const UPPERS = {
       layer = k.rnd.pick(['mud', 'brickmud', 'mud']);
     wall(k, W, UPPER + 0.1, 0.55, 0, y, -0.26, { tint: mud, layer });
     for (let i = 0; i < n; i++) {
-      archWindow(k, 0.72, 1.25, ((i + 0.5) / n - 0.5) * W, y + 0.75, 0.05, { glow: k.rnd.pick([0.1, 0.5, 0.8]), tint: wood, mud });
+      shutters(k, 0.8, 1.2, ((i + 0.5) / n - 0.5) * W, y + 0.75, 0.03, { tint: wood });
     }
     if (k.rnd.chance(0.7)) carpet(k, ((k.rnd.int(0, n - 1) + 0.5) / n - 0.5) * W, y + 0.78, 0.24, { w: 0.85, h: 1.25 });
     return { y: y + UPPER + 0.1, out: 0.55 };
@@ -251,7 +242,7 @@ const UPPERS = {
     const y = GROUND + 0.1;
     wall(k, W, 0.85, 0.34, 0, y, -0.1, { tint: mud });
     wall(k, W, UPPER - 0.3, 0.4, 0, y, -3.4, { tint: mud });
-    archWindow(k, 0.7, 1.2, W * 0.2, y + 0.8, -3.18, { glow: 0.7, tint: wood, mud });
+    shutters(k, 0.8, 1.2, W * 0.2, y + 0.8, -3.18, { tint: wood });
     k.glow(0, y + 1.7, -1.6, 4, 5);
     vine(
       k,
