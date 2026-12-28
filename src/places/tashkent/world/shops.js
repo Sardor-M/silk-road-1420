@@ -137,7 +137,7 @@ export function shop(k, b, { mud, wood }) {
   open(k, stage);
   if (r.chance(0.35)) {
     P.lantern(k, r.pick([-1, 1]) * 0.9, 2.05, -0.8, { size: 1, rope: 0.7 });
-    k.lamp(0, 2.1, -0.6, { intensity: 5, range: 6, color: 0xffb06a });
+    k.lamp(0, 2.1, -0.6, { intensity: 5, range: 6, color: 0xffbe88 });
   }
   wear(k, stage);
   k.collideBox(0, -1.15, BAY, 4.6);

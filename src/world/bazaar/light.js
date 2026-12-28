@@ -12,7 +12,7 @@ export const GRID = { min: [-51, -0.4, 98], max: [-33, 9.6, 242], cells: [45, 25
 const SCALE = 2; // green 1.0 in the file
 
 const ROOM = vec4(0.1, 0.16, 1, 1);
-const WARM = vec3(0.72, 0.47, 0.27);
+const WARM = vec3(0.56, 0.42, 0.29);
 
 /** `rooms` are closed spaces elsewhere, as { min, max }: little sky, and lamp light thrown back by whitewashed walls. */
 export async function loadLight({ url = 'textures/bazaar/light.bin', rooms = [] } = {}) {

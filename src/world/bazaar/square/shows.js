@@ -128,7 +128,7 @@ function buildRopewalk(site) {
     kettleDrum(k, x, z, r);
   basket(k, 0.4, 0, -1.2, { r: 0.24, h: 0.12 });
   candlestick(k, 0.05, 0.03, -2.0, { h: 0.42, lit: true });
-  k.lamp(0.05, 1.1, -1.5, { intensity: 8, range: 8, color: 0xffa858 });
+  k.lamp(0.05, 1.1, -1.5, { intensity: 8, range: 8, color: 0xffbe88 });
   k.collideCircle(-0.8, -2, 0.45);
 }
 
@@ -137,7 +137,7 @@ function buildStory(site) {
   carpet(k.within(0, 0.045, -0.2, LYING), 0, 0.8, 0, { w: 2.3, h: 1.6, sway: 0 });
   k.solid(box(3.6, 0.012, 2.1, { bevel: 0.004 }), { layer: 'mat', shift: shift(k) }, 0, 0.004, 2.5);
   for (const s of [-1, 1]) candlestick(k, s * 1.35, 0.01, 0.25, { h: 0.45, lit: true });
-  k.lamp(0, 1.5, 1.7, { intensity: 7, range: 8, color: 0xffa858 });
+  k.lamp(0, 1.5, 1.7, { intensity: 7, range: 8, color: 0xffbe88 });
   jar(k, 0.85, 0.02, -0.65, { h: 0.42 });
   bowl(k, 0.6, 0.03, -0.3, { r: 0.1 });
   k.collideCircle(0.85, -0.65, 0.25);

@@ -50,7 +50,7 @@ export function furnishLookout(site) {
   for (const s of [-1, 1]) plank(k, 0.04, 0.24, 0.42, 0.75 + s * 0.42, 0, 0.1, { layer: 'carved' });
   skyDrawing(k, 0.7, 0.276, 0.1, 0.1);
   candlestick(k, 1.12, 0.275, 0.02, { h: 0.22, lit: true });
-  k.lamp(1.1, 0.95, 0.3, { intensity: 5, range: 6, color: 0xffb06a });
+  k.lamp(1.1, 0.95, 0.3, { intensity: 5, range: 6, color: 0xffbe88 });
   for (let i = 0; i < 4; i++) book(k, 1.45, 0.05 + i * 0.05, -0.6, { h: 0.043, turn: r.around(0, 0.3) });
   papers(k, 0.05, 0.05, 0.35, { h: 0.03, turn: 0.4 });
   folded(k, -0.95, 0.05, 0.35, { w: 0.42, d: 0.36, h: 0.012 });

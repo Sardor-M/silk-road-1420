@@ -51,10 +51,12 @@ export function oilLamp(k, x, y, z) {
   flame(k, x + 0.045, y + 0.024, z);
 }
 
+/** Folding lantern (fanus): waxed cloth on hoops between a brass tray and a brass lid. `kind` 0 is tall, 1 is short and wide. */
 export function lantern(k, x, y, z, { size = 1, kind = k.rnd.int(0, 1), rope = 0.5, lit = true } = {}) {
   const m = k.within(x, y, z, k.rnd.next() * 6, size),
     sway = rope ? 0.16 : 0.004,
-    brass = { layer: 'hammered', tint: 0xd8a860, metal: 1, rough: 1.1, glow: 0.008, sway };
+    brass = { layer: 'hammered', tint: 0xc89a58, metal: 1, rough: 1.2, glow: 0.008, sway },
+    hoop = { layer: 'log', tint: 0x8a6a48, sway };
   if (rope)
     m.detail(
       tube(
@@ -67,96 +69,57 @@ export function lantern(k, x, y, z, { size = 1, kind = k.rnd.int(0, 1), rope = 0
       ),
       { layer: 'sack', tint: 0xa08060, sway: (px, py) => Math.max(0, 1 - (py - 0.34) / (rope / size)) * sway },
     );
-  if (kind === 0) {
-    // pierced brass
+  const r = kind ? 0.112 : 0.086,
+    top = kind ? 0.2 : 0.25,
+    folds = kind ? 4 : 6,
+    side = [];
+  for (let i = 0; i <= folds * 2; i++) side.push([r - (i % 2 ? 0.006 : 0), 0.02 + ((top - 0.02) * i) / (folds * 2)]);
+  m.detail(lathe(side, 20), { layer: 'cloth', tint: 0xf2c888, rough: 1, glow: lit ? 0.14 : 0, sway });
+  for (let i = 0; i <= folds; i += 2) {
+    const h = side[i * 2][1];
     m.detail(
       lathe(
         [
-          [0.05, 0],
-          [0.13, 0.05],
-          [0.16, 0.13],
-          [0.13, 0.21],
-          [0.06, 0.26],
+          [r, h - 0.003],
+          [r + 0.004, h],
+          [r, h + 0.003],
         ],
-        18,
+        20,
       ),
-      { layer: 'lattice', tint: 0xffe0a0, metal: 0.7, rough: 0.8, glow: lit ? 1 : 0, sway },
+      hoop,
     );
-    m.detail(
-      lathe(
-        [
-          [0, -0.06],
-          [0.02, -0.04],
-          [0.055, 0],
-          [0.04, 0.01],
-        ],
-        12,
-      ),
-      brass,
-    );
-    m.detail(
-      lathe(
-        [
-          [0.075, 0.25],
-          [0.07, 0.27],
-          [0.03, 0.31],
-          [0.012, 0.35],
-          [0, 0.36],
-        ],
-        14,
-      ),
-      brass,
-    );
-  } else {
-    // glass mosque lamp on three chains
-    m.detail(
-      lathe(
-        [
-          [0, 0],
-          [0.05, 0],
-          [0.04, 0.03],
-          [0.1, 0.08],
-          [0.115, 0.14],
-          [0.07, 0.2],
-          [0.13, 0.3],
-          [0.125, 0.3],
-          [0.062, 0.2],
-          [0, 0.19],
-        ],
-        18,
-      ),
-      { layer: 'clay', tint: k.rnd.pick([0xd8741c, 0xe0a040, 0x3f9f98]), rough: 0.15, glow: lit ? 0.06 : 0, sway },
-    );
-    m.detail(
-      lathe(
-        [
-          [0.062, 0.195],
-          [0.076, 0.2],
-          [0.062, 0.206],
-        ],
-        18,
-      ),
-      { layer: 'clay', tint: 0x2050a0, rough: 0.2, sway },
-    );
-    for (let i = 0; i < 3; i++) {
-      const a = i * 2.094;
-      m.detail(
-        tube(
-          [
-            [Math.sin(a) * 0.11, 0.16, Math.cos(a) * 0.11],
-            [Math.sin(a) * 0.05, 0.36, Math.cos(a) * 0.05],
-            [0, 0.46, 0],
-          ],
-          0.0035,
-          3,
-        ),
-        brass,
-      );
-    }
   }
+  m.detail(
+    lathe(
+      [
+        [0, -0.012],
+        [r + 0.004, -0.012],
+        [r + 0.012, 0],
+        [r + 0.006, 0.022],
+        [r - 0.004, 0.022],
+      ],
+      20,
+    ),
+    brass,
+  );
+  m.detail(
+    lathe(
+      [
+        [r - 0.004, top - 0.002],
+        [r + 0.008, top],
+        [r + 0.006, top + 0.014],
+        [r * 0.62, top + 0.036],
+        [r * 0.3, top + 0.046],
+        [0.014, 0.33],
+        [0, 0.345],
+      ],
+      20,
+    ),
+    brass,
+  );
 }
 
-/** Large pierced-brass lantern on a low brick stand with a stone cap. The light sits inside, a little above the brass. */
+/** Large lantern on a low brick stand with a stone cap. The light sits inside, a little above the tray. */
 export function lanternStand(k, x, y, z, { size = 2, light = 14 } = {}) {
   const m = k.within(x, y, z),
     brass = { layer: 'hammered', tint: 0xd8a860, metal: 1, rough: 1.1, glow: 0.008 };
@@ -181,6 +144,6 @@ export function lanternStand(k, x, y, z, { size = 2, light = 14 } = {}) {
     size,
   );
   lantern(m, 0, 0.88 + 0.045 * size, 0, { size, kind: 0, rope: 0 });
-  m.lamp(0, 0.88 + 0.5 * size, 0, { intensity: light, range: 10, color: 0xffa858 });
+  m.lamp(0, 0.88 + 0.5 * size, 0, { intensity: light, range: 10, color: 0xffbe88 });
   m.collideBox(0, 0, 0.74, 0.74);
 }

@@ -75,7 +75,7 @@ export function furnishCell(site) {
     desk.solid(rod([0.47, 0.35, -0.12], [0.45 + i * 0.03, 0.47, -0.18 + i * 0.02], 0.003, 5), { layer: 'mat', tint: 0xa88850 });
   }
   candlestick(desk, -0.44, 0.305, -0.13, { h: 0.24, lit: true });
-  k.lamp(-0.5, 0.86, -0.2, { intensity: 5.5, range: 5, color: 0xffb06a });
+  k.lamp(-0.5, 0.86, -0.2, { intensity: 5.5, range: 5, color: 0xffbe88 });
   k.collideBox(-0.12, -0.12, 1.05, 0.5);
 
   for (const y of [1.05, 1.6]) shelf(k, -1, -0.9, y);

@@ -104,5 +104,5 @@ export function buildGate(site) {
   barWindow(room, 1.2, 1.35, 3.03, { w: 0.55, h: 0.6 });
   mudBench(room, 1.2, 3.35, 1.7);
   ladder(k, -half - 1.4, -0.2, 6.6, { lean: 1.7, w: 0.55 });
-  k.lamp(0, 3.4, -4, { intensity: 16, range: 9, color: 0xffa858 });
+  k.lamp(0, 3.4, -4, { intensity: 16, range: 9, color: 0xffbe88 });
 }

@@ -21,7 +21,7 @@ function platform(site, chunk, { x, z, heading, w, d, high, shade }, i) {
   tray(k, 0.1, high + 0.05, 0.1, { r: 0.3 });
   ewer(k, -0.45, high + 0.05, 0.3, { h: 0.34 });
   candlestick(k, 0.55, high + 0.05, -0.1, { h: 0.45, lit: true });
-  k.lamp(0.5, high + 1.2, 0.2, { intensity: 13, range: 9, color: 0xffa858 });
+  k.lamp(0.5, high + 1.2, 0.2, { intensity: 13, range: 9, color: 0xffbe88 });
   if (shade) {
     const wood = { layer: 'log', shift: shift(k) };
     awning(k, { w: w - 0.3, y0: high + 2.9, y1: high + 2.45, z0: -d / 2 + 0.1, z1: d / 2 - 0.1, style: shade, ground: high });
@@ -85,7 +85,7 @@ function pool(site, chunk) {
   ])
     jar(k, Math.sin(a) * (r + 0.95), 0.05, Math.cos(a) * (r + 0.95), { h });
   for (let a = 0; a < 6; a += Math.PI / 2) oilLamp(k, Math.sin(a) * (r + 0.24), 0.46, Math.cos(a) * (r + 0.24));
-  k.lamp(0, 1.6, r * 0.6, { intensity: 11, range: 11, color: 0xffa858 });
+  k.lamp(0, 1.6, r * 0.6, { intensity: 11, range: 11, color: 0xffbe88 });
   k.collideCircle(0, 0, r + 0.55);
 }
 

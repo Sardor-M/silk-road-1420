@@ -80,7 +80,7 @@ function posts(site) {
   ]) {
     const k = at(x);
     P.lantern(k, x, 3.75, zz, { size: 1.25, kind: 0, rope: 0.45 });
-    k.lamp(x, 3.6, zz, { intensity: 20, range: 9, color: 0xffa858 });
+    k.lamp(x, 3.6, zz, { intensity: 20, range: 9, color: 0xffbe88 });
   }
 }
 
