@@ -30,7 +30,7 @@ const LEGS = [
 const STANCE = 0.64;
 const bent = [0, 0];
 
-class Beast {
+export class Beast {
   constructor(animal, kind, plan, heightAt, random) {
     Object.assign(this, { animal, kind, plan, heightAt, random, x0: animal.x, z0: animal.z });
     this.legs = LEGS.map(([a, b, c, L, phase]) => {

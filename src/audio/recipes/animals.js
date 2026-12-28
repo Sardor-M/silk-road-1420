@@ -196,6 +196,34 @@ export function dog(seed) {
 }
 
 /** A sheep or a goat, once, not too close. */
+/** Four calls, the last one long and falling. */
+export function crow(seed) {
+  const r = random(seed),
+    out = buffer(2.4),
+    base = r.range(560, 650);
+  let t = 0.04;
+  for (const [length, from, to, level] of [
+    [0.13, 0.86, 1.1, 0.6],
+    [0.17, 1.12, 1.24, 0.85],
+    [0.2, 1.3, 1.42, 1],
+    [r.range(0.8, 1.05), 1.46, 0.92, 0.95],
+  ]) {
+    call(out, r, t, {
+      length,
+      pitch: (k) => base * (from + (to - from) * k ** 1.5) * (1 + 0.03 * hump(k, 0.2)),
+      rough: 0.3,
+      shape: 0.12,
+      level,
+      throat: [
+        [() => 1150, 3.5, 1],
+        [() => 2300, 5, 0.6],
+        [() => 3400, 6, 0.2],
+      ],
+    });
+    t += length + 0.035;
+  }
+  return fade(normal(out, 0.45), 0.005, 0.12);
+}
 export function bleat(seed) {
   const r = random(seed),
     out = buffer(1.2),

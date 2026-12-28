@@ -23,7 +23,7 @@ const SIDES = [
 ];
 
 /** Shows open wings when open is 1, and the folded pair when it is 0. */
-function setWings(a, open, lift, bend) {
+export function setWings(a, open, lift, bend) {
   const seen = open > 0.02 ? mix(0.35, 1, open) : 0;
   for (const [L, side] of SIDES) {
     a.size(`wing${L}`, seen, seen, seen);

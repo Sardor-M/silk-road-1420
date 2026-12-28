@@ -126,6 +126,11 @@ export async function createZoo({ tiles, detail, light, haze, most = 160 }) {
       animals.push(a);
       return a;
     },
+    /** Where a joint was drawn: turns the resting model's space into the world. */
+    joint(a, bone, out) {
+      const at = a.row * width * 4 + a.skeleton.index[bone] * 12;
+      return out.set(...data.subarray(at, at + 12), 0, 0, 0, 1);
+    },
     /** Sends the joints of this frame, and keeps the last ones for the motion of the picture. */
     draw(camera) {
       const eye = camera.position;

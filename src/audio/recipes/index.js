@@ -103,6 +103,7 @@ export const RECIPES = {
   flies: many(1, animals.flies, 1520),
   bees: many(1, animals.bees, 1521),
   cluck: many(3, animals.cluck, 1620),
+  crow: many(2, animals.crow, 1625),
   bleat: many(4, animals.bleat, 1630),
   snort: many(3, animals.snort, 1640),
   hoof: many(4, animals.hoof, 1650),
