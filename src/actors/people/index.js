@@ -31,7 +31,7 @@ export async function create(ctx) {
   let crowd = null,
     behaviour = null,
     people = [];
-  const kept = [];
+  const kept = [...(ctx.place?.people?.keepClear ?? [])];
 
   function gather(list) {
     people = list;

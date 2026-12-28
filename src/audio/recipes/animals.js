@@ -195,7 +195,6 @@ export function dog(seed) {
   );
 }
 
-/** A sheep or a goat, once, not too close. */
 /** Four calls, the last one long and falling. */
 export function crow(seed) {
   const r = random(seed),
@@ -224,6 +223,8 @@ export function crow(seed) {
   }
   return fade(normal(out, 0.45), 0.005, 0.12);
 }
+
+/** A sheep or a goat, once, not too close. */
 export function bleat(seed) {
   const r = random(seed),
     out = buffer(1.2),
