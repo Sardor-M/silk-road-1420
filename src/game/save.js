@@ -19,6 +19,7 @@ const FRESH = {
   read: false,
   games: {},
 };
+const EMPTY = { haggled: 'number', at: 'string' }; // what stands where nothing is at first
 
 /** From which experience on you carry a title. */
 export const RANKS = [
@@ -29,9 +30,24 @@ export const RANKS = [
   { from: 1100, name: { en: 'Friend of the Registan', uz: 'Registon doʻsti' } },
 ];
 
+/** What was kept, without anything damaged: a value that is missing or of another kind stays as fresh. */
+export function repaired(kept) {
+  const kind = (v) => (Array.isArray(v) ? 'list' : typeof v),
+    counts = (all, most = Infinity) =>
+      Object.fromEntries(Object.entries(all).filter(([, n]) => Number.isInteger(n) && n >= 0 && n <= most)),
+    state = structuredClone(FRESH);
+  for (const [key, fresh] of Object.entries(FRESH)) {
+    const value = kept?.[key] ?? null;
+    if (value === null || kind(value) !== (EMPTY[key] ?? kind(fresh))) continue;
+    if (typeof value === 'number' && !(Number.isFinite(value) && (value >= 0 || key === 'haggled'))) continue;
+    state[key] = value;
+  }
+  return Object.assign(state, { games: counts(state.games, 3), cargo: counts(state.cargo), sold: counts(state.sold) });
+}
+
 /** What the visitor has earned, bought and finished, on all pages of this browser. */
 export function createSave() {
-  const state = { ...structuredClone(FRESH), ...store.get('game', {}) };
+  const state = repaired(store.get('game', {}));
   const keep = () => {
     store.set('game', state);
   };
