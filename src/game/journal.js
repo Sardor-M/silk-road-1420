@@ -197,7 +197,7 @@ export function createJournal(ctx, { save, map, stall, running, onShow, onFind, 
         {},
         here.map((game) => gameRow(game.id, game.id in save.state.games ? '' : gameWord('unplayed'), way(game))),
       ),
-      elsewhere.length ? h('h3', {}, gameWord('elsewhere')) : null,
+      elsewhere.length ? h('h3', {}, gameWord('gamesElsewhere')) : null,
       h(
         'ul.games',
         {},

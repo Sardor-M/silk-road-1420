@@ -94,7 +94,7 @@ const now = await ask(() => {
 });
 await check(
   'you see yourself run in the new robe',
-  Math.hypot(now.x - from.x, now.z - from.z) > 3 && now.robe === 'merchant' && now.clip === 'run',
+  Math.hypot(now.x - from.x, now.z - from.z) > 3 && now.robe === 'merchant' && now.clip === 'gait',
 );
 await keyboard.press('Space');
 await pause(0.25);
