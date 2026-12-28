@@ -3,7 +3,7 @@
 **Known**
 - Madrasa built 1417–1420. Footprint about 81 × 56 m. Portal and minarets about 33–35 m.
 - Proportions come from the 1871–72 survey drawing in the Turkestan Album (Library of Congress / World Digital Library, item 3585) and photographs of the building.
-- The facade faces east, so at dusk the sun is behind it.
+- The facade faces east, so the morning sun lights it and at dusk the sun is behind it. Samarkand opens in the morning for that reason.
 - In 1420 neither Sher-Dor (1619–36) nor Tilya-Kori (1646–60) existed.
 - Ulugh Beg's own khanaqah stood opposite the madrasa, and a caravanserai stood on the north side.
 
@@ -12,14 +12,15 @@
 - The khanaqah being under scaffolding in 1420 (it is usually dated a few years later).
 - Streets, stalls, colours of awnings, exact skyline positions.
 - The far monuments are enlarged so they read at a distance (Bibi-Khanym ×1.4, Gur-e-Amir ×2.1, citadel ×1.25), and the mountains are nearer and steeper than in reality.
-- Kok Saray's appearance and the citadel's outline; the water channel, brick paving pattern, garden walls and tree positions.
+- Kok Saray's appearance (four storeys, a flat roof and no dome) and the citadel's outline; the water channel, brick paving pattern, garden walls and tree positions.
 - Tilework: the flowers inside the large 16-pointed stars, the mosaic borders, the door carving and the lattice pattern. The real panels and minarets carry sacred words in the turquoise fill; plain key patterns are used here instead, to avoid false script.
 - Portal height: guidebooks give 33–35 m; the photo and the 1870s drawing suggest 28–29 m above today's ground, which has risen since. 33 m is used here.
 - The passage into the courtyard is straight so that riders can see in; the old plan shows a bent entrance.
 - The madrasa's domes, their ribs and lettering, the pool and courtyard tiling.
 - The look of the khanaqah and caravanserai, and that the khanaqah stood in scaffolding in 1420.
+- The houses over the bazaar shops: open verandas on wooden columns, turned balusters, plain shutters, and timber frames filled with mud brick, after later houses of Samarkand, Bukhara and Khiva. Lattice balconies of the Cairo kind and pierced globe lanterns do not belong here.
 - The gate arches of the bazaar street, awning colours, striped, ikat and carpet patterns, Khorezm-style columns, high-wheeled carts, the treadwheel crane and lantern posts.
-- The marble lantern stands on the square are invented, built from period forms. Clear glass candle chimneys are later than 1420. The brass candlesticks are larger than most that survive. The enamelled glass lamps follow Mamluk and Syrian mosque lamps.
+- The lanterns (fanus) are waxed cloth on hoops between a brass tray and lid. Folding lanterns of this kind are known from the wider region, but these are not copied from a dated piece. Their marble stands are invented, built from period forms. The brass candlesticks are larger than most that survive. The hanging lamps are plain glass bowls.
 - The 24 hidden scenes, their stories and objects, the music, and the rhythms of crowd and hammers. A kite and an Indian parrot are plausible, but no source has been found for either.
 - The town around the square is invented: its quarters, courtyard houses, baths, small mosques, orchards and lanes, and that so many domes carry glazed tile. Mud domes over the bazaar shops follow later Bukhara.
 - The rope dancer, the drummer with kettle drums, the storyteller and the water seller. Rope dancers are said to have performed at Timur's feasts of 1404; this is from memory and needs a source. Their gear, the flags and this evening are invented.

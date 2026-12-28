@@ -82,7 +82,8 @@ At `high`, on a laptop with an M4 Pro: 60 frames a second at 1600 x 900, about 6
 ## What belongs in 1420
 - Every model, texture and sound is made by the scripts in `tools/` (many need Blender 5.2, see [CONTRIBUTING.md](../CONTRIBUTING.md)) or in code. Only the map of today uses outside data, see [THIRD_PARTY.md](../THIRD_PARTY.md).
 - No tomatoes, potatoes, maize, chillies, tobacco, sunflowers, prickly pears, tea or samovars. The Sher-Dor and Tilya-Kori madrasas did not exist yet.
-- Light comes from pierced brass lanterns, hanging glass lamps, large candlesticks and small clay oil lamps. No fire bowls or flaming torches, and no lanterns on arms of tall posts.
+- Light comes from cloth lanterns (fanus), plain glass oil lamps, large candlesticks and small clay oil lamps. No fire bowls or flaming torches, and no lanterns on arms of tall posts.
+- This is Timurid Central Asia, not the Arabian Nights: no pierced globe lanterns, lattice balconies, onion-domed palaces, silk swags over streets or purple skies. Skies are amber and blue, shade is reed matting and undyed cotton, and most men wear felt, fur or a skullcap.
 - Write every guess into [ACCURACY.md](ACCURACY.md).
 
 ## Looking at your work

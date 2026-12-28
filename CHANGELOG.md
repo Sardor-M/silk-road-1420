@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 First public version.
 
+### Changed
+
+- The look of Samarkand and of every sunrise and sunset, after visitors said it felt like the Arabian Nights: natural skies instead of purple ones, a morning arrival that shows the blue of the tiles, and less lamplight.
+- Cloth lanterns instead of pierced globes and mosque lamps, verandas with balusters and timber-framed walls instead of lattice balconies, reed mats and faded cotton instead of bright drapes, a plain Kok Saray, and more felt, fur and skullcaps than turbans.
+
 ### Added
 
 - Six places of the year 1420: Tashkent, the Syr Darya, the Hungry Steppe, a caravan inn, the gorge and Samarkand.

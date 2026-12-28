@@ -2,7 +2,7 @@
 
 "Join a caravan to the most beautiful city on Earth, 600 years ago."
 
-You leave Tashkent with a caravan and ride about 300 km in six places, from the morning of the first day to the dusk of the ninth (a loaded caravan makes about 30 to 35 km a day). Samarkand is the reward, so nothing before it shows a large blue dome.
+You leave Tashkent with a caravan and ride about 300 km in six places, from the morning of the first day to the morning of the ninth (a loaded caravan makes about 30 to 35 km a day). Samarkand is the reward, so nothing before it shows a large blue dome.
 
 ## The six places
 
@@ -13,7 +13,7 @@ You leave Tashkent with a caravan and ride about 300 km in six places, from the 
 | 3 | **The Hungry Steppe** | day into storm | Open grass and salt flats, a domed cistern, a wall of dust that closes in and then clears | A tiny caravan in front of a kilometre-high dust wall |
 | 4 | **Caravan inn** | night | The lit gate, the courtyard with sleeping camels, merchants and a storyteller, the roof | The Milky Way over the courtyard lanterns |
 | 5 | **The mountain pass** | dawn | The narrow gorge near Jizzakh, a stream, falling light, then the first far view of the green valley | Riding out of shadow into sun between the cliffs |
-| 6 | **Samarkand** | dusk | Bazaar street, the Registan, the Ulugh Beg Madrasa | The portal with its lanterns lit |
+| 6 | **Samarkand** | morning | Bazaar street, the Registan, the Ulugh Beg Madrasa | The blue portal in the first strong sun |
 
 A ride is 400–700 m, two to four minutes. The whole road takes about 15 minutes. Every place also opens on its own (`?place=steppe`), so any of them can be shared, and visitors in a hurry can go straight to Samarkand.
 

@@ -11,7 +11,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-24-1f3b7a)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-c79a45)](LICENSE)
 
-![The Registan of Samarkand at dusk](docs/images/hero.jpg)
+![The Registan of Samarkand in the morning](docs/images/hero.jpg)
 
 </div>
 
