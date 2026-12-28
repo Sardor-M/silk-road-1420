@@ -14,6 +14,10 @@ First public version.
 ### Fixed
 
 - The sleeves no longer flash red in the wind of the carpet, and the fringe no longer comes through the hands.
+- Dust, feathers and shards come down when a traditional game is left in the middle, instead of hanging in the air.
+- A second finger no longer disturbs the one that plays, and no game opens while you get on or off the camel.
+- A damaged save in the browser no longer stops the game: what can be read stays, the rest starts afresh.
+- Scores are readable on any background, and on a phone nothing covers the strength bar.
 
 ### Added
 
