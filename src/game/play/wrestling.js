@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { drape, merged, painted, plain } from '../shapes.js';
-import { clamp, createRing, damp, ease, mix, sway } from './props.js';
+import { clamp, createGussets, createRing, damp, ease, mix, sway } from './props.js';
 
 const SECONDS = 80,
   APART = 0.74; // of a bout, and metres between the two
@@ -64,6 +64,7 @@ export async function create(stage) {
     mat = new THREE.Mesh(felt(), wool);
   mat.receiveShadow = true;
   object.add(mat);
+  const gussets = createGussets(object);
   const middle = new THREE.Vector3(),
     eye = new THREE.Vector3(),
     to = new THREE.Vector3(),
@@ -87,18 +88,29 @@ export async function create(stage) {
     shake = 0,
     over = null;
 
+  function arms(body, x, y, how) {
+    body.arm('L', x, y, 0.1, how);
+    body.arm('R', -x, y, 0.1, how);
+  }
+  /** Bent elbows would open the dark folds at the sides of his coat. */
+  const hang = (body, amount = 1) => arms(body, 0.3, 0.9, { amount, out: 0.3, down: 0, back: 1 });
+
   /** Both hold each other's belts. other: whom they hold; own: how they lean themselves; k: 1 while they grip. */
   const grip = (other, own, sign) => (body) => {
     const p = sign > 0 ? stage.hero : stage.host,
       fly = thrown && thrown.who === p ? thrown : null,
       does = thrown && thrown.who !== p ? thrown : null;
     const k = fly ? 1 - ease(fly.k * 3) : does ? 1 - ease((does.k - 0.75) * 4) : 1;
-    body.sink(0.1 * k + (does ? 0.16 * Math.sin(Math.PI * clamp(does.k, 0, 1)) : 0) + sway(t * 1.8, sign) * 0.015);
+    // a belted robe hangs close: the knee stays under it, above all while the back does the work
+    const throws = does ? Math.sin(Math.PI * clamp(does.k, 0, 1)) : 0,
+      low = k * (1 - Math.min(1, throws * 1.6)) * (p === stage.hero ? 0.35 : 1);
+    body.sink(0.1 * low + sway(t * 1.8, sign) * 0.015 * k);
     body.bend(
-      0.42 * k + (does ? 0.5 * Math.sin(Math.PI * clamp(does.k, 0, 1)) : 0) + own.y * -0.24,
+      0.42 * k + 0.5 * throws + own.y * -0.24,
       own.x * -0.3,
       does ? 1.1 * Math.sin(Math.PI * clamp(does.k * 0.8, 0, 1)) : sway(t * 1.3, sign * 2) * 0.05,
     );
+    if (does && p === stage.host && k < 1) hang(body, 1 - k);
     if (k > 0.02) {
       const far = APART / p.width;
       body.arm('R', -0.17, 1.02, far * 0.8, { amount: k, out: 1, down: 0.5 });
@@ -107,17 +119,22 @@ export async function create(stage) {
     body.look(0.1 * sign, -0.12 * k);
     const a = body.foot('L'),
       b = body.foot('R'),
-      step = Math.max(0, sway(t * 2.4, sign * 3)) * 0.06 * k;
-    body.leg('L', a.x + 0.05, a.y + step, a.z + 0.2 * k);
+      step = Math.max(0, sway(t * 2.4, sign * 3)) * 0.06 * low;
+    body.leg('L', a.x + 0.05, a.y + step, a.z + 0.2 * low - 0.1 * throws);
     body.leg('R', b.x - 0.05, b.y, b.z - 0.16 * k);
     body.tilt(own.y * -0.1, own.x * -0.12);
     if (fly) fall(body, fly);
+    if (p === stage.hero) mend(body);
   };
+  const mend = (body) => gussets.follow(body, stage.hero);
   /** Over the hip in an arc, and flat on the back. */
   function fall(body, { k, up }) {
     const f = ease(k),
       lies = f * (1 - ease(up));
     body.tilt(-1.5 * lies, 0, 0.95 * Math.sin(Math.PI * Math.min(1, f)) * (up ? 0 : 1));
+    // the arms fly out to break the fall
+    const amount = ease(k * 1.6) * (1 - ease(up * 1.5));
+    if (amount > 0.02) arms(body, 0.5, 1.04, { amount, out: 1, down: 0.4, back: 0.2 });
     body.shift(0, (Math.sin(Math.PI * clamp(k, 0, 1)) * 0.46 + 0.13 * lies) * (up ? 1 - ease(up) : 1), 0);
   }
   function stand() {
@@ -283,7 +300,7 @@ export async function create(stage) {
       return { state, clock, way, ring: 1 - clock / CLOSING };
     },
     object,
-    lights: [wool],
+    lights: [wool, gussets.material],
     fov: 48,
     settle() {
       const { x, z } = stage.spot(0, 0);
@@ -306,8 +323,9 @@ export async function create(stage) {
       thrown = null;
       state = 'rest';
       over = null;
-      stage.hero.act = null;
-      stage.host.act = null;
+      stage.hero.act = mend;
+      stage.host.act = (body) => hang(body);
+      gussets.show(true);
       busy = 0;
     },
     begin() {
@@ -341,12 +359,14 @@ export async function create(stage) {
         // a bow after the bout, whoever won
         busy = 0;
         thrown = null;
-        stage.hero.act = stage.host.act = null;
+        stage.hero.act = mend;
+        stage.host.act = null;
         for (const p of [stage.hero, stage.host]) ctx.modules.people.play(p, 'bow');
       }
       for (const p of extras) stage.cast.rest(p, dt);
     },
     leave() {
+      gussets.show(false);
       stage.host.act = null;
       busy = 0;
       thrown = null;
