@@ -11,6 +11,7 @@ const Z = new THREE.Vector3(0, 0, 1),
 const FOREARM = 0.26;
 const ARM_REACH = 0.74;
 const LONGER = 0.45; // how much a sleeve grows on a stretched arm, to end at the shoulder
+const ARM = { near: 0.9, most: 1.6 }; // metres from the eyes at which a sleeve begins to grow with the reach, and by how much at most
 const PALM = new THREE.Vector3(0, 0, 0.09),
   FINGERTIP = new THREE.Vector3(-0.012, 0.025, 0.185);
 
@@ -120,7 +121,9 @@ class Arm {
     across.crossVectors(up, along).normalize();
     up.crossVectors(along, across);
     q2.setFromRotationMatrix(m.makeBasis(across, up, along));
-    const long = 1 + LONGER * stretch,
+    // a hand far from the eyes would show the open end of the sleeve
+    const far = this.pose.space === 'eye' ? (this.at.length() - ARM.near) / FOREARM : 0,
+      long = 1 + Math.max(LONGER * stretch, Math.min(ARM.most, Math.max(0, far))),
       { fore, hand } = this;
     fore.scale.z = long;
     fore.position
