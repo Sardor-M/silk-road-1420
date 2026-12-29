@@ -4,41 +4,101 @@
 
 **Ride, walk and fly the old caravan road, in 3D, in your browser.**
 
-[Quick start](#quick-start) · [Controls](#controls) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
+[**Play now**](https://silk-road-1420.pages.dev) · [Traditional games](#traditional-games) · [Quick start](#quick-start) · [Controls](#controls) · [Documentation](#documentation) · [Changelog](CHANGELOG.md)
 
+[![CI](https://github.com/Sardor-M/silk-road-1420/actions/workflows/ci.yml/badge.svg)](https://github.com/Sardor-M/silk-road-1420/actions/workflows/ci.yml)
 ![WebGPU](https://img.shields.io/badge/WebGPU-with%20WebGL%202%20fallback-1f3b7a)
 ![three.js](https://img.shields.io/badge/three.js-0.188-1f3b7a)
-![Node.js](https://img.shields.io/badge/Node.js-24-1f3b7a)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-c79a45)](LICENSE)
 
-![The Registan of Samarkand in the morning](docs/images/hero.jpg)
+[![The Registan of Samarkand in the morning](docs/images/hero.jpg)](https://silk-road-1420.pages.dev)
 
 </div>
 
-You start above today's Uzbekistan, seen from the sky. Choose a place, dive six hundred years into the past, and land in the middle of the caravan road: bazaars, a ferry, a sandstorm, a night at the inn, and at the end the Registan of Ulugh Beg. No download, no account. In English and Uzbek.
+You start above today's Uzbekistan, seen from the sky. Choose a place, dive six hundred years into the past, and land in the middle of the caravan road: bazaars, a ferry, a sandstorm, a night at the inn, and at the end the Registan of Ulugh Beg.
+
+It runs at **[silk-road-1420.pages.dev](https://silk-road-1420.pages.dev)**, in English and Uzbek. No download, no account.
 
 ## What you can do
 
 - **Travel three ways.** By camel with your caravan, on foot, or on a flying carpet. One key changes between them, anywhere.
 - **Play a story.** 28 jobs: deliveries, races, archery, a thief to catch, and a sealed letter for Ulugh Beg.
-- **Learn the old games.** Eleven of them, at least three in every place: archery at gourds, five stones, the flying skullcap, ram and rooster duels, rope walking, kurash, kites, chillak, nine pebbles and knucklebones, each with its history.
+- **Learn the old games.** Eleven [traditional games](#traditional-games), at least three in every place, each with its history.
 - **Trade and talk.** Prices differ from town to town, traders haggle, and everybody speaks, in both languages.
 - **Look closer.** Small hidden scenes, things to touch, four times of day and a photo mode.
 - **Or just watch.** A guided flight shows the whole road in about three minutes.
 
-|                                                                  |                                                                              |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| ![On foot in Tashkent](docs/images/foot.jpg) On foot in Tashkent | ![By camel through the bazaar](docs/images/camel.jpg) By camel in the bazaar |
-| ![Over Samarkand](docs/images/carpet.jpg) Over Samarkand         | ![Rope walking](docs/images/rope.jpg) Rope walking over the Registan         |
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/foot.jpg" alt="A lane in Tashkent on foot"><br><b>On foot</b></td>
+    <td align="center" width="33%"><img src="docs/images/camel.jpg" alt="The bazaar of Samarkand from the camel"><br><b>By camel</b></td>
+    <td align="center" width="33%"><img src="docs/images/carpet.jpg" alt="Samarkand from the flying carpet"><br><b>On the carpet</b></td>
+  </tr>
+</table>
+
+## Traditional games
+
+Look for the red stars over people's heads. Every game has simple rules, three medals and a short true note on where it comes from.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/games/archery.jpg" alt="Archery at gourds in front of the madrasa"><br><b>Archery at gourds</b></td>
+    <td align="center" width="33%"><img src="docs/images/games/stones.jpg" alt="Five stones on a felt rug"><br><b>Five stones</b></td>
+    <td align="center" width="33%"><img src="docs/images/games/cap.jpg" alt="Players on each other’s shoulders with the skullcap"><br><b>The flying skullcap</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/games/kurash.jpg" alt="Two wrestlers belt to belt on the steppe"><br><b>Kurash</b></td>
+    <td align="center" width="33%"><img src="docs/images/games/rams.jpg" alt="Two rams head to head"><br><b>Ram duel</b></td>
+    <td align="center" width="33%"><img src="docs/images/games/roosters.jpg" alt="Two roosters leaping in the ring"><br><b>Rooster duel</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/games/rope.jpg" alt="Walking the rope above the Registan"><br><b>Rope walking</b></td>
+    <td align="center" width="33%"><img src="docs/images/games/kite.jpg" alt="A paper kite over Tashkent"><br><b>Kite flying</b></td>
+    <td align="center" width="33%"><img src="docs/images/games/chillak.jpg" alt="Chillak on a sandbank of the Syr Darya"><br><b>Chillak</b></td>
+  </tr>
+</table>
+
+| Game                | In Uzbek             | What you do                                                          | Where                              |
+| ------------------- | -------------------- | -------------------------------------------------------------------- | ---------------------------------- |
+| Archery at gourds   | Qovoq otish          | Draw, wait for the ring to close, and shoot: nine gourds, ten arrows | Tashkent, steppe, Samarkand        |
+| Five stones         | Besh tosh            | Throw one stone up, sweep up the others, and catch it                | Everywhere but the steppe          |
+| The flying skullcap | Doʻppi tashlar       | Catch the cap from a friend's shoulders and throw it on              | Tashkent, Syr Darya, Samarkand     |
+| Kurash              | Kurash               | Feel where your opponent leans, and throw them                       | Steppe                             |
+| Ram duel            | Qoʻchqor urishtirish | Let your ram gather strength and charge at the right moment          | Tashkent, steppe, gorge, Samarkand |
+| Rooster duel        | Xoʻroz urishtirish   | Stay in front of the other rooster and leap in time                  | Tashkent, inn, Samarkand           |
+| Rope walking        | Dorboz               | Keep the long pole level, all the way across                         | Tashkent, Samarkand                |
+| Kite flying         | Varrak uchirish      | Catch the stars, and let go before a gust snaps the line             | Tashkent                           |
+| Chillak             | Chillak              | Flick the peg up with a stick and hit it as far as you can           | Syr Darya                          |
+| Nine pebbles        | Toʻqqiz qumaloq      | Sow pebbles around the board; the first to 41 wins                   | Inn                                |
+| Knucklebones        | Oshiq oʻyini         | Knock the bones out of the circle                                    | Gorge                              |
+
+No animal is ever hurt: whoever has had enough turns away. The sources are in [ACCURACY.md](docs/ACCURACY.md), the code is explained in [GAME.md](docs/GAME.md).
 
 ## The road
 
-| Place                                                                 |                                                                     |                                                                 |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |
-| ![Tashkent, morning](docs/images/tashkent.jpg) **Tashkent**, morning  | ![Syr Darya, sunrise](docs/images/river.jpg) **Syr Darya**, sunrise | ![The Hungry Steppe](docs/images/steppe.jpg) **Steppe**, storm  |
-| ![The caravan inn, night](docs/images/inn.jpg) **Caravan inn**, night | ![The gorge, dawn](docs/images/pass.jpg) **The gorge**, dawn        | ![The map from the sky](docs/images/map.jpg) **The map**, today |
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/tashkent.jpg" alt="The covered bazaar of Tashkent"><br><b>Tashkent</b>, morning</td>
+    <td align="center" width="33%"><img src="docs/images/river.jpg" alt="The Syr Darya at sunrise"><br><b>Syr Darya</b>, sunrise</td>
+    <td align="center" width="33%"><img src="docs/images/steppe.jpg" alt="A sandstorm over the Hungry Steppe"><br><b>Hungry Steppe</b>, storm</td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/inn.jpg" alt="The caravan inn at night"><br><b>Caravan inn</b>, night</td>
+    <td align="center" width="33%"><img src="docs/images/pass.jpg" alt="The gorge at dawn"><br><b>The gorge</b>, dawn</td>
+    <td align="center" width="33%"><img src="docs/images/map.jpg" alt="The map of today’s Uzbekistan from the sky"><br><b>The map</b>, today</td>
+  </tr>
+</table>
 
 Models, textures, sounds and music were made for this project, most of them by the scripts in `tools/`. Much of what you see is a guess about the past: [ACCURACY.md](docs/ACCURACY.md) says what is known and what is not.
+
+## What's new
+
+- **Five new games**: archery at gourds, five stones, the flying skullcap, ram duels and rooster duels. Every place now has at least three games, both cities have a whole fair.
+- **A truer Samarkand**: you arrive in the morning, under a natural sky, among cloth lanterns, timber verandas, reed mats and faded cotton.
+- **Better hands and clothes**: sleeves stay whole on the carpet and in five stones, robes stay whole in kurash, and whoever is thrown breaks the fall with the arms.
+- **Steadier play**: readable scores and more room on phones, and a damaged save no longer stops the game.
+
+Everything else is in the [changelog](CHANGELOG.md).
 
 ## Quick start
 
@@ -118,7 +178,7 @@ If port 5199 is taken: `npm run dev -- --port 5300`, and `BASE=http://localhost:
 
 ## Contributing
 
-Corrections of history and of the Uzbek text are as welcome as code: see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems as described in [SECURITY.md](SECURITY.md). Changes are listed in the [changelog](CHANGELOG.md).
+Corrections of history and of the Uzbek text are as welcome as code: see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
