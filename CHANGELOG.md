@@ -14,6 +14,9 @@ First public version.
 ### Fixed
 
 - The sleeves no longer flash red in the wind of the carpet, and the fringe no longer comes through the hands.
+- The robe no longer tears under the arm in kurash, whoever is thrown lands with the arms out, and no boot comes through the skirt.
+- A hand that reaches far in five stones no longer shows the open end of its sleeve.
+- No shade is left in the corner of the sky while a traditional game is played.
 - Dust, feathers and shards come down when a traditional game is left in the middle, instead of hanging in the air.
 - A second finger no longer disturbs the one that plays, and no game opens while you get on or off the camel.
 - A damaged save in the browser no longer stops the game: what can be read stays, the rest starts afresh.
