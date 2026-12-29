@@ -1,8 +1,20 @@
 import * as THREE from 'three/webgpu';
-import { uniform } from 'three/tsl';
 import { GOURD, arrowShape, createBowModel } from '../bow.js';
 import { merged, painted, plain, pole } from '../shapes.js';
-import { clamp, createCrowd, createCursor, createGlow, createPieces, createRing, damp, ease, mix, starGeometry, sway } from './props.js';
+import {
+  clamp,
+  createCrowd,
+  createCursor,
+  createGlow,
+  createGussets,
+  createPieces,
+  createRing,
+  damp,
+  ease,
+  mix,
+  starGeometry,
+  sway,
+} from './props.js';
 
 const ARROWS = 10,
   MEDALS = [4, 6, 8]; // gourds for bronze, silver and gold; nine hang in three rounds
@@ -82,12 +94,7 @@ export async function create(stage) {
     object.add(mesh);
     return mesh;
   });
-  const gusset = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardNodeMaterial({ roughness: 0.95 })),
-    cloth = uniform(new THREE.Color());
-  gusset.material.colorNode = cloth;
-  gusset.scale.set(0.058, 0.115, 0.082);
-  gusset.visible = false;
-  object.add(gusset);
+  const gussets = createGussets(object);
   const model = createBowModel(tools),
     arrows = Array.from({ length: ARROWS }, () => {
       const mesh = new THREE.Mesh(arrowShape(), tools);
@@ -320,12 +327,7 @@ export async function create(stage) {
     p.y = ctx.heightAt(p.x, p.z);
     body.where('fingers.L', v);
     model.object.position.copy(v);
-    // the robe gapes under the raised arm: a gusset of the same cloth, a little inside the armhole
-    body.where('shoulder.R', gusset.position);
-    gusset.position.addScaledVector(body.where('shoulder.L', w).sub(gusset.position), 0.2).y -= 0.1;
-    gusset.rotation.y = p.heading;
-    const { robe } = p.look;
-    cloth.value.setRGB(...[0, 1, 2].map((i) => robe[i] * 0.93 + robe[i + 4] * 0.07));
+    gussets.follow(body, p);
     model.object.lookAt(w.copy(v).add(line));
     model.object.rotateZ(-0.16);
     model.draw(pull);
@@ -338,7 +340,7 @@ export async function create(stage) {
 
   return {
     object,
-    lights: [wood, rind, tools, gusset.material],
+    lights: [wood, rind, tools, gussets.material],
     fov: 46,
     colliders: STANDS.map(({ x, z }) => {
       const p = stage.spot(x, z);
@@ -372,7 +374,8 @@ export async function create(stage) {
       stage.cast.play(stage.hero, 'stand');
       stage.place(stage.host, 1.35, -0.7, -0.5);
       stage.hero.act = archer;
-      model.object.visible = gusset.visible = true;
+      model.object.visible = true;
+      gussets.show(true);
       line.set(Math.sin(stage.heading), 0.1, Math.cos(stage.heading));
       hand.set(0, 0, 0);
       cursor.x = 0;
@@ -411,7 +414,8 @@ export async function create(stage) {
       }
     },
     leave() {
-      model.object.visible = gusset.visible = false;
+      model.object.visible = false;
+      gussets.show(false);
       star.visible = false;
       for (const it of arrows) it.mesh.visible = it.flying = false;
       hang();

@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { color, exp, float, instancedBufferAttribute, smoothstep, uniform, uv, vec2, vec3 } from 'three/tsl';
+import { color, exp, float, instancedBufferAttribute, mx_noise_float, positionLocal, smoothstep, uniform, uv, vec2, vec3 } from 'three/tsl';
 import { STAR } from '../../ui/girih.js';
 import { drape, painted, plain } from '../shapes.js';
 
@@ -17,6 +17,45 @@ export function starGeometry(size, depth = 0.05, hole = 0) {
     bevelSegments: 1,
     steps: 1,
   }).translate(0, 0, -depth / 2);
+}
+
+/** A belted robe gapes under an arm that is raised or held away: a gusset of the same cloth, a little inside each armhole. */
+export function createGussets(parent) {
+  const cloth = uniform(new THREE.Color()),
+    material = new THREE.MeshStandardNodeMaterial({ roughness: 0.95 }),
+    shape = new THREE.SphereGeometry(1, 20, 14),
+    [across, up, ahead, low, left, right] = Array.from({ length: 6 }, () => new THREE.Vector3()),
+    turned = new THREE.Matrix4();
+  material.colorNode = cloth.mul(mx_noise_float(positionLocal.mul(2.6)).mul(0.16).add(1));
+  const sides = [left, right].map((at) => {
+    const mesh = new THREE.Mesh(shape, material);
+    mesh.scale.set(0.056, 0.158, 0.088);
+    mesh.visible = false;
+    parent.add(mesh);
+    return { mesh, at };
+  });
+  return {
+    material,
+    show(on) {
+      for (const { mesh } of sides) mesh.visible = on;
+    },
+    /** Call it last in p.act, when the body has its pose. */
+    follow(body, { look: { robe } }) {
+      body.where('shoulder.L', left);
+      body.where('shoulder.R', right);
+      body.where('neck', up).sub(body.where('spine', low)).normalize();
+      ahead.crossVectors(across.subVectors(left, right), up).normalize();
+      turned.makeBasis(across.crossVectors(up, ahead), up, ahead);
+      for (const { mesh, at } of sides) {
+        mesh.position
+          .copy(at)
+          .lerp(at === left ? right : left, 0.2)
+          .addScaledVector(up, -0.118);
+        mesh.quaternion.setFromRotationMatrix(turned);
+      }
+      cloth.value.setRGB(...[0, 1, 2].map((i) => robe[i] * 0.9 + robe[i + 4] * 0.045));
+    },
+  };
 }
 
 /** Paint that is as bright at midnight as at noon. Call shine() every frame. */
