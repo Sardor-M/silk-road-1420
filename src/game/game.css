@@ -35,6 +35,9 @@
   height: 210px;
   background: radial-gradient(ellipse 100% 100% at 100% 0%, rgb(9 16 40 / 0.42), rgb(9 16 40 / 0.2) 48%, transparent 74%);
 }
+.at-play .game-hud::after {
+  display: none;
+}
 .quiet .game-hud {
   opacity: 0;
   visibility: hidden;
